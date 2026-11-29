@@ -1,0 +1,12 @@
+authentication_backend:
+  refresh_interval: '1m'
+  ldap:
+    implementation: 'lldap'
+    address: 'ldap://lldap:3890'
+    base_dn: 'DC=example,DC=com'
+    user: 'UID=authelia,OU=people,DC=example,DC=com'
+    password: 'REPLACE_ME'
+  password_reset:
+    disable: false
+  password_change:
+    disable: false
