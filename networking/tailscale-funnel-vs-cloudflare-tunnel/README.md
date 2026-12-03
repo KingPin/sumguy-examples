@@ -20,7 +20,7 @@ The same test app (`traefik/whoami`) published to the internet two ways, with no
 - Funnel: a tailnet with MagicDNS and HTTPS certificates enabled, the `funnel` node attribute in the tailnet policy file, and an auth key. HTTPS certificates publish machine names in Certificate Transparency logs.
 - Tunnel: a domain with DNS on Cloudflare and a tunnel created in the Zero Trust dashboard. Add a public hostname (for example `app.example.com`) with service `http://whoami:80`.
 
-Tested versions (December 2026): `tailscale/tailscale:v1.106.3`, `cloudflare/cloudflared:2026.11.2`, `traefik/whoami:v1.12.0`. Both Compose files pass `docker compose config`.
+Pinned versions (December 2026): `tailscale/tailscale:v1.106.3`, `cloudflare/cloudflared:2026.11.2`, `traefik/whoami:v1.12.0`. Both Compose files are validated with `docker compose config`.
 
 ## Run
 
