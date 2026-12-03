@@ -1,0 +1,27 @@
+# Tailscale Funnel: whoami published at https://whoami.<your-tailnet>.ts.net
+services:
+  ts-whoami:
+    image: tailscale/tailscale:v1.106.3
+    hostname: whoami
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_SERVE_CONFIG=/config/funnel.json
+    volumes:
+      - ts-state:/var/lib/tailscale
+      - ./ts-config:/config:ro
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - net_admin
+    restart: unless-stopped
+
+  whoami:
+    image: traefik/whoami:v1.12.0
+    network_mode: service:ts-whoami
+    depends_on:
+      - ts-whoami
+    restart: unless-stopped
+
+volumes:
+  ts-state:
