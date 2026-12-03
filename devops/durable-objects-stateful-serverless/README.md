@@ -42,7 +42,7 @@ Tested on:
 | --- | --- |
 | Node.js | 24.18.1 |
 | npm | 11.16.0 |
-| Wrangler | 4.118.0 |
+| Wrangler | 4.170.0 |
 | `compatibility_date` | 2026-08-01 |
 
 No Cloudflare account or login is needed. `wrangler dev` runs the Durable Object
