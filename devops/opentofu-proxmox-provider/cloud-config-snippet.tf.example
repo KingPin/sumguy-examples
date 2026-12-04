@@ -1,0 +1,31 @@
+# Optional: install and start qemu-guest-agent on first boot.
+# Needs: Snippets enabled on the datastore, plus an `ssh` block in the
+# provider config (the API cannot upload snippets).
+# To use it, rename to cloud-config-snippet.tf, then in main.tf:
+#   1. set agent { enabled = true }
+#   2. inside initialization, remove the user_account block
+#   3. inside initialization, add: user_data_file_id = proxmox_virtual_environment_file.cloud_config.id
+resource "proxmox_virtual_environment_file" "cloud_config" {
+  content_type = "snippets"
+  datastore_id = var.image_datastore
+  node_name    = var.node_name
+
+  source_raw {
+    file_name = "guest-agent.cloud-config.yaml"
+    data      = <<-EOF2
+      #cloud-config
+      users:
+        - default
+        - name: ubuntu
+          groups: sudo
+          shell: /bin/bash
+          sudo: ALL=(ALL) NOPASSWD:ALL
+          ssh_authorized_keys:
+            - ${var.ssh_public_key}
+      packages:
+        - qemu-guest-agent
+      runcmd:
+        - systemctl enable --now qemu-guest-agent
+      EOF2
+  }
+}

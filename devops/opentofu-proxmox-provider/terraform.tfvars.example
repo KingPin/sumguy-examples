@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (gitignored). Keep secrets in the environment:
+#   export TF_VAR_proxmox_api_token='terraform@pve!provider=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+#   export TF_VAR_state_passphrase='a-long-random-passphrase'
+
+proxmox_endpoint = "https://pve.example.lan:8006/"
+proxmox_insecure = true # self-signed certificate
+node_name        = "pve"
+gateway          = "192.168.1.1"
+ssh_public_key   = "ssh-ed25519 AAAA... you@laptop"
+
+vms = {
+  web01 = { vm_id = 201, cores = 2, memory = 2048, disk_size = 20, address = "192.168.1.51/24" }
+  web02 = { vm_id = 202, cores = 2, memory = 2048, disk_size = 20, address = "192.168.1.52/24" }
+  db01  = { vm_id = 203, cores = 4, memory = 4096, disk_size = 40, address = "192.168.1.53/24" }
+}
