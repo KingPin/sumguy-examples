@@ -1,0 +1,16 @@
+# Single-node OpenBao with Raft storage. Uses ./config/config.hcl.
+services:
+  openbao:
+    image: openbao/openbao:2.7.3
+    command: server
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8200:8200"
+    environment:
+      BAO_ADDR: "http://127.0.0.1:8200"
+    volumes:
+      - ./config:/openbao/config
+      - bao-data:/openbao/file
+
+volumes:
+  bao-data:
