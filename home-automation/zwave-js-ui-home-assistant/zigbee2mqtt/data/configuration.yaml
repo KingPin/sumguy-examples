@@ -1,0 +1,13 @@
+# Minimal Zigbee2MQTT 2.x config. Stop the container before editing by hand.
+mqtt:
+  server: mqtt://mosquitto:1883
+serial:
+  # Container-side path from docker-compose.yml. The by-id name lives on the host side.
+  port: /dev/ttyACM0
+  # zstack, ember, deconz, zigate or zboss. Check your adapter's page in the Z2M docs.
+  adapter: ember
+frontend:
+  enabled: true
+  port: 8080
+homeassistant:
+  enabled: true

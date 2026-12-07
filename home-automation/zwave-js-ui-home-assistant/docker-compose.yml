@@ -1,0 +1,49 @@
+# Z-Wave JS UI + Zigbee2MQTT + Mosquitto on one host.
+# Replace both by-id placeholders with the names from: ls -l /dev/serial/by-id
+services:
+  zwave-js-ui:
+    container_name: zwave-js-ui
+    image: zwavejs/zwave-js-ui:11.27.3
+    restart: unless-stopped
+    tty: true
+    stop_signal: SIGINT
+    environment:
+      - TZ=${TZ:-UTC}
+      - SESSION_SECRET=${SESSION_SECRET:-change-me-before-first-start}
+    devices:
+      # Always the by-id path on the host side. Inside the container it is /dev/zwave.
+      - /dev/serial/by-id/usb-Zooz_800_Z-Wave_Stick_XXXX-if00-port0:/dev/zwave
+    volumes:
+      - ./zwave-js-ui/store:/usr/src/app/store
+    ports:
+      - "8091:8091" # web UI
+      - "3000:3000" # Z-Wave JS WebSocket server (Home Assistant connects here)
+
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    image: ghcr.io/koenkk/zigbee2mqtt:2.14.4
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      - TZ=${TZ:-UTC}
+    devices:
+      - /dev/serial/by-id/usb-ITead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_XXXX-if00:/dev/ttyACM0
+    volumes:
+      - ./zigbee2mqtt/data:/app/data
+      - /run/udev:/run/udev:ro
+    ports:
+      - "8080:8080" # Zigbee2MQTT frontend
+
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+    ports:
+      - "1883:1883"
+
+volumes:
+  mosquitto-data:
