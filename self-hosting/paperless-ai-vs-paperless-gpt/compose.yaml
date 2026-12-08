@@ -1,0 +1,104 @@
+# Paperless-AI and paperless-gpt next to an existing Paperless-ngx, with one local Ollama.
+# Start one tool:   docker compose --profile ai up -d      (Paperless-AI)
+#                   docker compose --profile gpt up -d     (paperless-gpt)
+# Start both:       docker compose --profile ai --profile gpt up -d
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - paperless
+    # NVIDIA GPU (needs the NVIDIA Container Toolkit): uncomment.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  paperless-ai:
+    image: clusterzx/paperless-ai:4.9.3
+    profiles: ["ai"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      TZ: ${TZ:-UTC}
+      PAPERLESS_API_URL: ${PAPERLESS_URL:-http://webserver:8000}
+      PAPERLESS_API_TOKEN: ${PAPERLESS_AI_TOKEN:?set PAPERLESS_AI_TOKEN in .env}
+      AI_PROVIDER: ollama
+      OLLAMA_API_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+      OLLAMA_NUM_CTX: "16384"
+      OLLAMA_THINK: "off"
+      # Scope: only documents that carry the trigger tag, and never the ones paperless-gpt owns.
+      PROCESS_PREDEFINED_DOCUMENTS: "yes"
+      TAGS: ai-process
+      REMOVE_TRIGGER_TAGS: "yes"
+      EXCLUDE_TAGS: paperless-gpt,paperless-gpt-auto,paperless-gpt-ocr-auto
+      # Tag hygiene: pick from what already exists, do not invent.
+      RESTRICT_TO_EXISTING_TAGS: "yes"
+      RESTRICT_TO_EXISTING_CORRESPONDENTS: "yes"
+      RESTRICT_TO_EXISTING_DOCUMENT_TYPES: "yes"
+      ADD_AI_PROCESSED_TAG: "yes"
+      AI_PROCESSED_TAG_NAME: ai-processed
+      # Optional OCR with a vision model on the same Ollama:
+      # OCR_ENABLED: "true"
+      # OCR_MODE: poor
+      # OCR_ENGINE: vision
+      # OCR_VISION_PROVIDER: ollama
+      # OCR_VISION_URL: http://ollama:11434
+      # OCR_VISION_MODEL: minicpm-v
+    volumes:
+      - paperless-ai_data:/app/data
+    networks:
+      - paperless
+
+  paperless-gpt:
+    image: icereed/paperless-gpt:v0.31.0
+    profiles: ["gpt"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PAPERLESS_BASE_URL: ${PAPERLESS_URL:-http://webserver:8000}
+      PAPERLESS_API_TOKEN: ${PAPERLESS_GPT_TOKEN:?set PAPERLESS_GPT_TOKEN in .env}
+      LLM_PROVIDER: ollama
+      LLM_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_CONTEXT_LENGTH: "16384"
+      OLLAMA_THINK: "false"
+      OLLAMA_KEEP_ALIVE: 10m
+      LLM_LANGUAGE: English
+      # Tag-based queues: nothing happens to a document without one of these tags.
+      MANUAL_TAG: paperless-gpt
+      AUTO_TAG: paperless-gpt-auto
+      AUTO_TAG_COMPLETE: paperless-gpt-auto-complete
+      FAIL_TAG: paperless-gpt-failed
+      # Scope: never create tags, keep correspondents and types you already set.
+      CREATE_NEW_TAGS: "false"
+      PRESERVE_EXISTING_METADATA: "true"
+      # LLM OCR (separate opt-in tag, first 5 pages):
+      OCR_PROVIDER: llm
+      VISION_LLM_PROVIDER: ollama
+      VISION_LLM_MODEL: minicpm-v
+      AUTO_OCR_TAG: paperless-gpt-ocr-auto
+      OCR_LIMIT_PAGES: "5"
+    volumes:
+      - ./prompts:/app/prompts
+      - ./config:/app/config
+      - ./db:/app/db
+    networks:
+      - paperless
+
+networks:
+  paperless:
+    external: true
+    name: ${PAPERLESS_NETWORK:-paperless_default}
+
+volumes:
+  ollama_data:
+  paperless-ai_data:
