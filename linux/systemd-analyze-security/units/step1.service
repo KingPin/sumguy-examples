@@ -1,0 +1,17 @@
+[Unit]
+Description=Tiny notes web app
+
+[Service]
+User=notes
+Group=notes
+WorkingDirectory=/opt/notes
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1
+Restart=on-failure
+ProtectSystem=strict
+ReadWritePaths=/var/lib/notes
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

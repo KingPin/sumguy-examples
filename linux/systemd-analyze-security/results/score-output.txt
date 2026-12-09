@@ -1,0 +1,15 @@
+→ Overall exposure level for notes-app.service: 9.0 UNSAFE :-{
+→ Overall exposure level for s_full.service: 8.9 EXPOSED :-(
+→ Overall exposure level for s_strict.service: 8.8 EXPOSED :-(
+→ Overall exposure level for step1.service: 8.3 EXPOSED :-(
+→ Overall exposure level for step2.service: 6.3 MEDIUM :-|
+→ Overall exposure level for step3.service: 1.3 OK :-)
+
+--threshold=5 step2.service exit=1
+--threshold=5 step3.service exit=1
+--threshold=13 step2.service exit=1
+--threshold=13 step3.service exit=0
+--threshold=62 step2.service exit=1
+--threshold=62 step3.service exit=0
+--threshold=63 step2.service exit=0
+--threshold=63 step3.service exit=0
