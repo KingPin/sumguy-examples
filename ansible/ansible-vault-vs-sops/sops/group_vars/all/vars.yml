@@ -1,0 +1,2 @@
+db_user: app
+db_password: "{{ sops_db_password }}"

@@ -1,0 +1,25 @@
+- name: SOPS demo
+  hosts: localhost
+  gather_facts: false
+  vars:
+    signing: "{{ lookup('community.sops.sops', 'secrets/signing.sops.yaml') | from_yaml }}"
+  tasks:
+    - name: Show derived facts, never the secrets
+      ansible.builtin.debug:
+        msg:
+          - "db_user is {{ db_user }}"
+          - "db_password is {{ db_password | length }} chars long"
+          - "signing key is {{ signing.signing_key | length }} chars long"
+
+    - name: Make the output dir
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/out"
+        state: directory
+        mode: "0700"
+
+    - name: Render an app config
+      ansible.builtin.template:
+        src: app.env.j2
+        dest: "{{ playbook_dir }}/out/app.env"
+        mode: "0600"
+      no_log: true

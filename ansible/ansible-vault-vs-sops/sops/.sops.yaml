@@ -1,0 +1,5 @@
+creation_rules:
+  - path_regex: (group_vars|host_vars)/.*\.sops\.ya?ml$
+    age: age1tuj29fvdcd7awf4wgm8m23kmecqs6xaklxkzvgplwk5le0dgauss90u2x6
+  - path_regex: secrets/.*\.sops\.(ya?ml|json|env)$
+    age: age1tuj29fvdcd7awf4wgm8m23kmecqs6xaklxkzvgplwk5le0dgauss90u2x6

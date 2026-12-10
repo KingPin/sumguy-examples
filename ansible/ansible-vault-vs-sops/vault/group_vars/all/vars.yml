@@ -1,0 +1,3 @@
+# Plain file: points at the vaulted names, so grep finds where each secret is used.
+db_user: app
+db_password: "{{ vault_db_password }}"
