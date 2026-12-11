@@ -1,0 +1,130 @@
+
+=== 1. app_user, no tenant set: default deny ===
+ visible_projects 
+------------------
+                0
+(1 row)
+
+
+=== 2. SET LOCAL inside a transaction ===
+     name     
+--------------
+ acme-billing
+ acme-website
+(2 rows)
+
+
+=== 3. WITH CHECK blocks writing another tenant's rows ===
+ERROR:  new row violates row-level security policy for table "projects"
+ERROR:  new row violates row-level security policy for table "projects"
+
+=== 4. USING hides other tenants from UPDATE and DELETE ===
+BEGIN
+SET
+UPDATE 0
+DELETE 0
+ROLLBACK
+
+=== 5. SET (session) leaks past COMMIT, SET LOCAL does not ===
+        step        | count 
+--------------------+-------
+ after SET + COMMIT |     2
+(1 row)
+
+           step           | count 
+--------------------------+-------
+ after SET LOCAL + COMMIT |     0
+(1 row)
+
+
+=== 6. current_setting: NULL before first use, empty string after ===
+ fresh_session 
+---------------
+ NULL
+(1 row)
+
+ after_set_local 
+-----------------
+ ''
+(1 row)
+
+ERROR:  invalid input syntax for type uuid: ""
+
+=== 7. Table owner: FORCE on vs off ===
+      step       | count 
+-----------------+-------
+ owner, FORCE on |     0
+(1 row)
+
+       step       | count 
+------------------+-------
+ owner, FORCE off |     3
+(1 row)
+
+
+=== 8. Superuser and BYPASSRLS skip policies entirely ===
+         who          | count 
+----------------------+-------
+ postgres (superuser) |     3
+(1 row)
+
+          who          | count 
+-----------------------+-------
+ app_admin (BYPASSRLS) |     3
+(1 row)
+
+
+=== 9. Views: owner rights vs security_invoker ===
+           view            | count 
+---------------------------+-------
+ projects_report (default) |     3
+ projects_report_invoker   |     2
+(2 rows)
+
+
+=== 10. Unique constraints see every tenant's rows ===
+ visible_domains 
+-----------------
+               0
+(1 row)
+
+ERROR:  duplicate key value violates unique constraint "domains_pkey"
+
+=== 11. The tenants table is filtered too ===
+ name 
+------
+ acme
+(1 row)
+
+
+=== 12. pg_dump as an RLS-bound role ===
+pg_dump: error: query failed: ERROR:  query would be affected by row-level security policy for table "projects"
+pg_dump: detail: Query was: COPY public.projects (id, tenant_id, name) TO stdout;
+--- with --enable-row-security:
+COPY public.projects (id, tenant_id, name) FROM stdin;
+\.
+
+=== 13. EXPLAIN shows the policy as an index condition ===
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on projects
+   Recheck Cond: (tenant_id = (NULLIF(current_setting('app.tenant_id'::text, true), ''::text))::uuid)
+   ->  Bitmap Index Scan on projects_tenant_id_idx
+         Index Cond: (tenant_id = (NULLIF(current_setting('app.tenant_id'::text, true), ''::text))::uuid)
+(4 rows)
+
+
+=== 14. SET LOCAL cannot take a bind parameter, set_config can ===
+ERROR:  syntax error at or near "$1"
+LINE 1: SET LOCAL app.tenant_id = $1 
+                                  ^
+ tenant_set 
+------------
+ t
+(1 row)
+
+ visible_projects 
+------------------
+                2
+(1 row)
+
