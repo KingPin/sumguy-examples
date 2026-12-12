@@ -1,0 +1,35 @@
+services:
+  backrest:
+    image: ghcr.io/garethgeorge/backrest:v1.15.1
+    container_name: backrest
+    hostname: backrest
+    environment:
+      - BACKREST_DATA=/data
+      - BACKREST_CONFIG=/config/config.json
+      # Declarative mode: repos, plans and users come from this read-only file.
+      # Remove this line (and the mount below) to manage everything in the UI.
+      - BACKREST_EXTERNAL_CONFIG=/etc/backrest/external-config.json
+      - XDG_CACHE_HOME=/cache
+      - TMPDIR=/tmp
+      - TZ=Etc/UTC
+    volumes:
+      - ./state/data:/data
+      - ./state/config:/config
+      - ./state/cache:/cache
+      # Mount the directory, not the file: editors replace files on save, and a
+      # single-file bind mount keeps showing the container the old copy.
+      - ./declarative:/etc/backrest:ro
+      - ./secrets:/run/secrets:ro
+      # What to back up. Read-only: Backrest only needs write access for restores.
+      - ./sample-data:/userdata:ro
+      # Where the local restic repository lives. Point this at another disk.
+      - ./state/repos:/repos
+    ports:
+      # Loopback only. Put a reverse proxy or a VPN in front for remote access.
+      - "127.0.0.1:9898:9898"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9898/readyz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

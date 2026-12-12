@@ -1,0 +1,39 @@
+{
+  "instance": "homelab",
+  "auth": {
+    "users": [
+      {
+        "name": "admin",
+        "passwordBcrypt": "${file:/run/secrets/admin-bcrypt}"
+      }
+    ]
+  },
+  "repos": [
+    {
+      "id": "local",
+      "uri": "/repos/local",
+      "password": "${file:/run/secrets/repo-password}",
+      "autoInitialize": true,
+      "prunePolicy": {
+        "schedule": { "cron": "0 4 1 * *", "clock": "CLOCK_LAST_RUN_TIME" },
+        "maxUnusedPercent": 10
+      },
+      "checkPolicy": {
+        "schedule": { "cron": "0 5 1 * *", "clock": "CLOCK_LAST_RUN_TIME" },
+        "readDataSubsetPercent": 10
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "local-userdata",
+      "repo": "local",
+      "paths": ["/userdata"],
+      "excludes": ["*.tmp", "*/node_modules/*"],
+      "schedule": { "cron": "0 3 * * *", "clock": "CLOCK_LOCAL" },
+      "retention": {
+        "policyTimeBucketed": { "daily": 7, "weekly": 4, "monthly": 6 }
+      }
+    }
+  ]
+}
