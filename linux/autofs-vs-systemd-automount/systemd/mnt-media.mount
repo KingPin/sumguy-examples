@@ -1,0 +1,11 @@
+# /etc/systemd/system/mnt-media.mount
+# The file name must be the escaped mount path: /mnt/media -> mnt-media.mount
+[Unit]
+Description=NAS media share
+
+[Mount]
+What=nas.lan:/export/media
+Where=/mnt/media
+Type=nfs4
+Options=rw,soft,_netdev
+TimeoutSec=30

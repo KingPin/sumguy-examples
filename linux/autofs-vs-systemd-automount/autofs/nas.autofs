@@ -1,0 +1,4 @@
+# /etc/auto.master.d/nas.autofs
+# Mount point   Map file           Options
+/mnt/nas        /etc/auto.nas      --timeout=300 browse
+/mnt/smb        /etc/auto.cifs     --timeout=300

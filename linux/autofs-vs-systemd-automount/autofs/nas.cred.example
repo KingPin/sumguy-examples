@@ -1,0 +1,4 @@
+# /etc/nas.cred   (chmod 600, owned by root)
+username=youruser
+password=yourpassword
+domain=WORKGROUP

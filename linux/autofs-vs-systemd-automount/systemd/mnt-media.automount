@@ -1,0 +1,11 @@
+# /etc/systemd/system/mnt-media.automount
+# Enable this unit, not the .mount: systemctl enable --now mnt-media.automount
+[Unit]
+Description=Automount NAS media share
+
+[Automount]
+Where=/mnt/media
+TimeoutIdleSec=5min
+
+[Install]
+WantedBy=remote-fs.target

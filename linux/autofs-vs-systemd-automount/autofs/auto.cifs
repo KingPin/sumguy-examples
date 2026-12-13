@@ -1,0 +1,2 @@
+# /etc/auto.cifs  (SMB/CIFS shares; note the leading colon before //)
+photos    -fstype=cifs,rw,credentials=/etc/nas.cred,uid=1000,gid=1000,iocharset=utf8   ://nas.lan/photos
