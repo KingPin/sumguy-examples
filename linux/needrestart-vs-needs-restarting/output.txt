@@ -1,0 +1,38 @@
+== Debian trixie + needrestart
+NEEDRESTART-VER: 3.11
+nothing pending
+PASS  clean box reports nothing
+NEEDRESTART-VER: 3.11
+NEEDRESTART-SVC: exim4.service
+NEEDRESTART-SVC: ssh.service
+NEEDRESTART-SVC: systemd-journald.service
+NEEDRESTART-SVC: systemd-logind.service
+NEEDRESTART-SVC: systemd-manager
+PASS  ssh.service flagged after libssl3t64 swap (apt hook only listed it)
+services to restart:
+  exim4.service
+  ssh.service
+  systemd-journald.service
+  systemd-logind.service
+  systemd-manager
+PASS  check-restarts.sh exits 1
+PASS  ssh.service gone after needrestart -r a
+PASS  systemd-logind.service still deferred
+PASS  with 50-autorestart.conf the apt hook restarts ssh itself
+== Fedora + dnf5 needs-restarting
+dnf5 version 5.4.6.0
+PASS  fresh container: needs-restarting -r exits 0
+Warning: The following services should not be restarted but require a reboot:
+  systemd-journald.service
+sshd.service
+systemd-homed.service
+systemd-resolved.service
+PASS  sshd.service flagged after openssl-libs reinstall
+PASS  needs-restarting -r exits 1 (openssl-libs is a core package)
+reboot: core packages updated since boot
+services to restart:
+  sshd.service
+  systemd-homed.service
+  systemd-resolved.service
+PASS  check-restarts.sh exits 2
+ALL PASS
