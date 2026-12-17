@@ -1,0 +1,12 @@
+{
+  "combined_output": true,
+  "ips": {
+    "monolithic": ["192.168.1.50"]
+  },
+  "cache_domains": {
+    "default": "disabled",
+    "steam": "monolithic",
+    "epicgames": "monolithic",
+    "blizzard": "monolithic"
+  }
+}

@@ -1,0 +1,25 @@
+# LANCache for a home lab that already runs Pi-hole or AdGuard Home.
+# DNS overrides come from your existing resolver (see dns-overrides/).
+# Want LANCache's own DNS instead? Start with: docker compose --profile dns up -d
+services:
+  monolithic:
+    image: lancachenet/monolithic:latest
+    env_file: .env
+    restart: unless-stopped
+    ports:
+      # Bind to the cache IP only, so a reverse proxy on the same host can keep
+      # its own :80/:443 on a different address.
+      - ${LANCACHE_IP}:80:80/tcp
+      - ${LANCACHE_IP}:443:443/tcp
+    volumes:
+      - ${CACHE_ROOT}/cache:/data/cache
+      - ${CACHE_ROOT}/logs:/data/logs
+
+  dns:
+    image: lancachenet/lancache-dns:latest
+    profiles: ["dns"]
+    env_file: .env
+    restart: unless-stopped
+    ports:
+      - ${DNS_BIND_IP}:53:53/udp
+      - ${DNS_BIND_IP}:53:53/tcp
