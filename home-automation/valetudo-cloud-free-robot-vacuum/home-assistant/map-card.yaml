@@ -1,0 +1,4 @@
+# Dashboard card. Needs "Valetudo Map Card" from HACS (Frontend section).
+# "vacuum" is the entity ID without the "vacuum." prefix.
+type: custom:valetudo-map-card
+vacuum: valetudo_yourrobotid

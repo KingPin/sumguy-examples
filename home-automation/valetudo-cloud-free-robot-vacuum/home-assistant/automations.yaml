@@ -1,0 +1,59 @@
+# Replace "yourrobotid" with your robot's identifier (lowercase in entity IDs,
+# original case in MQTT topics), and the area and segment IDs with your own.
+# vacuum.clean_area needs Home Assistant 2026.5.2+ and Valetudo 2026.05.0+, plus
+# a one-time "Map vacuum segments to areas" step in the vacuum entity settings.
+
+- id: valetudo_clean_when_house_empty
+  alias: "Vacuum: clean kitchen and hallway when everyone leaves"
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      below: 1
+      for:
+        minutes: 10
+  conditions:
+    - condition: time
+      weekday: [mon, tue, wed, thu, fri]
+    - condition: state
+      entity_id: vacuum.valetudo_yourrobotid
+      state: docked
+  actions:
+    - action: vacuum.clean_area
+      target:
+        entity_id: vacuum.valetudo_yourrobotid
+      data:
+        cleaning_area_id:
+          - kitchen
+          - hallway
+
+- id: valetudo_go_home_on_arrival
+  alias: "Vacuum: send the robot home when someone arrives"
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      above: 0
+  conditions:
+    - condition: state
+      entity_id: vacuum.valetudo_yourrobotid
+      state: cleaning
+  actions:
+    - action: vacuum.return_to_base
+      target:
+        entity_id: vacuum.valetudo_yourrobotid
+
+# Raw MQTT route: works on any Home Assistant version and exposes options
+# clean_area does not, such as two passes over the same rooms.
+# Segment IDs come from: ROBOT=<ip> ../scripts/valetudo-rest.sh segments
+- id: valetudo_saturday_double_pass
+  alias: "Vacuum: two passes over the kitchen on Saturday morning"
+  triggers:
+    - trigger: time
+      at: "09:30:00"
+  conditions:
+    - condition: time
+      weekday: [sat]
+  actions:
+    - action: mqtt.publish
+      data:
+        topic: valetudo/YourRobotID/MapSegmentationCapability/clean/set
+        payload: '{"segment_ids":["16"],"iterations":2,"customOrder":true}'
