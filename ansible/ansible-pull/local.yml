@@ -1,0 +1,46 @@
+---
+# Runs on the machine itself. ansible-pull targets localhost with a local connection.
+- name: Baseline config for this machine
+  hosts: localhost
+  connection: local
+  become: false   # ansible-pull runs as root from systemd, no sudo needed
+  gather_facts: true
+
+  vars:
+    admin_user: ops
+    base_packages:
+      - git
+      - curl
+      - htop
+      - tmux
+      - unattended-upgrades
+
+  tasks:
+    - name: Install base packages
+      ansible.builtin.apt:
+        name: "{{ base_packages }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create the admin user
+      ansible.builtin.user:
+        name: "{{ admin_user }}"
+        shell: /bin/bash
+        groups: sudo
+        append: true
+        create_home: true
+
+    - name: Turn on unattended security upgrades
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        mode: "0644"
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
+
+    - name: Drop a login banner that says who owns this box
+      ansible.builtin.template:
+        src: templates/motd.j2
+        dest: /etc/motd
+        mode: "0644"

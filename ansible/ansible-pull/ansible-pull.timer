@@ -1,0 +1,10 @@
+[Unit]
+Description=Run ansible-pull every 30 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=30min
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

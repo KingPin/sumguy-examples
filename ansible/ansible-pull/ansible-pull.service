@@ -1,0 +1,15 @@
+[Unit]
+Description=ansible-pull: fetch config repo and apply it to this machine
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=REPO_URL=https://github.com/you/homelab-config.git
+ExecStart=/opt/ansible/bin/ansible-pull \
+  -U ${REPO_URL} \
+  -C main \
+  -d /var/lib/ansible-pull \
+  --clean
+# Give a slow apt run time to finish, but not forever.
+TimeoutStartSec=30min
