@@ -1,0 +1,78 @@
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: app
+  namespace: flux-system
+spec:
+  image: ghcr.io/example/app
+  interval: 5m
+  exclusionList:
+    - "^.*\\.sig$"
+    - "^pr-.*"
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: app-main
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: app
+  filterTags:
+    pattern: '^main-[a-fA-F0-9]+-(?P<ts>[1-9][0-9]*)$'
+    extract: '$ts'
+  policy:
+    numerical:
+      order: asc
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: worker
+  namespace: flux-system
+spec:
+  image: ghcr.io/example/worker
+  interval: 1h
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: worker-release
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: worker
+  policy:
+    semver:
+      range: '>=1.0.0 <2.0.0'
+  digestReflectionPolicy: IfNotPresent
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: homelab
+  namespace: flux-system
+spec:
+  interval: 30m
+  policyChangeDelay: 2m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        email: flux-image-bot@users.noreply.github.com
+        name: flux-image-bot
+      messageTemplate: |
+        [skip ci] Update container images
+
+        {{ .Changed.Summary }}
+    push:
+      branch: flux-image-updates
+  update:
+    path: ./apps
+    strategy: Setters

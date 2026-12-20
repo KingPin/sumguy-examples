@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/example/app:main-3f9a2c1-1765000000 # {"$imagepolicy": "flux-system:app-main"}
+          ports:
+            - containerPort: 8080
+        - name: worker
+          image: ghcr.io/example/worker:1.0.0
