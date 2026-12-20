@@ -1,6 +1,6 @@
 # Hoist bench: Bash v1.9.2 vs Go v2.0.0-rc.2 vs Go v2.2.1
 
-Companion to [My Go Rewrite Was 20x Slower Than Bash](https://sumguy.com/go-rewrite-slower-than-bash/) on SumGuy's Ramblings (Part 1: [Bash to Go: Rewriting a 3,000-Line Script](https://sumguy.com/bash-to-go-rewrite/)).
+Companion to [My Go Rewrite Was 15x Slower Than Bash](https://sumguy.com/go-rewrite-slower-than-bash/) on SumGuy's Ramblings (Part 1: [Bash to Go: Rewriting a 3,000-Line Script](https://sumguy.com/bash-to-go-rewrite/)).
 
 `bench.sh` times three versions of [Hoist](https://github.com/KingPin/hoist) on the same host, back to back:
 
