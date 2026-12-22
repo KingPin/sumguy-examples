@@ -1,0 +1,24 @@
+services:
+  mailserver:
+    image: ghcr.io/docker-mailserver/docker-mailserver:17.0.0
+    container_name: mailserver
+    # Must match the name your MX record points at
+    hostname: mail.example.com
+    env_file: mailserver.env
+    ports:
+      - "25:25"    # inbound from other servers (STARTTLS, no AUTH here)
+      - "465:465"  # submission, implicit TLS
+      - "587:587"  # submission, STARTTLS
+      - "993:993"  # IMAP, implicit TLS
+    volumes:
+      - ./docker-data/dms/mail-data/:/var/mail/
+      - ./docker-data/dms/mail-state/:/var/mail-state/
+      - ./docker-data/dms/mail-logs/:/var/log/mail/
+      - ./docker-data/dms/config/:/tmp/docker-mailserver/
+      - ./docker-data/certbot/certs/:/etc/letsencrypt/:ro
+      - /etc/localtime:/etc/localtime:ro
+    restart: always
+    stop_grace_period: 1m
+    # Needed only with ENABLE_FAIL2BAN=1
+    cap_add:
+      - NET_ADMIN
