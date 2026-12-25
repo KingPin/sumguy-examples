@@ -1,0 +1,7 @@
+server=29.10.0 live-restore=true
+daemon down 0s: line 527
+daemon down 2s: line 1540
+daemon down 4s: line 2088
+daemon down 6s: line 2088
+daemon down 8s: line 2088
+daemon back: line 3440

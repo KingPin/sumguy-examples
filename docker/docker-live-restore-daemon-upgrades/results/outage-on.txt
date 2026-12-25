@@ -1,0 +1,17 @@
+server=29.10.0 live-restore=true
+/web pid=548 started=2026-12-25T14:14:48.843506091Z
+/client pid=680 started=2026-12-25T14:14:49.970287801Z
+/always pid=750 started=2026-12-25T14:14:50.220681295Z
+/norestart pid=810 started=2026-12-25T14:14:50.486961267Z
+start 14:14:53.6
+daemon up 14:15:02.4
+container-by-ip      ok=140  fail=0    first= last=
+container-by-name    ok=59   fail=80   first=14:14:53.8 last=14:15:02.2
+published-host-ip    ok=134  fail=4    first=14:15:01.8 last=14:15:02.1
+published-localhost  ok=58   fail=80   first=14:14:53.7 last=14:15:02.1
+server=29.10.0 live-restore=true
+RESULT: same PIDs, same start times
+norestart: Up 18 seconds
+always: Up 18 seconds
+client: Up 19 seconds
+web: Up 20 seconds

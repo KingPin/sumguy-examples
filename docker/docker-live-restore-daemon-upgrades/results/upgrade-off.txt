@@ -1,0 +1,29 @@
+server=29.10.0 live-restore=false
+/web pid=555 started=2026-12-25T14:14:49.971626179Z
+/client pid=689 started=2026-12-25T14:14:50.907319508Z
+/always pid=761 started=2026-12-25T14:14:51.060972453Z
+/norestart pid=821 started=2026-12-25T14:14:51.204932077Z
+start 14:14:53.3
+Setting up containerd.io (2.4.3-1~debian.13~trixie) ...
+Setting up docker-ce-cli (5:29.10.2-1~debian.13~trixie) ...
+Setting up docker-ce (5:29.10.2-1~debian.13~trixie) ...
+daemon up 14:15:09.0
+container-by-ip      ok=102  fail=18   first=14:14:57.9 last=14:15:08.7
+container-by-name    ok=102  fail=62   first=14:14:57.9 last=14:15:08.7
+published-host-ip    ok=102  fail=101  first=14:14:58.0 last=14:15:08.7
+published-localhost  ok=102  fail=101  first=14:14:58.0 last=14:15:08.7
+server=29.10.2 live-restore=false
+1,4c1,4
+< /web pid=555 started=2026-12-25T14:14:49.971626179Z
+< /client pid=689 started=2026-12-25T14:14:50.907319508Z
+< /always pid=761 started=2026-12-25T14:14:51.060972453Z
+< /norestart pid=821 started=2026-12-25T14:14:51.204932077Z
+---
+> /web pid=3155 started=2026-12-25T14:15:08.669878232Z
+> /client pid=3142 started=2026-12-25T14:15:08.67030026Z
+> /always pid=3143 started=2026-12-25T14:15:08.669526395Z
+> /norestart pid=0 started=2026-12-25T14:14:51.204932077Z
+norestart: Exited (137) 7 seconds ago
+always: Up 6 seconds
+client: Up 6 seconds
+web: Up 6 seconds

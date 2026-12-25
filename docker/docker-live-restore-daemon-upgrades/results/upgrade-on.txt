@@ -1,0 +1,20 @@
+server=29.10.0 live-restore=true
+/web pid=549 started=2026-12-25T14:14:49.359130599Z
+/client pid=684 started=2026-12-25T14:14:50.335033933Z
+/always pid=753 started=2026-12-25T14:14:50.557229099Z
+/norestart pid=810 started=2026-12-25T14:14:50.729615166Z
+start 14:14:53.9
+Setting up containerd.io (2.4.3-1~debian.13~trixie) ...
+Setting up docker-ce-cli (5:29.10.2-1~debian.13~trixie) ...
+Setting up docker-ce (5:29.10.2-1~debian.13~trixie) ...
+daemon up 14:14:59.0
+container-by-ip      ok=106  fail=0    first= last=
+container-by-name    ok=100  fail=6    first=14:14:58.3 last=14:14:58.9
+published-host-ip    ok=102  fail=3    first=14:14:58.5 last=14:14:58.7
+published-localhost  ok=90   fail=5    first=14:14:58.4 last=14:14:59.8
+server=29.10.2 live-restore=true
+RESULT: same PIDs, same start times
+norestart: Up 14 seconds
+always: Up 15 seconds
+client: Up 15 seconds
+web: Up 16 seconds

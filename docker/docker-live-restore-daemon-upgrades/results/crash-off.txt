@@ -1,0 +1,26 @@
+server=29.10.0 live-restore=false
+/web pid=558 started=2026-12-25T14:14:48.843048437Z
+/client pid=691 started=2026-12-25T14:14:49.965625881Z
+/always pid=760 started=2026-12-25T14:14:50.219621547Z
+/norestart pid=819 started=2026-12-25T14:14:50.485582073Z
+start 14:14:52.6
+daemon up 14:15:05.6
+container-by-ip      ok=40   fail=294  first=14:14:54.9 last=14:15:25.6
+container-by-name    ok=19   fail=315  first=14:14:52.6 last=14:15:25.6
+published-host-ip    ok=39   fail=287  first=14:14:54.8 last=14:15:25.6
+published-localhost  ok=19   fail=308  first=14:14:52.7 last=14:15:25.6
+server=29.10.0 live-restore=false
+1,4c1,4
+< /web pid=558 started=2026-12-25T14:14:48.843048437Z
+< /client pid=691 started=2026-12-25T14:14:49.965625881Z
+< /always pid=760 started=2026-12-25T14:14:50.219621547Z
+< /norestart pid=819 started=2026-12-25T14:14:50.485582073Z
+---
+> /web pid=0 started=2026-12-25T14:14:48.843048437Z
+> /client pid=0 started=2026-12-25T14:14:49.965625881Z
+> /always pid=3204 started=2026-12-25T14:15:05.462040676Z
+> /norestart pid=0 started=2026-12-25T14:14:50.485582073Z
+norestart: Exited (137) 23 seconds ago
+always: Up 22 seconds
+client: Exited (137) 23 seconds ago
+web: Exited (0) 33 seconds ago
