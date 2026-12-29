@@ -1,0 +1,28 @@
+== oomd-low swap=1023M job=thrash.py 2000 0
+leak stopped: 14.8s | slowest web reply: 0.07s | failed: 0
+system.slice full avg10=49.74 avg60=26.61 avg300=14.06 total=64937622
+avail 1517M, swap used 36M of 1023M
+web: active  leak unit: signal failed failed  leak procs left: 
+Dec 29 14:26:26.178994 oomlab systemd-oomd[1480]: Considered 22 cgroups for killing, top candidates were:
+Dec 29 14:26:26.179015 oomlab systemd-oomd[1480]:                 Memory Pressure Limit: 0.00%
+Dec 29 14:26:26.179022 oomlab systemd-oomd[1480]:                 Memory Pressure Duration: 0
+Dec 29 14:26:26.179043 oomlab systemd-oomd[1480]:                 Pressure: Avg10: 45.96, Avg60: 12.24, Avg300: 2.73, Total: 8s
+Dec 29 14:26:26.179096 oomlab systemd-oomd[1480]: Killed /system.slice/leak.service due to memory pressure for /system.slice being 49.74% > 10.00% for > 10s with reclaim activity
+Dec 29 14:26:26.179136 oomlab systemd[1]: leak.service: Main process exited, code=killed, status=9/KILL
+Dec 29 14:26:26.284431 oomlab systemd[1]: leak.service: Failed with result 'signal'.
+== oomd-low swap=1023M job=thrash.py 2000 0
+leak stopped: 16.6s | slowest web reply: 0.15s | failed: 0
+system.slice full avg10=64.15 avg60=25.66 avg300=13.54 total=69149104
+avail 64M, swap used 809M of 1023M
+web: active  leak unit: signal deactivating stop-sigterm  leak procs left: 1
+Dec 29 14:26:34.018172 oomlab systemd-oomd[1478]: Considered 22 cgroups for killing, top candidates were:
+Dec 29 14:26:34.018183 oomlab systemd-oomd[1478]:                 Memory Pressure Limit: 0.00%
+Dec 29 14:26:34.018186 oomlab systemd-oomd[1478]:                 Memory Pressure Duration: 0
+Dec 29 14:26:34.018189 oomlab systemd-oomd[1478]:                 Pressure: Avg10: 63.90, Avg60: 16.67, Avg300: 3.72, Total: 12s
+Dec 29 14:26:34.018209 oomlab systemd-oomd[1478]: Killed /system.slice/leak.service due to memory pressure for /system.slice being 64.15% > 10.00% for > 10s with reclaim activity
+Dec 29 14:26:34.018381 oomlab systemd[1]: leak.service: systemd-oomd killed 2 process(es) in this unit.
+Dec 29 14:26:34.018397 oomlab systemd[1]: leak.service: Main process exited, code=killed, status=9/KILL
+
+# 15 s after the first run's kill, the same 10%/10s policy killed Docker itself
+Dec 29 14:26:41.923805 oomlab systemd-oomd[1480]: Killed /system.slice/docker.service due to memory pressure for /system.slice being 10.05% > 10.00% for > 10s with reclaim activity
+Dec 29 14:26:41.931989 oomlab systemd[1]: docker.service: systemd-oomd killed 8 process(es) in this unit.

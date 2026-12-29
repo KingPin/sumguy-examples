@@ -1,0 +1,24 @@
+== kernel swap=1023M job=leak.py 100
+leak stopped: 31.3s | slowest web reply: 0.92s | failed: 0
+system.slice full avg10=22.17 avg60=17.41 avg300=9.86 total=43276728
+avail 1162M, swap used 409M of 1023M
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:24:14.792150 oomlab kernel: python3 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+Dec 29 14:24:18.030540 oomlab kernel: Out of memory: Killed process 1227 (python3) total-vm:2147368kB, anon-rss:1113336kB, file-rss:3208kB, shmem-rss:0kB, UID:0 pgtables:4248kB oom_score_adj:0
+Dec 29 14:24:16.335281 oomlab systemd[1]: leak.service: A process of this unit has been killed by the OOM killer.
+== earlyoom swap=1023M job=leak.py 100
+leak stopped: 25.3s | slowest web reply: 3.83s | failed: 0
+system.slice full avg10=25.67 avg60=16.46 avg300=10.26 total=48091973
+avail 1148M, swap used 410M of 1023M
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:24:55.782450 oomlab earlyoom[1293]: mem avail:     6 of  1397 MiB ( 0.46%), swap free:   94 of 1023 MiB ( 9.19%)
+Dec 29 14:24:55.782450 oomlab earlyoom[1293]: sending SIGTERM to process 1311 uid 0 "python3": oom_score 1118, VmRSS 1127 MiB, cmdline "/usr/bin/python3 /home/lab/kit/leak.py 100"
+Dec 29 14:24:55.888049 oomlab earlyoom[1293]: process 1311 exited after 0.100 seconds
+== oomd-tuned swap=1023M job=leak.py 100
+leak stopped: 35.2s | slowest web reply: 1.00s | failed: 0
+system.slice full avg10=20.29 avg60=17.21 avg300=11.21 total=56748685
+avail 1305M, swap used 271M of 1023M
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:25:48.600882 oomlab kernel: python3 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+Dec 29 14:25:52.964584 oomlab kernel: Out of memory: Killed process 1397 (python3) total-vm:2301028kB, anon-rss:1274060kB, file-rss:3204kB, shmem-rss:0kB, UID:0 pgtables:4540kB oom_score_adj:0
+Dec 29 14:25:50.566818 oomlab systemd[1]: leak.service: A process of this unit has been killed by the OOM killer.

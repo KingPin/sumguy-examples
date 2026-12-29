@@ -1,0 +1,22 @@
+== docker batch-slice: 0::/batch.slice/docker-8a3a88818da82b35a562005991fa83a220e2f
+1798554457 hog die exit=137
+1798554461 hog start exit=
+/hog status=running restarts=1 OOMKilled=false exit=0
+/calm status=running restarts=0 OOMKilled=false exit=0
+PID                 RSS                 COMMAND
+2220                800                 python3 /kit/thrash.py 2000 0
+2245                1538300             python3 /kit/thrash.py 2000 0
+Killed /batch.slice/docker-8a3a88818da82b35a562005991fa83a220e2fd607e86f405ef7dde3ec8a43e97.scope due to memory pressure for /batch.slice being 70.09% > 30.00% for > 10s with reclaim activity
+docker-8a3a88818da82b35a562005991fa83a220e2fd607e86f405ef7dde3ec8a43e97.scope: systemd-oomd killed 2 process(es) in this unit.
+Memory Pressure Monitored CGroups:
+	Path: /batch.slice
+		Memory Pressure Limit: 30.00%
+		Memory Pressure Duration: 10s
+		Pressure: Avg10: 66.83, Avg60: 30.64, Avg300: 8.35, Total: 26s
+		Current Memory Usage: 1.5G
+		Memory Min: 0B
+		Memory Low: 0B
+		Pgscan: 517799
+		Last Pgscan: 517799
+	Path: /user.slice/user-1000.slice/user@1000.service
+		Memory Pressure Limit: 50.00%

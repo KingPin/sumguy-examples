@@ -1,0 +1,9 @@
+earlyoom v1.8.2
+dryrun mode enabled, will not kill anything
+mem total: 1974 MiB, user mem total: 1745 MiB, swap total: 1023 MiB
+sending SIGTERM when mem avail <= 99.00% and swap free <= 100.00%,
+        SIGKILL when mem avail <= 49.50% and swap free <= 50.00%
+mem avail:  1696 of  1744 MiB (97.27%), swap free:  971 of 1023 MiB (94.89%)
+low memory! at or below SIGTERM limits: mem 99.00%, swap 100.00%
+sending SIGTERM to process 721 uid 1000 "systemd": oom_score 734, VmRSS 6 MiB, cmdline "/usr/lib/systemd/systemd --user"
+dryrun, not actually sending any signal

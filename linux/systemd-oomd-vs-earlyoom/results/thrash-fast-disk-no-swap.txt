@@ -1,0 +1,18 @@
+== kernel swap=0M job=thrash.py 1450 600
+leak stopped: NO, still running | slowest web reply: 0.01s | failed: 0
+system.slice full avg10=0.00 avg60=0.01 avg300=0.01 total=256693
+avail 45M, swap used 0M of 0M
+web: active  leak unit: success active running  leak procs left: 2
+== earlyoom swap=0M job=thrash.py 1450 600
+leak stopped: 2.4s | slowest web reply: 0.01s | failed: 0
+system.slice full avg10=0.00 avg60=0.01 avg300=0.01 total=263998
+avail 1364M, swap used 0M of 0M
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:18:19.318938 oomlab earlyoom[2758]: mem avail:   169 of  1758 MiB ( 9.63%), swap free:    0 of    0 MiB ( 0.00%)
+Dec 29 14:18:19.318938 oomlab earlyoom[2758]: sending SIGTERM to process 2774 uid 0 "python3": oom_score 1106, VmRSS 1301 MiB, cmdline "/usr/bin/python3 /home/lab/kit/thrash.py 1450 600"
+Dec 29 14:18:19.361102 oomlab earlyoom[2758]: process 2774 exited after 0.000 seconds
+== oomd-tuned swap=0M job=thrash.py 1450 600
+leak stopped: NO, still running | slowest web reply: 0.01s | failed: 0
+system.slice full avg10=0.00 avg60=0.00 avg300=0.00 total=352359
+avail 47M, swap used 0M of 0M
+web: active  leak unit: success active running  leak procs left: 2

@@ -1,0 +1,43 @@
+== kernel swap=0M rate=100MB/s
+leak stopped: 17.5s | slowest web reply: 0.07s | failed: 0
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:14:48.556269 oomlab systemd[1]: Stopping systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+Dec 29 14:14:48.558335 oomlab systemd[1]: Stopped systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer.
+Dec 29 14:14:48.559403 oomlab systemd[1]: Closed systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+Dec 29 14:15:09.505373 oomlab kernel: python3 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+Dec 29 14:15:09.525072 oomlab kernel: Out of memory: Killed process 2381 (python3) total-vm:1594192kB, anon-rss:1580204kB, file-rss:3072kB, shmem-rss:0kB, UID:0 pgtables:3156kB oom_score_adj:0
+Dec 29 14:15:09.517198 oomlab systemd[1]: leak.service: A process of this unit has been killed by the OOM killer.
+== earlyoom swap=0M rate=100MB/s
+leak stopped: 13.9s | slowest web reply: 0.01s | failed: 0
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:15:10.097471 oomlab earlyoom[2442]: sending SIGTERM when mem avail <= 10.00% and swap free <= 10.00%,
+Dec 29 14:15:10.099686 oomlab earlyoom[2442]: mem avail:  1722 of  1792 MiB (96.11%), swap free:    0 of    0 MiB ( 0.00%)
+Dec 29 14:15:27.014083 oomlab earlyoom[2442]: mem avail:   174 of  1791 MiB ( 9.72%), swap free:    0 of    0 MiB ( 0.00%)
+Dec 29 14:15:27.016395 oomlab earlyoom[2442]: sending SIGTERM to process 2457 uid 0 "python3": oom_score 1115, VmRSS 1326 MiB, cmdline "/usr/bin/python3 /home/lab/kit/leak.py 100"
+Dec 29 14:15:27.128008 oomlab earlyoom[2442]: process 2457 exited after 0.100 seconds
+== oomd-default swap=0M rate=100MB/s
+leak stopped: 16.3s | slowest web reply: 0.12s | failed: 0
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:15:27.014083 oomlab earlyoom[2442]: mem avail:   174 of  1791 MiB ( 9.72%), swap free:    0 of    0 MiB ( 0.00%)
+Dec 29 14:15:27.016395 oomlab earlyoom[2442]: sending SIGTERM to process 2457 uid 0 "python3": oom_score 1115, VmRSS 1326 MiB, cmdline "/usr/bin/python3 /home/lab/kit/leak.py 100"
+Dec 29 14:15:27.128008 oomlab earlyoom[2442]: process 2457 exited after 0.100 seconds
+Dec 29 14:15:27.494558 oomlab systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+Dec 29 14:15:27.496151 oomlab systemd[1]: Starting systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+Dec 29 14:15:27.550334 oomlab systemd-oomd[2519]: No swap; memory pressure usage will be degraded
+Dec 29 14:15:27.552079 oomlab systemd[1]: Started systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer.
+Dec 29 14:15:46.875481 oomlab kernel: python3 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+Dec 29 14:15:46.886437 oomlab kernel: Out of memory: Killed process 2534 (python3) total-vm:1594192kB, anon-rss:1577868kB, file-rss:3144kB, shmem-rss:0kB, UID:0 pgtables:3164kB oom_score_adj:0
+Dec 29 14:15:46.882606 oomlab systemd[1]: leak.service: A process of this unit has been killed by the OOM killer.
+== oomd-tuned swap=0M rate=100MB/s
+leak stopped: 16.3s | slowest web reply: 0.15s | failed: 0
+web: active  leak unit: success active running  leak procs left: 1
+Dec 29 14:15:47.110754 oomlab systemd[1]: Stopping systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+Dec 29 14:15:47.112853 oomlab systemd[1]: Stopped systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer.
+Dec 29 14:15:47.113976 oomlab systemd[1]: Closed systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+Dec 29 14:15:47.364500 oomlab systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+Dec 29 14:15:47.366419 oomlab systemd[1]: Starting systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer...
+Dec 29 14:15:47.409394 oomlab systemd-oomd[2597]: No swap; memory pressure usage will be degraded
+Dec 29 14:15:47.409904 oomlab systemd[1]: Started systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer.
+Dec 29 14:16:06.796419 oomlab kernel: python3 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_COMP|__GFP_ZERO), order=0, oom_score_adj=0
+Dec 29 14:16:06.803749 oomlab kernel: Out of memory: Killed process 2612 (python3) total-vm:1594192kB, anon-rss:1576800kB, file-rss:3148kB, shmem-rss:0kB, UID:0 pgtables:3164kB oom_score_adj:0
+Dec 29 14:16:06.802497 oomlab systemd[1]: leak.service: A process of this unit has been killed by the OOM killer.

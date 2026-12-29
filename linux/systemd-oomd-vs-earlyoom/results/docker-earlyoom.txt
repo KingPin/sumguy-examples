@@ -1,0 +1,6 @@
+== docker earlyoom: 0::/system.slice/docker-a30beac8dc161698e2441d60ebe853a218e7
+/hog status=running restarts=0 OOMKilled=false exit=0
+/calm status=running restarts=0 OOMKilled=false exit=0
+PID                 RSS                 COMMAND
+2129                8132                python3 /kit/thrash.py 2000 0
+sending SIGTERM to process 2160 uid 0 "python3": oom_score 1005, VmRSS 1521 MiB, cmdline "python3 /kit/thrash.py 2000 0"

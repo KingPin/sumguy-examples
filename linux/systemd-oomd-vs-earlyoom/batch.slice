@@ -1,0 +1,7 @@
+[Unit]
+Description=Expendable workloads that systemd-oomd may kill
+
+[Slice]
+ManagedOOMMemoryPressure=kill
+ManagedOOMMemoryPressureLimit=30%
+ManagedOOMMemoryPressureDurationSec=10s

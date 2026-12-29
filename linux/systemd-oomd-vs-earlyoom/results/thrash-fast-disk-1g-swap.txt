@@ -1,0 +1,15 @@
+== kernel swap=1023M job=thrash.py 2000 0
+leak stopped: NO, still running | slowest web reply: 1.10s | failed: 0
+system.slice full avg10=20.32 avg60=8.36 avg300=2.62 total=9449480
+avail 32M, swap used 512M of 1023M
+web: active  leak unit: success active running  leak procs left: 2
+== earlyoom swap=1023M job=thrash.py 2000 0
+leak stopped: NO, still running | slowest web reply: 1.72s | failed: 0
+system.slice full avg10=21.83 avg60=14.55 avg300=5.25 total=19462164
+avail 52M, swap used 562M of 1023M
+web: active  leak unit: success active running  leak procs left: 2
+== oomd-tuned swap=1023M job=thrash.py 2000 0
+leak stopped: NO, still running | slowest web reply: 1.90s | failed: 0
+system.slice full avg10=5.86 avg60=13.69 avg300=6.82 total=27863317
+avail 29M, swap used 517M of 1023M
+web: active  leak unit: success active running  leak procs left: 2
