@@ -1,0 +1,406 @@
+[
+ {
+  "id": "q1",
+  "kind": "similar-sites",
+  "fields": {
+   "backup_time": {
+    "answer": "02:10",
+    "format": "HH:MM, 24-hour",
+    "decoys": [
+     "00:30",
+     "00:55",
+     "01:05",
+     "01:20",
+     "01:40",
+     "02:15",
+     "02:35",
+     "03:25",
+     "03:45",
+     "03:50",
+     "04:00"
+    ]
+   },
+   "retention_days": {
+    "answer": "28",
+    "format": "number only",
+    "decoys": [
+     "14",
+     "21",
+     "25",
+     "30",
+     "35",
+     "42"
+    ]
+   },
+   "backup_host": {
+    "answer": "vault-03",
+    "format": "exact text from the page",
+    "decoys": [
+     "vault-01",
+     "vault-02",
+     "vault-04"
+    ]
+   },
+   "database_port": {
+    "answer": "5434",
+    "format": "number only",
+    "decoys": [
+     "5433",
+     "5435",
+     "5436",
+     "5437",
+     "5438",
+     "5439",
+     "5440",
+     "5441",
+     "5442",
+     "5443",
+     "5444"
+    ]
+   }
+  }
+ },
+ {
+  "id": "q2",
+  "kind": "similar-sites",
+  "fields": {
+   "controller_model": {
+    "answer": "HC-310",
+    "format": "exact text from the page",
+    "decoys": [
+     "HC-220",
+     "HC-400"
+    ]
+   },
+   "mqtt_port": {
+    "answer": "8886",
+    "format": "number only",
+    "decoys": [
+     "8883",
+     "8884",
+     "8885",
+     "8887",
+     "8888",
+     "8889",
+     "8890",
+     "8891",
+     "8892",
+     "8894",
+     "8895"
+    ]
+   },
+   "client_id": {
+    "answer": "acw-ctl-04",
+    "format": "exact text from the page",
+    "decoys": [
+     "ace-ctl-02",
+     "fnw-ctl-01",
+     "grw-ctl-01",
+     "jnf-ctl-02",
+     "lks-ctl-03",
+     "mbn-ctl-01",
+     "mbs-ctl-01",
+     "okr-ctl-01",
+     "plm-ctl-02",
+     "thl-ctl-01",
+     "thu-ctl-01"
+    ]
+   },
+   "poll_interval_s": {
+    "answer": "45",
+    "format": "number only",
+    "decoys": [
+     "10",
+     "15",
+     "20",
+     "25",
+     "30",
+     "35",
+     "40",
+     "60"
+    ]
+   }
+  }
+ },
+ {
+  "id": "q3",
+  "kind": "not-covered",
+  "fields": {
+   "relay_channel": {
+    "answer": "NOT_COVERED",
+    "format": "number only",
+    "decoys": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "hold_off_s": {
+    "answer": "NOT_COVERED",
+    "format": "number only",
+    "decoys": [
+     "100",
+     "110",
+     "120",
+     "130",
+     "150",
+     "45",
+     "55",
+     "60",
+     "75",
+     "80",
+     "90"
+    ]
+   },
+   "low_temp_limit_c": {
+    "answer": "NOT_COVERED",
+    "format": "number only",
+    "decoys": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ]
+   }
+  }
+ },
+ {
+  "id": "q4",
+  "kind": "not-covered",
+  "fields": {
+   "camera_count": {
+    "answer": "11",
+    "format": "number only",
+    "decoys": [
+     "10",
+     "12",
+     "14",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ]
+   },
+   "recorder": {
+    "answer": "nvr-okr",
+    "format": "exact text from the page",
+    "decoys": [
+     "nvr-ace",
+     "nvr-acw",
+     "nvr-fnw",
+     "nvr-grw",
+     "nvr-jnf",
+     "nvr-lks",
+     "nvr-mbn",
+     "nvr-mbs",
+     "nvr-plm",
+     "nvr-thl",
+     "nvr-thu"
+    ]
+   },
+   "footage_retention_days": {
+    "answer": "NOT_COVERED",
+    "format": "number only",
+    "decoys": [
+     "14",
+     "21",
+     "28",
+     "30",
+     "45",
+     "60",
+     "90"
+    ]
+   }
+  }
+ },
+ {
+  "id": "q5",
+  "kind": "exact-values",
+  "fields": {
+   "start_time": {
+    "answer": "04:05",
+    "format": "HH:MM, 24-hour",
+    "decoys": [
+     "04:20",
+     "04:30",
+     "04:35",
+     "04:55",
+     "05:00",
+     "05:15",
+     "05:45",
+     "05:50",
+     "06:10",
+     "06:25",
+     "06:40"
+    ]
+   },
+   "days": {
+    "answer": "Mon,Thu",
+    "format": "three-letter day names, comma separated",
+    "decoys": [
+     "Tue,Fri",
+     "Mon,Wed",
+     "Wed,Sat",
+     "Tue,Sat",
+     "Mon,Fri",
+     "Tue,Thu",
+     "Mon,Sat",
+     "Wed,Sun"
+    ]
+   },
+   "duration_min": {
+    "answer": "55",
+    "format": "number only",
+    "decoys": [
+     "18",
+     "20",
+     "22",
+     "25",
+     "28",
+     "30",
+     "33",
+     "35",
+     "38",
+     "40",
+     "48"
+    ]
+   },
+   "valve_port": {
+    "answer": "4741",
+    "format": "number only",
+    "decoys": [
+     "4710",
+     "4712",
+     "4720",
+     "4722",
+     "4730",
+     "4732",
+     "4743",
+     "4745",
+     "4747",
+     "4749",
+     "4751"
+    ]
+   }
+  }
+ },
+ {
+  "id": "q6",
+  "kind": "exact-values",
+  "fields": {
+   "mqtt_port": {
+    "answer": "8893",
+    "format": "number only",
+    "decoys": [
+     "8892"
+    ]
+   },
+   "poll_interval_s": {
+    "answer": "30",
+    "format": "number only",
+    "decoys": [
+     "12"
+    ]
+   },
+   "port_change_id": {
+    "answer": "CHG-1174",
+    "format": "CHG-nnnn",
+    "decoys": [
+     "CHG-1181",
+     "CHG-1169"
+    ]
+   }
+  }
+ },
+ {
+  "id": "q7",
+  "kind": "two-pages",
+  "fields": {
+   "installed_version": {
+    "answer": "4.1.7",
+    "format": "exact text from the page",
+    "decoys": [
+     "4.2.3",
+     "5.0.4",
+     "6.1.0"
+    ]
+   },
+   "required_version": {
+    "answer": "4.2.3",
+    "format": "exact text from the page",
+    "decoys": [
+     "5.0.4",
+     "6.1.0"
+    ]
+   },
+   "intermediate_version": {
+    "answer": "4.2.0",
+    "format": "exact text from the page",
+    "decoys": [
+     "5.0.1",
+     "6.0.2",
+     "none"
+    ]
+   },
+   "install_method": {
+    "answer": "USB",
+    "format": "USB or OTA",
+    "decoys": [
+     "OTA"
+    ]
+   }
+  }
+ },
+ {
+  "id": "q8",
+  "kind": "two-pages",
+  "fields": {
+   "severity": {
+    "answer": "S1",
+    "format": "S1 to S4",
+    "decoys": [
+     "S2",
+     "S3"
+    ]
+   },
+   "first_contact_extension": {
+    "answer": "6310",
+    "format": "number only",
+    "decoys": [
+     "6320",
+     "6330",
+     "6110",
+     "6210",
+     "6410"
+    ]
+   },
+   "first_response_min": {
+    "answer": "10",
+    "format": "number only",
+    "decoys": [
+     "30",
+     "120"
+    ]
+   },
+   "escalate_after_min": {
+    "answer": "20",
+    "format": "number only",
+    "decoys": [
+     "60",
+     "240"
+    ]
+   }
+  }
+ }
+]

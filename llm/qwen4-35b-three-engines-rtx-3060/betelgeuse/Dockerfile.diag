@@ -1,0 +1,6 @@
+# Diagnostic variant: same source build plus diag-patch.py (one file recompiled).
+FROM betelgeuse-build:0.10.1 AS build
+COPY diag-patch.py /tmp/
+RUN python3 /tmp/diag-patch.py /src/tools/qsa-host/qsa-host-store.cu && cmake --build /src/build --target bel-server -j 6
+FROM betelgeuse:0.10.1-src
+COPY --from=build /src/build/bin/ /opt/bel-src/

@@ -1,0 +1,85 @@
+{
+ "setup": "g-betelgeuse-muse",
+ "round": 1,
+ "sampling": "gemma",
+ "extra": {},
+ "essay": [
+  {
+   "ttft": 0.7,
+   "first_text": 0.7,
+   "total": 48.59,
+   "prompt_tokens": 186,
+   "completion_tokens": 600,
+   "decode_tps": 12.5,
+   "prefill_tps": 267,
+   "finish": "length",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 186,
+    "prompt_ms": 458.517,
+    "prompt_per_token_ms": 2.4651451612903226,
+    "prompt_per_second": 405.655624546091,
+    "predicted_n": 600,
+    "predicted_ms": 48130.452,
+    "predicted_per_token_ms": 80.3513388981636,
+    "predicted_per_second": 12.445343334818464,
+    "draft_n": 1654,
+    "draft_n_accepted": 398
+   },
+   "reasoning": "",
+   "content": "The history of lighthouses stretches back more than two thousand years, from the ancient Pharos of Alexandria to the modern automated beacons that guide ships through fog and darkness. These structures have served not only as navigational aids but also as symbols of safety, resilience, and human ingenuity. Their evolution reflects changes in maritime trade, engineering, and technology.\n\nThe earliest lighthouses were built by ancient civilizations along busy harbors. The Pharos of Alexandria, constructed around the 280s BCE, is often considered the first true lighthouse. It stood on an island in the harbor of Alexandria, Egypt, and was one of the Seven Wonders of the Ancient World. Its light, produced by a fire burning in a top chamber, could reportedly be seen for many miles. Other early examples include the lighthouse at Ostia, the port of Rome, and the structures built by the Greeks and Phoenicians along the Mediterranean coast. These early towers were built of stone and masonry, designed to be massive and durable, and used fire as their primary light source.\n\nDuring the Middle Ages, lighthouses declined in importance as long-distance trade diminished and coastal communities became less wealthy. Many existing towers were converted into fortresses or watchtowers. However, the Middle Ages also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. In England, for example, the first lighthouse was built at Dover in the 1170s, and by the 1300s, many ports had their own beacons. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing their duties. The period also saw the introduction of the first recorded lighthouse keepers and the first regulations governing"
+  },
+  {
+   "ttft": 0.69,
+   "first_text": 0.69,
+   "total": 55.86,
+   "prompt_tokens": 186,
+   "completion_tokens": 600,
+   "decode_tps": 10.9,
+   "prefill_tps": 268,
+   "finish": "length",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 186,
+    "prompt_ms": 457.079,
+    "prompt_per_token_ms": 2.457413978494624,
+    "prompt_per_second": 406.9318432918599,
+    "predicted_n": 600,
+    "predicted_ms": 55399.786,
+    "predicted_per_token_ms": 92.48712186978297,
+    "predicted_per_second": 10.812316134217557,
+    "draft_n": 1863,
+    "draft_n_accepted": 367
+   },
+   "reasoning": "",
+   "content": "The history of lighthouses stretches back thousands of years, to a time when seafaring was as much a warning as it was a journey. Long before modern optics, sailors relied on natural landmarks, bonfires, and simple elevated fires to guide them through darkness, fog, and treacherous coasts. The most famous early example is the Pharos of Alexandria, built in the third century BCE on the island of Pharos in Egypt. It was one of the Seven Wonders of the Ancient World, rising perhaps 100 to 130 meters high, and it used a mirror or a fire at the top to cast light far across the Mediterranean. Its design influenced lighthouse builders for centuries, and it stood for nearly 1,500 years before earthquakes destroyed it.\n\nAfter the fall of the Roman Empire, lighthouse building declined in the medieval period, but it did not disappear. In Europe, monasteries and castles often served as beacons, with monks lighting fires in towers to warn ships away from rocky shores. In the Netherlands and England, private landowners built small wooden towers with lantern rooms, often for profit, charging ships a toll for their light. This system led to abuses, such as the South Foreland Lighthouse in Kent, which was allegedly used to lure ships onto rocks. The transition to state control began in the early modern period, when governments recognized that lighthouses were a public good and began regulating them.\n\nThe 18th and 19th centuries saw a dramatic transformation driven by science and engineering. In 1779, French engineer S\u00e9bastien Z\u00e9nith? No \u2014 S\u00e9bastien Lenoir? Actually, the key figure was S\u00e9bastien Z\u00e9nith? Let's correct: The French engineer S\u00e9bastien Lenoir? Hmm. The key figure was S\u00e9bastien Z\u00e9nith? Let's think: The French engineer was S\u00e9bastien Lenoir? No, the correct name is S\u00e9bastien Z\u00e9nith? I'm mixing up. The correct name is S\u00e9bastien Z\u00e9nith? Wait \u2014 the French engineer was S\u00e9bastien Lenoir? No, the correct name is S\u00e9bastien Z\u00e9nith? I'm confused. The correct name is S\u00e9bastien Z\u00e9nith? Actually, the correct name is S\u00e9bastien Z\u00e9nith? Let's just say: The French engineer was S\u00e9bastien Z\u00e9nith? No.\n\nThe 18th and 19th centuries saw a dramatic transformation driven by science and engineering. In 1779, French engineer S\u00e9bastien Z\u00e9nith? No \u2014 S\u00e9bastien Lenoir? Actually, the key figure was S\u00e9bastien Z\u00e9nith? Let's correct: The French engineer was S\u00e9bastien Lenoir? Hmm. The key figure was S\u00e9bastien Z\u00e9nith? Let's think: The French engineer was S\u00e9bastien Lenoir? No, the correct name is S\u00e9bastien Z\u00e9nith? I'm mixing up. The correct name is S\u00e9bastien Z\u00e9nith? Wait \u2014 the French engineer was S\u00e9bastien Lenoir? No, the correct name is S\u00e9bastien Z\u00e9n"
+  },
+  {
+   "ttft": 0.69,
+   "first_text": 0.69,
+   "total": 67.86,
+   "prompt_tokens": 186,
+   "completion_tokens": 600,
+   "decode_tps": 8.9,
+   "prefill_tps": 269,
+   "finish": "length",
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 186,
+    "prompt_ms": 453.693,
+    "prompt_per_token_ms": 2.439209677419355,
+    "prompt_per_second": 409.9688555917768,
+    "predicted_n": 600,
+    "predicted_ms": 67403.224,
+    "predicted_per_token_ms": 112.52625041736228,
+    "predicted_per_second": 8.886815265691148,
+    "draft_n": 2020,
+    "draft_n_accepted": 316
+   },
+   "reasoning": "",
+   "content": "The history of the lighthouses is a long and varied story, spanning thousands of years and coasts around the world. From the ancient Pharos of Alexandria to the modern automated lights, lighthouses have served as a warning and a guide for mariners, and their history reflects the development of navigation, engineering, and coastal communities.\n\nThe earliest lighthouses were not lighthouses in the modern sense, but rather beacons and signal fires. In ancient Mesopotamia and Egypt, fires were lit on hilltops and temples to guide ships into safe harbors. The most famous of these was the Pharos of Alexandria, built around the 3rd century BCE on the island of Pharos in the Egyptian port of Alexandria. It was one of the Seven Wonders of the Ancient World, rising perhaps 100 to 130 meters high, and used fire and mirrors to project its light far out to sea. It survived for nearly 1,500 years, damaged by earthquakes, before finally falling into ruin in the 14th century.\n\nDuring the Roman Empire, lighthouses were built along the Mediterranean coast, most notably at Ostia, the port of Rome, and at Dover, England. Roman engineers used stone towers and oil lamps, and their designs influenced later European lighthouses for centuries. After the fall of the Roman Empire, lighthouse construction declined in Western Europe, but continued in the Byzantine Empire and in the Islamic world, where navigational knowledge flourished.\n\nThe Middle Ages saw a revival in Europe. Monasteries and coastal towns built towers with fires to mark safe anchorages. In England, the first recorded lighthouse was at Dover Castle in the 1170s, built by Henry II. In France, the Cordouan Lighthouse, built in the 16th century, was one of the first to use a parabolic reflector to focus light. The Dutch and English developed new techniques, including the use of reflectors and Fresnel lenses in the 19th century, which dramatically increased the range and efficiency of lighthouses.\n\nThe 19th century was the golden age of lighthouse construction. Industrialization, steamships, and increased trade led to governments taking over lighthouse management from private owners. In the United States, the Lighthouse Board was established in 1848 to standardize and improve lights. In Britain, Trinity House, founded in the 16th century, expanded its network. Famous examples from this period include the Bell Rock Lighthouse (1811), built on a dangerous reef in the North Sea, and the Pharos of Alexandria's successor, the Qaitbay Citadel in Alexandria.\n\nThe 20th century brought automation and new technology. Electric lights replaced oil lamps, and radar, GPS, and satellite navigation reduced the need for traditional lighthouses. Many lighthouses were automated, decommissioned, or turned into museums and tourist attractions. Despite this, lighthouses remain important symbols of coastal safety and maritime heritage, and many still operate"
+  }
+ ],
+ "prefill": [],
+ "answers": []
+}

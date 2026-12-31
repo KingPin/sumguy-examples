@@ -1,0 +1,18 @@
+# Betelgeuse v0.10.1 built from unmodified source with the CUB version (3.3.4) that its NVFP4/BasinKV path requires.
+# The official release tarball is compiled against another CUB, which disables that path (upstream issue 26).
+FROM nvidia/cuda:13.3.1-devel-ubuntu24.04 AS build
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential cmake git ca-certificates libssl-dev liburing-dev python3
+RUN echo "toolkit CUB:" && grep -rh "define CUB_VERSION " /usr/local/cuda/include/cub/version.cuh /usr/local/cuda/include/cccl/cub/version.cuh 2>/dev/null | head -1
+RUN git init -q /src && cd /src && git remote add origin https://github.com/Betelgeuse-AI/Betelgeuse.git \
+ && git fetch -q --depth 1 origin 2e978aafe3319ac1bcd1f229f055f7f6fd884932 && git checkout -q FETCH_HEAD
+WORKDIR /src
+RUN S=$(dirname $(find /usr/local/cuda/ -name libcuda.so | head -1)); ln -sf libcuda.so $S/libcuda.so.1; export LDFLAGS="-Wl,-rpath-link,$S"; \
+ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_IS_DEV=OFF -DGGML_CUDA=ON -DGGML_CUDA_FA=ON -DGGML_CUDA_GRAPHS=ON \
+  -DGGML_CUDA_ARCHITECTURES=86 -DCMAKE_CUDA_ARCHITECTURES=86 -DGGML_NATIVE=ON -DGGML_CUDA_CCCL_VERSION=v3.3.4 \
+  -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_UI=OFF -DCMAKE_INSTALL_RPATH='$ORIGIN' -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
+ && nice -n 19 cmake --build build --target bel-server -j 6
+# The toolkit image ships NCCL, which the build links; the runtime image needs the library.
+RUN cp -L $(ldconfig -p | awk '/libnccl.so.2 /{print $NF; exit}') /src/build/bin/libnccl.so.2
+FROM betelgeuse:0.10.1
+COPY --from=build /src/build/bin/ /opt/bel-src/
+ENV LD_LIBRARY_PATH=/opt/bel-src:/opt/betelgeuse/lib PATH=/opt/bel-src:/opt/betelgeuse/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

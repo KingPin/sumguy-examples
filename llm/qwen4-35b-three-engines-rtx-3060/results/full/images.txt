@@ -1,0 +1,4 @@
+ghcr.io/ggml-org/llama.cpp:server-cuda sha256:be3d4d956db624268f4d5cbe265b699a2b24c0c23e3fb24e578dcae5b06c89d5
+betelgeuse:0.10.1 sha256:a22a8d8deab772d1b016df8b6421b721b2c9a027e0caa644a91a2dccc76df99b
+betelgeuse:0.10.1-diag sha256:4ee1fc215e3ad597ae3845a86f9ac16b118f3ebea0e3a78cb1e3e377e7b82db6
+ghcr.io/niko1221/strata:0.2.44-cuda13 sha256:c6a2b2c6eb7f17d853a7995134919591e33f4783f224986b9dd2ad866462cc47

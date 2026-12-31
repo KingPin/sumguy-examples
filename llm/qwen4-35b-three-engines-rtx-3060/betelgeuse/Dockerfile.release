@@ -1,0 +1,7 @@
+# Betelgeuse v0.10.1 from the official release tarball (bundles its CUDA 13 libs).
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
+ADD bel.tar.gz /opt/betelgeuse/
+ENV LD_LIBRARY_PATH=/opt/betelgeuse/lib PATH=/opt/betelgeuse/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+EXPOSE 8080
+ENTRYPOINT ["bel-server"]
