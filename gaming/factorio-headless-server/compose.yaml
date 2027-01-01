@@ -1,0 +1,17 @@
+services:
+  factorio:
+    image: factoriotools/factorio:stable-2.1.28
+    container_name: factorio
+    restart: unless-stopped
+    stop_grace_period: 2m
+    ports:
+      - "34197:34197/udp"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      DLC_SPACE_AGE: "false"     # "true" only if every player owns Space Age
+      GENERATE_NEW_SAVE: "true"  # skipped once saves/homelab.zip exists
+      SAVE_NAME: homelab
+      LOAD_LATEST_SAVE: "true"   # newest zip in saves/ wins on every start
+    volumes:
+      - ./data:/factorio

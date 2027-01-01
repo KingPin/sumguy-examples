@@ -1,0 +1,23 @@
+{
+  "name": "Homelab Factory",
+  "description": "Friends only",
+  "tags": [
+    "private"
+  ],
+  "max_players": 0,
+  "visibility": {
+    "public": false,
+    "lan": true
+  },
+  "username": "",
+  "token": "",
+  "game_password": "change-me",
+  "require_user_verification": true,
+  "allow_commands": "admins-only",
+  "autosave_interval": 5,
+  "autosave_slots": 12,
+  "autosave_only_on_server": true,
+  "auto_pause": true,
+  "non_blocking_saving": false,
+  "afk_autokick_interval": 0
+}
