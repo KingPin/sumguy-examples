@@ -1,6 +1,6 @@
 services:
   mailserver:
-    image: ghcr.io/docker-mailserver/docker-mailserver:17.0.0
+    image: ghcr.io/docker-mailserver/docker-mailserver:18.1.3
     container_name: mailserver
     # Must match the name your MX record points at
     hostname: mail.example.com
@@ -19,6 +19,9 @@ services:
       - /etc/localtime:/etc/localtime:ro
     restart: always
     stop_grace_period: 1m
+    healthcheck:
+      test: dms-healthcheck
+      start_period: 30s
     # Needed only with ENABLE_FAIL2BAN=1
     cap_add:
       - NET_ADMIN

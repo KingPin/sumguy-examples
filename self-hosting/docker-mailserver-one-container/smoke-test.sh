@@ -16,7 +16,7 @@ run --server localhost --port 587 --tls --auth-user "$USER_ADDR" --auth-password
     --from "$OTHER" --to "$OTHER"
 
 echo "3. Open relay check on 25 (expect 554 Relay access denied)"
-run --server 127.0.0.1 --port 25 --from tester@gmail.com --to someone@gmail.com
+run --server 127.0.0.1 --port 25 --from tester@gmail.com --to someone@gmail.com --quit-after RCPT
 
 echo "4. GTUBE spam pattern on 25 (expect 554 Gtube pattern with Rspamd)"
 run --server 127.0.0.1 --port 25 --from tester@gmail.com --to "$USER_ADDR" \
