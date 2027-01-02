@@ -10,7 +10,7 @@ Companion to the article: [Home Assistant Blueprints: Reusable Automations](http
 
 ## Prerequisites
 - Home Assistant 2024.10.0 or newer (the blueprints use the plural `triggers:`/`conditions:`/`actions:` syntax)
-- Written against the 2026.11 docs. The YAML parses and every key is a documented one, but the files were not run on a live instance. Test with a spare light first.
+- Written against the 2026.11 docs. The YAML parses and every key is a documented one, but the files were not run on a live instance with real devices. The motion light's "only when dark" re-trigger was checked with simulated entities in a Home Assistant 2026.12.4 container on 2027-01-02. Test with a spare light first.
 
 ## How to install
 ### Option A: import by URL

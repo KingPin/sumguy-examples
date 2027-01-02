@@ -1,6 +1,7 @@
 # One blueprint, three rooms. Inputs are flat by name,
 # even the ones declared inside a section.
-- alias: Hallway motion light
+- id: hallway_motion_light
+  alias: Hallway motion light
   use_blueprint:
     path: sumguy/motion_light.yaml
     input:
@@ -9,7 +10,8 @@
         entity_id: light.hallway
       no_motion_wait: 60
 
-- alias: Kitchen motion light
+- id: kitchen_motion_light
+  alias: Kitchen motion light
   use_blueprint:
     path: sumguy/motion_light.yaml
     input:
@@ -21,7 +23,8 @@
       lux_sensor: sensor.kitchen_lux
       dark_below: 30
 
-- alias: Garage door alert
+- id: garage_door_alert
+  alias: Garage door alert
   use_blueprint:
     path: sumguy/door_open_alert.yaml
     input:

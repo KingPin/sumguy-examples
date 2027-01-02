@@ -95,14 +95,22 @@ triggers:
     from: "off"
     to: "on"
 
+# A run that is already waiting must always restart, otherwise the light's own
+# glow fails the lux check and the old run switches it off on an occupied room.
 conditions:
-  - condition: time
-    after: !input active_after
-  - condition: template
-    value_template: >
-      {{ not only_when_dark
-         or lux_sensor == ''
-         or states(lux_sensor) | float(0) < dark_below | float(0) }}
+  - condition: or
+    conditions:
+      - condition: template
+        value_template: "{{ this.attributes.current | default(0) > 0 }}"
+      - condition: and
+        conditions:
+          - condition: time
+            after: !input active_after
+          - condition: template
+            value_template: >
+              {{ not only_when_dark
+                 or lux_sensor == ''
+                 or states(lux_sensor) | float(0) < dark_below | float(0) }}
 
 actions:
   - alias: Turn on the light
