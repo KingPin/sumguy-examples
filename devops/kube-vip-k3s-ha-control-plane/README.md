@@ -39,11 +39,22 @@ kube-vip runs as a DaemonSet on the k3s server nodes. One server holds a virtual
 
 3. On servers 2 and 3, copy `k3s/server-join-config.yaml` to `/etc/rancher/k3s/config.yaml` and run the same install command. On agents, copy `k3s/agent-config.yaml` and install with `curl -sfL https://get.k3s.io | sh -s - agent` (a bare `sh -` installs a server).
 
-4. Check the VIP, then point your kubeconfig at it:
+4. Check the VIP, then point your kubeconfig at it. On server 1, copy the kubeconfig somewhere your user can read:
 
    ```bash
+   sudo install -m 600 -o "$USER" /etc/rancher/k3s/k3s.yaml ~/k3s.yaml
+   ```
+
+   Then on your laptop (replace `user` with your login):
+
+   ```bash
+   mkdir -p ~/.kube
+   scp user@192.168.1.11:k3s.yaml ~/.kube/k3s.yaml
+   ssh user@192.168.1.11 rm k3s.yaml
+   chmod 600 ~/.kube/k3s.yaml
+   sed -i -E 's#https://(127\.0\.0\.1|192\.168\.1\.11):6443#https://192.168.1.50:6443#' ~/.kube/k3s.yaml
+   export KUBECONFIG=~/.kube/k3s.yaml
    kubectl -n kube-system get lease plndr-cp-lock -o jsonpath='{.spec.holderIdentity}{"\n"}'
-   sed -i -E 's#https://(127\.0\.0\.1|192\.168\.1\.11):6443#https://192.168.1.50:6443#' ~/.kube/config
    ```
 
 ### Lab: time a failover on your laptop
