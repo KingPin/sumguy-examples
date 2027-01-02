@@ -9,10 +9,10 @@ Two self-contained Compose stacks for the post [Shlink vs YOURLS: Self-Hosted Sh
 
 ## Tested versions
 
-Tested 2026-11-02 with Docker 29.9.2 and Docker Compose 5.6.1.
+Tested 2026-11-02 with Docker 29.9.2 and Docker Compose 5.6.1. Shlink 5.1.9 and web client 4.9.1 checked 2027-01-02 (the web client only for an HTTP 200). Shlink 5.2.0 and 5.2.1 dropped the port from returned short links on localhost, so the pin stays on 5.1.9.
 
-- `shlinkio/shlink:5.1.8` (RoadRunner image)
-- `shlinkio/shlink-web-client:4.9.0`
+- `shlinkio/shlink:5.1.9` (RoadRunner image)
+- `shlinkio/shlink-web-client:4.9.1`
 - `postgres:17-alpine`
 - `yourls:1.10.6-apache`
 - `mariadb:11.4`
@@ -24,6 +24,7 @@ cd shlink
 cp .env.example .env
 # edit .env: set INITIAL_API_KEY and DB_PASSWORD
 docker compose up -d
+set -a; . ./.env; set +a   # the curl commands below need INITIAL_API_KEY
 curl localhost:8080/rest/health
 ```
 

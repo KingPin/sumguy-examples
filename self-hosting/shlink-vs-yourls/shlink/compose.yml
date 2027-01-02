@@ -15,7 +15,7 @@ services:
       retries: 10
 
   shlink:
-    image: shlinkio/shlink:5.1.8
+    image: shlinkio/shlink:5.1.9
     restart: unless-stopped
     depends_on:
       db:
@@ -34,7 +34,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
 
   web-client:
-    image: shlinkio/shlink-web-client:4.9.0
+    image: shlinkio/shlink-web-client:4.9.1
     restart: unless-stopped
     depends_on:
       - shlink
