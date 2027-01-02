@@ -1,6 +1,6 @@
 # sudo vs doas vs run0: companion kit
 
-Rules for the same job in three tools: let members of group `svc` run one command as root without a password, and refuse everything else.
+sudo and doas rules for one job: let members of group `svc` run one command as root without a password, and refuse everything else. run0 can't scope a command, so the polkit file is the closest `systemctl` equivalent.
 
 Article: https://sumguy.com/sudo-vs-doas-vs-run0/
 
