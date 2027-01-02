@@ -35,54 +35,59 @@ export OPENAI_BASE_URL=http://localhost:11434/v1 MODEL=your-model-tag
 export OPENAI_BASE_URL=http://localhost:8080/v1 MODEL=your-model-name
 ```
 
+Each run block sits in parentheses on purpose. Both `.env` files define `POSTGRES_PASSWORD`, and a shell variable beats `.env` in Compose, so the subshell stops one stack's secrets from leaking into the other. The parentheses and wait loops were added after the test run and haven't been run against the stacks.
+
 ## Run Langfuse
 
-```bash
-cd langfuse
-cp .env.example .env        # replace every CHANGEME (openssl rand -hex 32)
-docker compose up -d
-# UI: http://localhost:3200  login: admin@example.com + LANGFUSE_INIT_USER_PASSWORD
-
-set -a; . ./.env; set +a
-export LANGFUSE_PUBLIC_KEY=$LANGFUSE_INIT_PROJECT_PUBLIC_KEY
-export LANGFUSE_SECRET_KEY=$LANGFUSE_INIT_PROJECT_SECRET_KEY
-export LANGFUSE_HOST=http://localhost:3200
-cd ..
-uv run --with langfuse==5.2.0 --with openai trace_demo.py langfuse
-```
-
-Check that the trace arrived. In v4 the old `/api/public/traces` endpoint returns 404 on a fresh install, so query the v2 observations API:
+First, from the kit folder, run `cp langfuse/.env.example langfuse/.env` and replace every `CHANGEME` (`openssl rand -hex 32`).
 
 ```bash
-curl -s -u "$LANGFUSE_PUBLIC_KEY:$LANGFUSE_SECRET_KEY" \
-  "http://localhost:3200/api/public/v2/observations?limit=5&fields=core,basic,io,usage"
+(
+  cd langfuse && docker compose up -d
+  # UI: http://localhost:3200  login: admin@example.com + LANGFUSE_INIT_USER_PASSWORD
+  until curl -sf -o /dev/null http://localhost:3200/api/public/health; do sleep 2; done
+
+  set -a; . ./.env; set +a
+  export LANGFUSE_PUBLIC_KEY=$LANGFUSE_INIT_PROJECT_PUBLIC_KEY
+  export LANGFUSE_SECRET_KEY=$LANGFUSE_INIT_PROJECT_SECRET_KEY
+  export LANGFUSE_HOST=http://localhost:3200
+  cd ..
+  uv run --with langfuse==5.2.0 --with openai trace_demo.py langfuse
+
+  # Check that the trace arrived (give ingestion a few seconds).
+  # In v4 the old /api/public/traces returns 404 on a fresh install.
+  sleep 10
+  curl -s -u "$LANGFUSE_PUBLIC_KEY:$LANGFUSE_SECRET_KEY" \
+    "http://localhost:3200/api/public/v2/observations?limit=5&fields=core,basic,io,usage"
+)
 ```
 
 ## Run Phoenix
 
-```bash
-cd phoenix
-cp .env.example .env        # replace every CHANGEME (openssl rand -hex 24)
-docker compose up -d
-# UI: http://localhost:6106  (OTLP/HTTP on 6106, OTLP/gRPC on 4417)
-
-set -a; . ./.env; set +a
-export PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6106
-export PHOENIX_API_KEY=$PHOENIX_ADMIN_SECRET
-cd ..
-uv run --with arize-phoenix-otel==0.17.3 \
-  --with openinference-instrumentation-openai==0.1.69 \
-  --with openai trace_demo.py phoenix
-```
-
-Check that the span arrived:
+First, from the kit folder, run `cp phoenix/.env.example phoenix/.env` and replace every `CHANGEME` (`openssl rand -hex 24`).
 
 ```bash
-curl -s -H "Authorization: Bearer $PHOENIX_ADMIN_SECRET" \
-  "http://localhost:6106/v1/projects/demo/spans?limit=5"
+(
+  cd phoenix && docker compose up -d
+  # UI: http://localhost:6106  (OTLP/HTTP on 6106, OTLP/gRPC on 4417)
+  until curl -sf -o /dev/null http://localhost:6106; do sleep 2; done
+
+  set -a; . ./.env; set +a
+  export PHOENIX_COLLECTOR_ENDPOINT=http://localhost:6106
+  export PHOENIX_API_KEY=$PHOENIX_ADMIN_SECRET
+  cd ..
+  uv run --with arize-phoenix-otel==0.17.3 \
+    --with openinference-instrumentation-openai==0.1.69 \
+    --with openai trace_demo.py phoenix
+
+  # Check that the span arrived.
+  sleep 5
+  curl -s -H "Authorization: Bearer $PHOENIX_ADMIN_SECRET" \
+    "http://localhost:6106/v1/projects/demo/spans?limit=5"
+)
 ```
 
-Phoenix reads `PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD` to set the first admin password. The kit does not set it, and the UI login was not exercised during testing: the checks above use the bearer token.
+Sign in to the UI as `admin@localhost` with the `PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD` from `.env`. The UI login was not exercised during testing: the checks above use the bearer token.
 
 ## Clean up
 

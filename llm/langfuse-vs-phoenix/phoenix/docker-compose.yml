@@ -14,6 +14,8 @@ services:
       PHOENIX_SECRET: ${PHOENIX_SECRET}
       # Bearer token for scripts. Authenticates as the first admin user.
       PHOENIX_ADMIN_SECRET: ${PHOENIX_ADMIN_SECRET}
+      # Password for the UI login admin@localhost (Phoenix default is "admin").
+      PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD: ${PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD:?set in .env}
 
   db:
     image: postgres:17
