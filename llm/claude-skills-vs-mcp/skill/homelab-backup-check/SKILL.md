@@ -1,6 +1,6 @@
 ---
 name: homelab-backup-check
-description: Checks whether a backup directory (restic, borg, rsync, tar dumps) is fresh by looking at the newest file's modification time. Use when the user asks if backups are current, healthy, or have stopped running.
+description: Checks whether a backup directory (restic, borg, tar dumps, success markers) is fresh by looking at the newest file's modification time. Use when the user asks if backups are current, healthy, or have stopped running.
 ---
 
 # Homelab backup freshness check
@@ -20,5 +20,6 @@ python3 scripts/check_backups.py /srv/backups --max-age-hours 26
 ## House rules
 
 - Daily jobs use the default 26 hour limit (24 hours plus slack). Weekly jobs use `--max-age-hours 180`.
+- `rsync -a` keeps source modification times. For rsync jobs, check a marker folder the job touches only on success.
 - The check only proves a file was written recently. For restic, also suggest `restic check`. For borg, `borg check`.
 - Never delete or modify anything in the backup directory.
