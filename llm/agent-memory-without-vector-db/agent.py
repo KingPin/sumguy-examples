@@ -67,7 +67,8 @@ def main():
     mem = FileMemory(a.dir) if a.backend == "files" else FtsMemory(f"{a.dir}/memory.db")
 
     system = ("You are a personal assistant with long-term memory. Save durable facts, "
-              "preferences, and decisions with remember. Use recall before answering "
+              "preferences, and decisions with remember. Before remember, call recall and "
+              "reuse an existing key to update it. Use recall before answering "
               "questions about the user. Use forget when a memory is wrong.")
     # The files backend keeps its index in the prompt. FTS keeps it behind recall.
     if a.backend == "files":
