@@ -12,7 +12,7 @@ def cosine(a, b):
 
 
 class SemanticCache:
-    def __init__(self, embed, threshold=0.92, ttl=3600, clock=time.time):
+    def __init__(self, embed, threshold=0.95, ttl=3600, clock=time.time):
         self.embed = embed          # callable: str -> list[float]
         self.threshold = threshold  # cosine SIMILARITY, higher = stricter
         self.ttl = ttl              # seconds
