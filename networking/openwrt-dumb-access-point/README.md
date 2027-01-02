@@ -17,13 +17,19 @@ The OpenWrt router becomes a bridged access point. The main router keeps DHCP, D
 - An OpenWrt router with a DSA switch (`br-lan` plus `bridge-vlan` sections). Older swconfig devices need `switch_vlan` sections instead; `vlan-ssids.sh` does not cover them.
 - A free IP on the main LAN outside the main router's DHCP pool.
 - For the VLAN part: a main router that can tag VLANs 20 and 30 on the port that feeds the AP.
-- A PC cabled to an AP LAN port (not WAN) for the first run, with PC Wi-Fi off.
+- A PC cabled to an AP LAN port (not WAN) for the first run, with PC Wi-Fi off. Keep the AP unconnected to the main router until it has rebooted: both use `192.168.1.1`.
 
 Tested versions (November 2026): OpenWrt 25.12.6 (`openwrt/rootfs:x86_64-25.12.6` container). Both scripts ran to completion and `uci export` matched `config/`. **Not tested:** wireless (no radio in a container), `netifd` applying the config, VLAN tagging on a real switch, and the main-router example. Treat the Wi-Fi and VLAN behaviour as untested on hardware.
 
 ## Run
 
-Edit the variables at the top of each script, copy them to the AP, and run:
+A factory OpenWrt install has no root password. Set one first, so nothing on your LAN can log in as root once the AP is connected. The scripts don't do this:
+
+```bash
+ssh -t root@192.168.1.1 passwd
+```
+
+Then edit the variables at the top of each script, copy them to the AP, and run:
 
 ```bash
 scp dumb-ap.sh vlan-ssids.sh root@192.168.1.1:/tmp/
