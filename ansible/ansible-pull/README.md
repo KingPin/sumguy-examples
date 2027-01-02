@@ -19,19 +19,19 @@ Put all of these at the root of your own config repo. `bootstrap.sh` copies the 
 ## Prerequisites and tested versions
 
 - Debian or Ubuntu target (the playbook uses `ansible.builtin.apt`), run as root
-- `git` and Python 3 with `venv`
-- ansible-core 2.22.1 (installed into `/opt/ansible` by the bootstrap script)
+- Python 3.11 or newer (Debian 12, Raspberry Pi OS Bookworm, Ubuntu 24.04 or later)
+- The bootstrap script installs `git`, `openssh-client`, `python3-venv`, and ansible-core into `/opt/ansible`: 2.19.15 on Python 3.11, 2.21.7 on 3.12, 2.22.1 on 3.13
 
-Tested December 2026 in a `debian:trixie` container (Python 3.13) with ansible-core 2.22.1, using a local `file://` repo. The container has no systemd, so the unit files were not started there. Read them against `systemd.timer(5)` and test on a real box.
+Tested December 2026 in a `debian:trixie` container (Python 3.13) with ansible-core 2.22.1, using a local `file://` repo. On 2027-01-02, `bootstrap.sh` also ran to completion in `debian:bookworm-slim` (ansible-core 2.19.15), `ubuntu:24.04` (2.21.7) and `debian:trixie-slim` (2.22.1), with `systemctl` stubbed out and a local repo. The private-key path was not exercised. The containers have no systemd, so the unit files were not started there. Read them against `systemd.timer(5)` and test on a real box.
 
 ## How to run
 
 1. Copy these files to a git repo you control and push to a branch named `main`.
-2. Edit `REPO_URL` in `ansible-pull.service`.
-3. On a fresh machine, as root:
+2. Copy `bootstrap.sh` to the new machine.
+3. Run it as root. It writes your `REPO_URL` and `BRANCH` into a systemd drop-in, so the unit file needs no edits:
 
    ```bash
-   REPO_URL=https://github.com/you/homelab-config.git ./bootstrap.sh
+   REPO_URL=https://github.com/you/homelab-config.git bash bootstrap.sh
    ```
 
 4. Watch runs: `journalctl -u ansible-pull.service -f`
@@ -43,7 +43,7 @@ Dry run. The playbook makes no changes, but the checkout in `/var/lib/ansible-pu
 /opt/ansible/bin/ansible-pull -U https://github.com/you/homelab-config.git -C main -d /var/lib/ansible-pull --clean --check
 ```
 
-Private repo: use an SSH URL and a read-only deploy key, then add `--private-key /root/.ssh/deploy_key --accept-host-key` to the `ExecStart` line.
+Private repo: create the key first (`mkdir -p -m 700 /root/.ssh && ssh-keygen -t ed25519 -N '' -f /root/.ssh/deploy_key`), add the public half to the repo as a read-only deploy key, then run `bootstrap.sh` with the SSH URL and `PRIVATE_KEY=/root/.ssh/deploy_key`.
 
 ## Notes
 

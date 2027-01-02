@@ -5,11 +5,14 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+# Defaults. bootstrap.sh overrides them in ansible-pull.service.d/local.conf
 Environment=REPO_URL=https://github.com/you/homelab-config.git
+Environment=BRANCH=main
+Environment=PULL_OPTS=
 ExecStart=/opt/ansible/bin/ansible-pull \
   -U ${REPO_URL} \
-  -C main \
+  -C ${BRANCH} \
   -d /var/lib/ansible-pull \
-  --clean
+  --clean $PULL_OPTS
 # Give a slow apt run time to finish, but not forever.
 TimeoutStartSec=30min
