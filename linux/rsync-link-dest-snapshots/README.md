@@ -7,10 +7,10 @@ It is a snapshot script plus a systemd timer. Each run writes a full-looking, da
 
 | File | What it is |
 |---|---|
-| `snapshot.sh` | Backup script: rsync into `.partial` with `--link-dest=../latest`, `mv` into place only on success, repoint `latest`, prune to the newest N |
+| `snapshot.sh` | Backup script: rsync into a fresh `.partial` with `--link-dest=../latest`, `mv` into place only on a successful, non-empty copy, repoint `latest`, prune to the newest N |
 | `rsync-snapshot.service` | Oneshot service that runs `snapshot.sh` at low CPU and I/O priority |
 | `rsync-snapshot.timer` | Daily timer at 03:00 with `Persistent=true` so a missed run fires at next boot |
-| `test.sh` | Builds a source and destination under `mktemp -d`, runs several snapshots, asserts inode sharing, new inodes for changed files, retention of deleted files, pruning, and that a failed run never moves `latest` |
+| `test.sh` | Builds a source and destination under `mktemp -d`, runs several snapshots, asserts inode sharing, new inodes for changed files, retention of deleted files, pruning, that a failed or empty-source run never moves `latest`, and that a stale `.partial` can't alter an older snapshot |
 
 ## Prerequisites
 

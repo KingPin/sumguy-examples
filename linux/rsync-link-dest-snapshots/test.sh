@@ -64,7 +64,7 @@ check "failed run does not move latest" '[ "$(readlink "$dest/latest")" = "$befo
 check "failed run adds no snapshot dir" '[ "$(names | wc -l)" = "$count" ]'
 check "failed run leaves .partial behind" '[ -d "$dest/.partial" ]'
 
-# a real run after the failure resumes into .partial and succeeds
+# a real run after the failure discards .partial and succeeds
 snap; s5=$(names | tail -1)
 check "recovery run becomes latest" '[ "$(readlink "$dest/latest")" = "$s5" ]'
 check ".partial is gone after success" '[ ! -e "$dest/.partial" ]'
@@ -78,6 +78,23 @@ else
     ok "missing source fails"
 fi
 check "missing source does not move latest" '[ "$(readlink "$dest/latest")" = "$before" ]'
+
+# empty source (unmounted disk): must fail and leave latest alone
+mkdir "$tmp/empty"; sleep 1
+if "$here/snapshot.sh" "$tmp/empty" "$dest" 3 >/dev/null 2>&1; then
+    bad "empty source should fail"
+else
+    ok "empty source fails"
+fi
+check "empty source does not move latest" '[ "$(readlink "$dest/latest")" = "$before" ]'
+
+# a stale .partial linked to the last snapshot must not change that snapshot
+rm -rf "$dest/.partial"
+cp -al "$dest/$before" "$dest/.partial"
+mode=$(stat -c %a "$dest/$before/changed.txt")
+chmod 640 "$src/changed.txt"
+snap
+check "stale .partial does not alter the older snapshot" '[ "$(stat -c %a "$dest/$before/changed.txt")" = "$mode" ]'
 
 echo
 if [ "$fails" -eq 0 ]; then echo "ALL TESTS PASSED"; else echo "$fails FAILED"; exit 1; fi

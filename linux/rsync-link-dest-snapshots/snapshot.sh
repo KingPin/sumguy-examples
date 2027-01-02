@@ -19,8 +19,10 @@ flock -n 9 || { echo "another snapshot is running" >&2; exit 1; }
 name=$(date +%Y-%m-%d_%H%M%S)
 [ -e "$DEST/$name" ] && { echo "snapshot $name already exists" >&2; exit 1; }
 
-# A leftover .partial from a failed run is reused: rsync resumes into it.
+# Start fresh: files in a leftover .partial can share inodes with an older
+# snapshot, and rsync would change their permissions or owner in place.
 partial="$DEST/.partial"
+rm -rf -- "$partial"
 mkdir -p "$partial"
 
 args=()
@@ -36,6 +38,12 @@ rsync $RSYNC_OPTS "${args[@]}" "${SRC%/}/" "$partial/" || rc=$?
 if [ "$rc" -ne 0 ] && [ "$rc" -ne 24 ]; then
     echo "rsync failed with exit $rc; latest left untouched" >&2
     exit "$rc"
+fi
+
+# An unmounted or wiped source copies "successfully" as an empty tree.
+if [ -z "$(find "$partial" -mindepth 1 -print -quit)" ]; then
+    echo "source is empty; latest left untouched" >&2
+    exit 1
 fi
 
 mv "$partial" "$DEST/$name"
