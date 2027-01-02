@@ -1,5 +1,6 @@
 # Cloudflare Tunnel: whoami published at the public hostname you map in the dashboard
 # (service URL in the dashboard: http://whoami:80)
+name: tunnel-demo
 services:
   cloudflared:
     image: cloudflare/cloudflared:2026.11.2
