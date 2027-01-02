@@ -6,7 +6,7 @@ A blue/green upgrade: PostgreSQL 17 (publisher) streams to PostgreSQL 18 (subscr
 
 ## Files
 
-- `compose.yaml`: `old` (17.11) and `new` (18.6), both with `wal_level=logical`. Ports bind to 127.0.0.1 only (55432, 55433).
+- `compose.yaml`: `old` (17.12) and `new` (18.7), both with `wal_level=logical`. Ports bind to 127.0.0.1 only (55432, 55433).
 - `seed.sql`: `customers` (primary key, `bigserial`) and `events` (no primary key). 500k and 3M rows.
 - `load.sh`: write loop. Reads the target host from `.target`; `pause` stops writes.
 - `migrate.sh`: the whole run, in order. Schema copy, publication, subscription, initial sync wait, lag check, cutover, sequence sync, row-count check, reverse replication, cleanup.
@@ -14,7 +14,7 @@ A blue/green upgrade: PostgreSQL 17 (publisher) streams to PostgreSQL 18 (subscr
 ## Prerequisites and tested versions
 
 - Docker 29.8.2 with the Compose plugin
-- Images `postgres:17.11` and `postgres:18.6` (PostgreSQL 19 is not GA at the time of writing)
+- Images `postgres:17.11` and `postgres:18.6` for the tested runs. `compose.yaml` now pins `17.12` and `18.7` for their security fixes. The runs predate PostgreSQL 19.0.
 - No host `psql` needed, everything runs through `docker compose exec`
 
 ## Run
