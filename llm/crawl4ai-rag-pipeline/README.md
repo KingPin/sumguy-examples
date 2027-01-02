@@ -15,14 +15,14 @@ Companion code for the SumGuy's Ramblings post [Crawl4AI: Feed Your RAG From the
 
 - Docker with Compose
 - Python 3.10+ (tested on 3.14)
-- crawl4ai 0.9.4, qdrant-client 1.19.1, httpx 0.28
+- crawl4ai 0.9.4, qdrant-client 1.19.1, httpx 0.28 (the pins are now crawl4ai 0.9.7, a security release)
 - Qdrant v1.19.1, Ollama (latest image), model `nomic-embed-text` (768 dimensions)
 
 ## Run
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install crawl4ai qdrant-client httpx
+pip install crawl4ai==0.9.7 qdrant-client==1.19.1 httpx
 crawl4ai-setup                      # installs the Playwright browser
 
 docker compose up -d qdrant ollama
