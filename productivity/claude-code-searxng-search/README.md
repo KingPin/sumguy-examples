@@ -15,15 +15,14 @@ not a wholesale replacement.
 
 ### `websearch`
 
-The wrapper itself. Drop it on your `PATH` (e.g. `~/.claude/bin/websearch`, or
-anywhere else on PATH like `~/.local/bin/`) and `chmod +x` it. It hits SearXNG's JSON
+The wrapper itself. Drop it on your `PATH` (e.g. `~/.local/bin/websearch`) and `chmod +x` it. It hits SearXNG's JSON
 API and prints ranked, numbered results (title / URL / snippet) — or raw JSON with
 `--json` for piping into `jq`.
 
 ```bash
 chmod +x websearch
-mkdir -p ~/.claude/bin
-cp websearch ~/.claude/bin/        # or anywhere on PATH
+mkdir -p ~/.local/bin
+cp websearch ~/.local/bin/          # make sure ~/.local/bin is on PATH
 
 # point it at your instance (or rely on the localhost:8383 default)
 export SEARXNG_URL="http://localhost:8383"
@@ -52,8 +51,8 @@ can't break out. Safe to point an autonomous agent at.
 
 ### `docker-compose.yml`
 
-Minimal SearXNG + Redis stack. Publishes host port `8383` (matching the wrapper's
-default). See the header comment for the one-time config-generation step.
+Minimal single-container SearXNG stack. Publishes port `8383` (matching the wrapper's
+default) on localhost only. See the header comment for the one-time settings step.
 
 ### `searxng-settings-snippet.yml`
 
@@ -67,14 +66,20 @@ limiter trade-off for a private instance.
 ## Quick start
 
 ```bash
-# 1. generate default config
+# 1. write the settings before the first start
 mkdir -p searxng
-docker run --rm -v "$(pwd)/searxng:/etc/searxng" \
-  searxng/searxng:latest \
-  sh -c "cp /usr/local/searxng/searx/settings.yml /etc/searxng/settings.yml"
+cat > searxng/settings.yml <<EOF
+use_default_settings: true
+server:
+  secret_key: "$(openssl rand -hex 32)"
+  limiter: false
+search:
+  formats:
+    - html
+    - json
+EOF
 
-# 2. edit searxng/settings.yml — add `json` to search.formats, set a secret_key
-#    (see searxng-settings-snippet.yml)
+# 2. optional: merge in the engine list from searxng-settings-snippet.yml
 
 # 3. bring it up
 docker compose up -d
@@ -83,7 +88,7 @@ docker compose up -d
 curl -s 'http://localhost:8383/search?q=test&format=json' | head
 
 # 5. install + use the wrapper
-chmod +x websearch && mkdir -p ~/.claude/bin && cp websearch ~/.claude/bin/
+chmod +x websearch && mkdir -p ~/.local/bin && cp websearch ~/.local/bin/
 websearch "it works" 3
 ```
 
@@ -96,7 +101,7 @@ websearch "it works" 3
 - Network reachability from the wrapper host to the SearXNG instance (LAN, `localhost`,
   Tailscale, or a reverse-proxied domain — set `SEARXNG_URL` accordingly)
 
-Tested with SearXNG `latest` (2026), Docker 27.x, Python 3.11.
+Compose file and JSON API checked with SearXNG `2027.1.1`.
 
 ---
 

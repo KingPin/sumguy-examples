@@ -1,13 +1,19 @@
 # Minimal SearXNG stack for use as a programmatic search backend.
 # The wrapper (./websearch) talks to this over the JSON API, so the
-# JSON format MUST be enabled in settings.yml — see searxng-settings-snippet.yml.
+# JSON format MUST be enabled in settings.yml.
 #
-# First run, generate the default config, then merge in the snippet:
+# Before the first start, write searxng/settings.yml:
 #   mkdir -p searxng
-#   docker run --rm -v "$(pwd)/searxng:/etc/searxng" \
-#     searxng/searxng:latest \
-#     sh -c "cp /usr/local/searxng/searx/settings.yml /etc/searxng/settings.yml"
-#   # then edit searxng/settings.yml (add `json` to search.formats, set a secret_key)
+#   cat > searxng/settings.yml <<EOF
+#   use_default_settings: true
+#   server:
+#     secret_key: "$(openssl rand -hex 32)"
+#     limiter: false
+#   search:
+#     formats:
+#       - html
+#       - json
+#   EOF
 #
 # Bring it up:
 #   docker compose up -d
@@ -21,30 +27,11 @@ services:
     container_name: searxng
     restart: unless-stopped
     ports:
-      # Host 8383 -> container 8080. The wrapper defaults to http://localhost:8383.
-      - "8383:8080"
+      # Localhost only. For remote access use a Tailscale address, not 0.0.0.0.
+      - "127.0.0.1:8383:8080"
     volumes:
-      - ./searxng:/etc/searxng:rw
+      - ./searxng:/etc/searxng
     environment:
       - SEARXNG_BASE_URL=http://localhost:8383/
-      # Generate one with: openssl rand -hex 32
-      - SEARXNG_SECRET_KEY=changeme_use_openssl_rand_hex_32
-    depends_on:
-      - redis
-    cap_drop:
-      - ALL
-    cap_add:
-      - CHOWN
-      - SETGID
-      - SETUID
-
-  redis:
-    image: redis:7.2-alpine
-    container_name: searxng-redis
-    restart: unless-stopped
-    command: redis-server --save "" --appendonly no
-    volumes:
-      - redis-data:/data
-
-volumes:
-  redis-data:
+      # Keeps settings.yml owned by your user so you can edit it without sudo.
+      - FORCE_OWNERSHIP=false
