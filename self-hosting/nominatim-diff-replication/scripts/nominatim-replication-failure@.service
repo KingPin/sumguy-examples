@@ -1,0 +1,9 @@
+[Unit]
+Description=Notify on Nominatim replication failure
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/curl -s \
+  "https://ntfy.sh/your-topic" \
+  -H "Title: Nominatim replication failed" \
+  -d "Replication failed on %i: check journalctl -u nominatim-replication.service"

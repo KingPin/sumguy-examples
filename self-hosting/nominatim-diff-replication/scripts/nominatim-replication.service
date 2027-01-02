@@ -8,6 +8,6 @@ OnFailure=nominatim-replication-failure@%n.service
 Type=oneshot
 User=root
 ExecStart=/usr/bin/docker exec nominatim \
-  sudo -u nominatim nominatim replication --once
+  sudo -u nominatim nominatim replication --project-dir /nominatim --once
 StandardOutput=journal
 StandardError=journal
