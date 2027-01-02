@@ -1,7 +1,8 @@
 # /etc/systemd/system/myapp.service  (system service, run as root to set up)
 # One-time setup:
-#   sudo mkdir -p /etc/credstore.encrypted
-#   printf '%s' 'hunter2' | sudo systemd-creds encrypt --name=dbpass - /etc/credstore.encrypted/dbpass
+#   sudo mkdir -p /etc/myapp
+#   printf '%s' 'hunter2' | sudo systemd-creds encrypt --name=dbpass - /etc/myapp/dbpass.cred
+#   sudo install -D -m 0755 app.sh /opt/myapp/app.sh
 [Unit]
 Description=Demo app using an encrypted credential
 
@@ -13,4 +14,4 @@ LoadCredentialEncrypted=dbpass:/etc/myapp/dbpass.cred
 # Short form: finds /etc/credstore.encrypted/dbpass by name
 # LoadCredentialEncrypted=dbpass
 # Point *_FILE style apps at the file (%d = credentials directory):
-# Environment=POSTGRES_PASSWORD_FILE=%d/dbpass
+# Environment=DB_PASSWORD_FILE=%d/dbpass
