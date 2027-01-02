@@ -9,7 +9,7 @@ Real-world clients that send "weird" or missing Sec-Fetch / UA-CH headers despit
 | iOS Safari < 16.4 | No Sec-Fetch-* | Added in Safari 16.4 (Mar 2023). Older devices still in the wild — older iPads especially. |
 | Firefox (any version) re: Sec-CH-UA | No Sec-CH-UA-* | UA-CH is Chromium-only. Firefox supports Sec-Fetch-* but not UA Client Hints. |
 | Safari (any version) re: Sec-CH-UA | No Sec-CH-UA-* | Same — Apple has not implemented UA-CH. |
-| Tor Browser / Mullvad Browser | Stripped or generic | Privacy-by-design header stripping. |
+| Tor Browser / Mullvad Browser | No Sec-CH-UA-* | Firefox-based with a deliberately generic fingerprint. |
 | Googlebot, Bingbot, DuckDuckBot | No Sec-Fetch-* | They're fetchers, not browsers. **Verify by reverse-DNS, never by UA alone.** |
 | facebookexternalhit, Twitterbot, LinkedInBot, Slackbot, Discordbot | No Sec-Fetch-* | Social link unfurlers. Allow if you want preview cards. |
 | iMessage / Apple-PubSub | No Sec-Fetch-* | iMessage link previewer. |

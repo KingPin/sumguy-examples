@@ -1,6 +1,6 @@
 # WAF rules paired with bypass notes (C)
 
-Each rule below is shown with the bypass right next to it. No silver bullets — these are signals, not silver bullets. Use scoring (#3 pipeline), not hard blocks.
+Each rule below is shown with the bypass right next to it. None includes a bot allowlist, and all assume HTTPS: browsers send these headers only to secure origins and localhost. No silver bullets — these are signals, not silver bullets. Use scoring (#3 pipeline), not hard blocks.
 
 ## Caddy
 
@@ -39,7 +39,7 @@ respond @chrome_ua_no_uach 403
 
 ```caddy
 @mobile_mismatch {
-  header_regexp ua User-Agent "Mobile|Android|iPhone"
+  header_regexp ua User-Agent "Mobile|iPhone"
   header Sec-Ch-Ua-Mobile "?0"
 }
 respond @mobile_mismatch 403
@@ -52,12 +52,8 @@ respond @mobile_mismatch 403
 
 ```nginx
 map $http_sec_fetch_site $missing_secfetch {
-    default 1;
-    "" 0;  # explicitly empty handled below
-    "none"        0;
-    "same-origin" 0;
-    "same-site"   0;
-    "cross-site"  0;
+    default 0;
+    ""      1;  # header absent
 }
 
 map $http_accept $is_html_request {
@@ -94,13 +90,13 @@ SecRule REQUEST_HEADERS:User-Agent "@rx Chrome/[0-9]+" \
   SecRule &REQUEST_HEADERS:Sec-Ch-Ua "@eq 0" \
     "setvar:tx.bot_score=+10,msg:'Chrome UA without Sec-CH-UA'"
 
-SecRule REQUEST_HEADERS:User-Agent "@rx (iPhone|Android)" \
+SecRule REQUEST_HEADERS:User-Agent "@rx (iPhone|Mobile)" \
   "id:9003,phase:1,chain,pass"
   SecRule REQUEST_HEADERS:Sec-Ch-Ua-Mobile "@streq ?0" \
     "setvar:tx.bot_score=+10,msg:'mobile UA, desktop UA-CH'"
 
 # Threshold deny
-SecRule TX:BOT_SCORE "@ge 15" \
+SecRule TX:BOT_SCORE "@ge 20" \
   "id:9099,phase:1,deny,status:403,log,msg:'bot score threshold exceeded'"
 ```
 
@@ -112,15 +108,15 @@ SecRule TX:BOT_SCORE "@ge 15" \
 ```
 # Expression editor:
 (http.request.method eq "GET") and
-(http.request.uri.path contains "/") and
-not (any(http.request.headers["sec-fetch-site"][*])) and
-(any(http.request.headers["accept"][*] contains "text/html"))
+not cf.client.bot and
+not any(http.request.headers.names[*] == "sec-fetch-site") and
+any(http.request.headers["accept"][*] contains "text/html")
 
 # Action: Managed Challenge (NOT block — preserves UX for FPs)
 ```
 
 **Bypass:** Same as everywhere — spoof the header.
-**Mitigation:** Cloudflare's "Bot Score" already factors Sec-Fetch implicitly in Bot Management. If you're paying for Pro+, use their score; if not, this rule is your free version.
+**Mitigation:** Per-request bot scores need Enterprise Bot Management. On Free and Pro plans, write header rules like this one.
 
 ## Sec-Fetch as CSRF defense (bonus — #5)
 
