@@ -12,7 +12,7 @@ Config snippets for pointing Immich at photo folders you already have (a NAS sha
 | `.env.example` | Lines to merge into your existing `.env` (do not replace it): the storage and version lines from the stock `example.env`, with upload and Postgres on local disk |
 | `exclusion-patterns.txt` | Extra exclusion patterns for raw files and `Raw/` folders. New libraries already exclude Synology `@eaDir`, `._*`, `#recycle`, `#snapshot`, `.stversions`, and `.stfolder` |
 | `fstab.example` | Host-side NFS mount for the share, read-only, with `nofail` so a down NAS does not block boot |
-| `docker-wait-for-mount.conf` | systemd drop-in so Docker starts only after the share is mounted |
+| `docker-wait-for-mount.conf` | systemd drop-in so Docker starts only after the share is mounted. If the NAS is down at boot, no container on the host starts |
 | `60-inotify.conf` | Raises `fs.inotify.max_user_watches`. Only needed for the experimental file watching on a local disk |
 
 All paths (`/srv/nas/pictures`, `/mnt/photos/...`, `nas.local`) are placeholders. Change them to yours.
@@ -28,6 +28,8 @@ All paths (`/srv/nas/pictures`, `/mnt/photos/...`, `nas.local`) are placeholders
 1. Mount the share on the Docker host first (see `fstab.example`), add the `docker-wait-for-mount.conf` drop-in, then check it:
 
    ```bash
+   sudo apt install nfs-common   # NFS client, Ubuntu and Debian
+   sudo mkdir -p /srv/nas/pictures
    sudo systemctl daemon-reload
    sudo mount /srv/nas/pictures
    ls /srv/nas/pictures | head
