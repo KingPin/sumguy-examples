@@ -13,15 +13,17 @@ alias claude-alt-2="CLAUDE_CONFIG_DIR=$HOME/.claude-alt-2 claude"
 # Handy when you want to know which account a given pane is running as.
 claude-whoami() {
   local dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-  if [[ -r "$dir/.claude.json" ]]; then
+  # the default profile keeps this file in $HOME, not inside ~/.claude
+  local state="${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json"
+  if [[ -r "$state" ]]; then
     printf 'config dir: %s\n' "$dir"
     python3 -c "
 import json, sys
-d = json.load(open('$dir/.claude.json'))
+d = json.load(open(sys.argv[1]))
 a = d.get('oauthAccount') or {}
 print('account:    ', a.get('emailAddress', '(not signed in)'))
 print('org:        ', a.get('organizationName', '-'), '/', a.get('organizationRole', '-'))
-"
+" "$state"
   else
     printf 'config dir: %s (not initialised)\n' "$dir"
   fi

@@ -52,8 +52,9 @@ Your primary account keeps the plain `claude` command and `~/.claude`.
 | `CLAUDE.md` | shared | Your global instructions. |
 | `skills/`, `agents/`, `commands/`, `plugins/`, `hooks/`, `scripts/` | shared | Pure tooling. This is why every skill and plugin behaves identically in all profiles. |
 | `projects/`, `sessions/`, `history.jsonl` | shared | Transcripts and prompt history. Any account can pick up where another left off. |
-| `cache/`, `paste-cache/`, `file-history/`, `backups/` | shared | Working state that is not identity. |
+| `cache/`, `paste-cache/`, `file-history/` | shared | Working state that is not identity. |
 | `.credentials.json` | **isolated** | The OAuth token. About 500 bytes. This file *is* the account. |
+| `backups/` | **isolated** | Rolling copies of `.claude.json`. Sharing them lets one account restore another's file. |
 | `.claude.json` | **isolated** | 40 to 50 KB per profile: project registry, folder-trust state, onboarding flags, user-scoped MCP servers, account metadata. |
 | `security/`, `session-env/`, `shell-snapshots/` | **isolated** | Per-session and per-account runtime state. |
 | `policy-limits.json`, `remote-settings.json` | **isolated** | Server-pushed, per-account. |
@@ -62,8 +63,8 @@ Your primary account keeps the plain `claude` command and `~/.claude`.
 
 - **Plugins and skills carry over. `claude mcp add` servers do not.** Enabled plugins
   live in the shared `settings.json`, so they work everywhere. MCP servers you add with
-  `claude mcp add` are written to the root of `.claude.json`, which is per-profile. Add
-  them again in each profile.
+  `claude mcp add` are written to `.claude.json`, which is per-profile. Add
+  them again in each profile with `--scope user`.
 - **Project `.mcp.json` approvals reset per profile.** Trust state lives in
   `.claude.json` too, so a repo you already approved on your main account prompts again
   on an alternate.
@@ -95,11 +96,9 @@ and they arrive in the primary inbox.
 ## Notes
 
 - Each profile needs its own seat. This shares *configuration*, not entitlement.
-- Tested on Linux. Works on Windows too, where credentials live at
-  `%USERPROFILE%\.claude\.credentials.json`. It does NOT isolate identity on
-  macOS: credentials there are stored in the encrypted Keychain, which
-  `CLAUDE_CONFIG_DIR` does not scope, so every profile authenticates as the same
-  account. The tooling symlinks still work on macOS; the account separation does not.
+- Tested on Linux. On Windows, credentials live at `%USERPROFILE%\.claude\.credentials.json`.
+  On macOS they sit in the Keychain, and current Claude Code keys the entry to
+  `CLAUDE_CONFIG_DIR`, so each profile reads its own login.
 - `CLAUDE_CONFIG_DIR` is read at startup, so a running session keeps the directory it
   launched with. Switching accounts means opening a new pane, not re-exporting the
   variable.

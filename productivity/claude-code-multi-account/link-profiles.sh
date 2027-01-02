@@ -64,7 +64,6 @@ SHARED_DIRS=(
   sessions
   cache
   paste-cache
-  backups
   bin
   downloads
 )
@@ -82,6 +81,7 @@ SHARED_DIRS=(
 NEVER_SHARE=(
   .credentials.json
   .claude.json
+  backups
   security
   session-env
   shell-snapshots
