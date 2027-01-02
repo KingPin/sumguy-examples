@@ -16,7 +16,7 @@ Tested 2026-10-14 with Docker 29.8 and Docker Compose.
 
 - Uptime Kuma 2.5.6 (`louislam/uptime-kuma:2`)
 - Gatus v5.37.0 (`ghcr.io/twin/gatus:v5.37.0`)
-- Cachet `3.x` branch (reports `3.x-dev`, PHP 8.3). Cachet has no tagged 3.x release and no maintained official Docker image, so the build clones a moving branch. Treat it as pre-release. The last tagged release is v2.4.1 (2023-11-07).
+- Cachet `3.x` branch (reports `3.x-dev`, PHP 8.4). Install steps and API calls rechecked 2027-01-02 in a `php:8.4-cli` container; `docker compose build` was not rerun. Cachet has no tagged 3.x release and no maintained official Docker image, so the build clones a moving branch. Treat it as pre-release. The last tagged release is v2.4.1 (2023-11-07).
 
 ## Run
 
@@ -40,17 +40,19 @@ docker compose exec cachet php artisan tinker \
 
 Create a component named Blog (id 1) in the dashboard, or with `POST /api/components`. Cachet writes need a bearer token.
 
-Gatus (joined to the Cachet Compose network so `cachet:8000` resolves):
+Gatus (the second Compose file joins the Cachet network so `cachet:8000` resolves; drop it to run Gatus alone):
 
 ```bash
 cd gatus
-export CACHET_TOKEN=<token from above> PUSH_TOKEN=<random string>
-docker compose up -d                      # http://localhost:8080
+touch .env && chmod 600 .env             # Compose reads this file on every up
+echo 'CACHET_TOKEN=<token from above>' >> .env
+echo "PUSH_TOKEN=$(openssl rand -hex 32)" >> .env
+docker compose -f docker-compose.yml -f docker-compose.cachet.yml up -d   # http://localhost:8080
 ```
 
-`config.yaml` points at `https://example.com/`. Change it to your own service. If Gatus runs in a separate Compose project, attach it to the Cachet network or change the alert URL.
+`config.yaml` points at `https://example.com/`. Change it to your own service. If your Cachet folder has another name, change the network name in `docker-compose.cachet.yml`.
 
-Push a job result to Gatus: `PUSH_TOKEN=... ./push-backup-status.sh true`.
+Push a job result to Gatus: `PUSH_TOKEN=... ./push-backup-status.sh true`. Use the `PUSH_TOKEN` value from `gatus/.env`, and put the same value in your backup script.
 
 Set a Cachet status by hand: `CACHET_TOKEN=... ./set-component-status.sh 1 4`.
 

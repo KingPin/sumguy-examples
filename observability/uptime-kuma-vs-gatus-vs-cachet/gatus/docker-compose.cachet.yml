@@ -1,0 +1,10 @@
+# Joins Gatus to the Cachet Compose network so cachet:8000 resolves.
+services:
+  gatus:
+    networks:
+      - default
+      - cachet_default
+
+networks:
+  cachet_default:
+    external: true
