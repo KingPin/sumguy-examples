@@ -8,7 +8,3 @@ dir = [
     "~/.config/snip/filters",   # global filters (the ones in ./filters/)
     "${env.PWD}/.snip",         # per-project overrides, committed with the repo
 ]
-
-[log]
-# snip logs what it rewrote and the token delta; handy while you tune filters
-level = "info"

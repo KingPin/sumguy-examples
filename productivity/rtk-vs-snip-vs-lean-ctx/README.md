@@ -14,8 +14,7 @@ Companion article: **[RTK vs snip vs lean-ctx: Token Killers](https://sumguy.com
 | `filters/git-status.yml` | Declarative snip filter — collapses `git status` to short porcelain |
 
 These are [snip](https://github.com/edouard-claude/snip) filters — the "binary is the engine,
-filters are data" design. RTK and lean-ctx don't use portable filter files (RTK bakes its
-behavior in; lean-ctx is a broader platform), so this folder focuses on the one tool whose
+filters are data" design. RTK takes its own TOML filter format and lean-ctx is a broader platform, so this folder focuses on the one tool whose
 config is worth version-controlling.
 
 ## Prerequisites
@@ -36,6 +35,8 @@ cp filters/*.yml ~/.config/snip/filters/
 
 # 3. (optional) per-repo overrides live in ./.snip/ inside a project;
 #    a filter there with the same name wins over the global one.
+#    snip skips them until you trust the folder (repeat after each edit):
+snip trust "$PWD/.snip"
 
 # 4. sanity check — run a git log through the agent and watch it come back condensed.
 ```
@@ -45,4 +46,4 @@ cp filters/*.yml ~/.config/snip/filters/
 `on_error: passthrough` is the important line in every filter. It means a filter that
 fails hands back the *original* output instead of silently returning nothing. That's the
 behavior that separates a safe proxy from one that quietly eats your data — the exact
-footgun the article calls out with RTK's swallowed `sed -i` edits.
+footgun the article calls out with swallowed `sed -i` edits.
