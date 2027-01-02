@@ -42,7 +42,7 @@ docker compose logs -f backups
 ```bash
 restic snapshots --tag minecraft
 restic restore latest --tag minecraft --target /tmp/mc-restore
-find /tmp/mc-restore -maxdepth 6 -name level.dat
+find /tmp/mc-restore -name level.dat
 ```
 
-Boot a throwaway `itzg/minecraft-server` container on another port against the restored directory and walk around your base before you trust the backups.
+Set `RESTIC_REPOSITORY` and `RESTIC_PASSWORD_FILE` first, as in `game-backup.sh`. Boot a throwaway `itzg/minecraft-server` container (same `TYPE` and `VERSION` as production) on another port against the restored directory and walk around your base before you trust the backups.

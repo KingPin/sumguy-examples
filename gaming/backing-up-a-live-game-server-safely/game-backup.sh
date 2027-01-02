@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# cron's default PATH leaves out /usr/sbin, where zfs lives on Debian and Ubuntu
+PATH="$PATH:/usr/local/bin:/usr/sbin:/sbin"
+
 CONTAINER=mc
 DATASET=tank/games/minecraft
 MOUNT=/srv/minecraft
