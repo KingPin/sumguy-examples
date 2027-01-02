@@ -1,14 +1,14 @@
 services:
   isso:
-    image: ghcr.io/isso-comments/isso:latest
+    image: ghcr.io/isso-comments/isso:0.14.0
     container_name: isso
     restart: unless-stopped
     ports:
-      - "8090:8080"
+      - "127.0.0.1:8090:8080"
     volumes:
       # Persistent SQLite database
       - isso_data:/db
-      # Config file — copy isso.cfg.example to isso.cfg and edit before running
+      # Config file — edit isso.cfg before running
       - ./isso.cfg:/config/isso.cfg:ro
 
 volumes:

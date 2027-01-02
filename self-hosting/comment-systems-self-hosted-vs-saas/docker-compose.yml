@@ -1,10 +1,10 @@
 services:
   remark42:
-    image: umputun/remark42:latest
+    image: umputun/remark42:v1.20.0
     container_name: remark42
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       # Required: public URL where Remark42 is accessible
       - REMARK_URL=https://comments.yourdomain.com
@@ -28,18 +28,22 @@ services:
       # Allow anonymous comments (no account required)
       - AUTH_ANON=true
 
-      # Admin: your GitHub username — lets you delete/pin comments from the UI
-      # Format: github_yourusername (lowercase)
-      - ADMIN_SHARED_ID=github_yourusername
+      # Admin: your Remark42 user ID (not your GitHub username). Do this after the
+      # proxy and embed work: sign in on your blog, click your name to see it,
+      # paste it here, then run `up -d` again.
+      - ADMIN_SHARED_ID=github_your-user-id
 
       # --- Email notifications (optional but recommended) ---
-      - NOTIFY_EMAIL_SMTP_HOST=smtp.yourdomain.com
-      - NOTIFY_EMAIL_SMTP_PORT=587
-      - NOTIFY_EMAIL_FROM=comments@yourdomain.com
-      - NOTIFY_EMAIL_SMTP_USERNAME=comments@yourdomain.com
-      - NOTIFY_EMAIL_SMTP_PASSWORD=your-smtp-password
-      # Admin email for new comment notifications
+      - NOTIFY_ADMINS=email
+      - NOTIFY_USERS=email
+      # Admin address for new comment notifications
       - ADMIN_SHARED_EMAIL=you@yourdomain.com
+      - NOTIFY_EMAIL_FROM=comments@yourdomain.com
+      - SMTP_HOST=smtp.yourdomain.com
+      - SMTP_PORT=587
+      - SMTP_STARTTLS=true
+      - SMTP_USERNAME=comments@yourdomain.com
+      - SMTP_PASSWORD=your-smtp-password
 
     volumes:
       - remark42_data:/srv/var

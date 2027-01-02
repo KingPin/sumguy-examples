@@ -37,7 +37,6 @@ Working Compose files for self-hosted blog comment systems. Companion to the art
    - `SECRET` — generate with `openssl rand -hex 32`
    - `SITE` — any identifier string for your blog
    - OAuth client IDs and secrets
-   - `ADMIN_SHARED_ID` — your GitHub username in `github_yourusername` format
    - SMTP settings (optional but recommended for comment notifications)
 
 3. Start it:
@@ -52,6 +51,10 @@ docker compose up -d
 docker compose logs -f remark42
 ```
 
+5. Set up the [reverse proxy](#reverse-proxy-notes) and add the embed below to your blog.
+
+6. Claim admin: sign in on your blog, click your name to see your Remark42 user ID, set it as `ADMIN_SHARED_ID`, and run `docker compose up -d` again.
+
 ### Embedding on your blog
 
 Add to your post template (Astro, Hugo, Jekyll, etc.):
@@ -59,21 +62,15 @@ Add to your post template (Astro, Hugo, Jekyll, etc.):
 ```html
 <div id="remark42"></div>
 <script>
-  var remark_config = {
-    host: "https://comments.yourdomain.com",
-    site_id: "myblog",
-    components: ["embed"],
-  };
-  (function(c) {
-    for (var i = 0; i < c.length; i++) {
-      var d = document, s = d.createElement('script');
-      s.src = remark_config.host + '/web/' + c[i] + '.js';
-      s.defer = true;
-      (d.head || d.body).appendChild(s);
-    }
-  })(remark_config.components || ['embed']);
+  var remark_config = { host: "https://comments.yourdomain.com", site_id: "myblog" };
+  var s = document.createElement("script");
+  s.src = remark_config.host + "/web/embed.mjs";
+  s.type = "module";
+  document.head.appendChild(s);
 </script>
 ```
+
+`site_id` must match `SITE`.
 
 Full embed docs: https://remark42.com/docs/getting-started/installation/
 
@@ -113,13 +110,13 @@ docker compose -f docker-compose.isso.yml logs -f isso
 
 ## Reverse proxy notes
 
-Both services run plain HTTP. Put them behind HTTPS using your existing reverse proxy.
+Both services run plain HTTP, published on localhost only. Put them behind HTTPS with a reverse proxy on the same host.
 
 **Caddy example (Remark42):**
 
 ```text
 comments.yourdomain.com {
-    reverse_proxy remark42:8080
+    reverse_proxy 127.0.0.1:8080
 }
 ```
 
@@ -127,7 +124,7 @@ comments.yourdomain.com {
 
 ```text
 isso.yourdomain.com {
-    reverse_proxy isso:8080
+    reverse_proxy 127.0.0.1:8090
 }
 ```
 
@@ -137,8 +134,7 @@ isso.yourdomain.com {
 
 - Docker 27.5.1
 - Docker Compose v2.32.4
-- Remark42 v1.14.x
-- Isso 0.13.x
+- Images pinned to Remark42 v1.20.0 and Isso 0.14.0
 
 ---
 
