@@ -23,7 +23,7 @@ Our test ran two seats with bridge networking and localhost ports. The multi-sea
 2. For NVIDIA, uncomment `runtime: nvidia` and the two `NVIDIA_*` variables.
 3. `sudo ./host-setup.sh`
 4. `cp .env.example .env`, set the password, `chmod 600 .env`, then `set -a; . ./.env; set +a`
-5. `mkdir -p homes/parent homes/kid1 homes/kid2` (so Docker doesn't create them as root)
+5. `mkdir -p homes/parent homes/kid1 homes/kid2` (so Docker doesn't create them as root), then `sudo mkdir -p /mnt/games && sudo chown 1000:1000 /mnt/games`
 6. `docker compose up -d`
 7. Open `https://192.168.50.193:8483` (and `.194`, `.195`) or pair Moonlight to those IPs.
 
