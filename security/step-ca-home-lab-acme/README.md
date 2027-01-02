@@ -16,13 +16,13 @@ Companion to [step-ca: Let's Encrypt for Your LAN](https://sumguy.com/step-ca-ho
 ## Prerequisites and tested versions
 
 - Docker Engine 29.8 with Compose v2
-- `smallstep/step-ca:0.30.2`, `caddy:2.11.7-alpine`
+- `smallstep/step-ca:0.30.2`, `caddy:2.11.9-alpine` (bootstrap and HTTP 200 rechecked 2027-01-01)
 - Host ports 8080 and 8443 free
 
 ## Run
 
 ```bash
-./bootstrap.sh
+bash bootstrap.sh
 ```
 
 ## Verify

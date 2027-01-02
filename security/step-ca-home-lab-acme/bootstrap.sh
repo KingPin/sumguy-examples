@@ -7,5 +7,7 @@ cd "$(dirname "$0")"
 
 docker compose up -d --wait ca
 docker compose cp ca:/home/step/certs/root_ca.crt ./root_ca.crt
+mkdir -p site
+[ -f site/index.html ] || echo 'step-ca works' > site/index.html
 docker compose up -d caddy
 echo "Root certificate: $PWD/root_ca.crt"
