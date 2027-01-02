@@ -12,7 +12,7 @@ cd "$(dirname "$0")"
 
 DATA_DIR="./data"
 CONFIG="${DATA_DIR}/config.yml"
-RUNNER_IMAGE="data.forgejo.org/forgejo/runner:13.0.0"
+RUNNER_IMAGE="data.forgejo.org/forgejo/runner:13.3.0"
 
 mkdir -p "${DATA_DIR}/.cache"
 

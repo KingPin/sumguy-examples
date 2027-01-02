@@ -45,7 +45,9 @@ jobs:
         run: npm test
 
   build-image:
-    runs-on: ubuntu-latest
+    # Needs node AND the docker CLI. Build ci-runner.Dockerfile, push it, and
+    # add the `ci` label to data/config.yml first.
+    runs-on: ci
     needs: test
     # forgejo.ref also works. Forgejo aliases the github.* context, so either
     # spelling is fine.

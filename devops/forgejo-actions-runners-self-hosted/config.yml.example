@@ -5,7 +5,7 @@
 # one is valid. Run `forgejo-runner generate-config` if you want the full,
 # heavily commented original.
 #
-# Tested against Forgejo Runner v13.0.0.
+# Tested against Forgejo Runner v13.0.0. The compose files now pin v13.3.0.
 
 log:
   # What the runner process prints locally.

@@ -12,7 +12,7 @@ setup.sh                      # prepares ./data and seeds data/config.yml
 config.yml.example            # annotated runner config: labels, cache, container
 ci-runner.Dockerfile          # job image with BOTH node and the docker CLI
 full-stack/
-  docker-compose.yml          # Forgejo 16 + dind + runner, from nothing
+  docker-compose.yml          # Forgejo 17 + dind + runner, from nothing
   setup.sh                    # generates the shared secret and UUID
 .forgejo/workflows/build.yml  # node build + test + docker image, with caching
 ```
@@ -22,7 +22,10 @@ full-stack/
 - Docker and Docker Compose v2
 - A Forgejo instance you administer (or use `full-stack/` to get one)
 - Tested against: Forgejo 16.0.3, Forgejo Runner 13.0.0, host Docker 29.6.2,
-  dind server 29.7.2, Compose v5.3.1 (2026-08-28)
+  dind server 29.7.2, Compose v5.3.1 (2026-08-28). The compose files now pin
+  Forgejo 17 and Runner 13.3.0, which that run did not cover
+- The dind sidecar is privileged and every job can reach it. It is not a
+  security boundary: run only code you trust, or use a throwaway VM
 
 The `full-stack/` compose was booted end to end for this: runner registered and
 went Idle, a workflow with `actions/checkout@v6` ran, `secrets.FORGEJO_TOKEN`
