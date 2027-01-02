@@ -1,6 +1,6 @@
 # Penpot self-hosted (Docker Compose)
 
-A small, pinned Penpot stack for trying the open source Figma alternative on your own server. It follows the official `docker/images/docker-compose.yaml` from the Penpot repository at release 2.19.1, with these changes: secrets, the host port, the public URL and the cookie flag come from `.env`, the image default is pinned to 2.19.1 (the official file at that tag still defaults to 2.18), the demo `penpot-mailpit` container and the `enable-smtp` flag are removed, and `PENPOT_TELEMETRY_ENABLED` is set to `"false"`.
+A small, pinned Penpot stack for trying the open source Figma alternative on your own server. It follows the official `docker/images/docker-compose.yaml` from the Penpot repository at release 2.19.1 (the 2.20.2 file differs only in comments), with these changes: secrets, the host port, the public URL and the cookie flag come from `.env`, the image default is pinned to 2.20.2 (the official file still defaults to 2.18), the frontend port is bound to `127.0.0.1`, the demo `penpot-mailpit` container and the `enable-smtp` flag are removed, and `PENPOT_TELEMETRY_ENABLED` is set to `"false"`.
 
 Article: https://sumguy.com/penpot-self-hosted-figma-alternative/
 
@@ -12,6 +12,7 @@ Seven containers: `penpot-frontend` (nginx, serves the app and proxies the API),
 
 - Docker Engine 29 with the Compose plugin
 - About 3 GiB of free RAM (see below)
+- Pinned: Penpot 2.20.2 (critical security fixes; not run in this kit)
 - Tested: Penpot 2.19.1, `postgres:15`, `valkey/valkey:8.1`, on Linux with Docker 29
 
 ## Run it
@@ -25,7 +26,7 @@ docker compose up -d
 
 Open http://localhost:9001 and register. Passwords need a lowercase letter, an uppercase letter, a digit and a special character.
 
-Email verification is off (`disable-email-verification`) because this stack has no SMTP server. The cookie flag `disable-secure-session-cookies` is only for plain-HTTP testing. Behind HTTPS, set `PENPOT_COOKIE_FLAG=` to empty and `PENPOT_PUBLIC_URI` to your https URL. Also bind the published port to localhost (`"127.0.0.1:${PENPOT_HOST_PORT:-9001}:8080"`), because Docker-published ports bypass host firewalls such as ufw.
+Email verification is off (`disable-email-verification`) because this stack has no SMTP server. The cookie flag `disable-secure-session-cookies` is only for plain-HTTP testing. Behind HTTPS, set `PENPOT_COOKIE_FLAG=` to empty and `PENPOT_PUBLIC_URI` to your https URL. The published port is bound to `127.0.0.1`, because Docker-published ports bypass host firewalls such as ufw. From another machine, use an SSH tunnel or a reverse proxy.
 
 ## Closing registration
 

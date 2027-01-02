@@ -1,6 +1,7 @@
 # Based on the official docker/images/docker-compose.yaml at Penpot 2.19.1.
+# The 2.20.2 file differs from it only in comments.
 # Changes: secrets, port, public URL and cookie flag come from .env, image default
-# pinned to 2.19.1, mailpit removed, SMTP flag removed, telemetry off.
+# pinned to 2.20.2, frontend port bound to 127.0.0.1, mailpit removed, SMTP flag removed, telemetry off.
 x-flags: &penpot-flags
   PENPOT_FLAGS: >-
     disable-email-verification enable-prepl-server enable-mcp
@@ -30,10 +31,10 @@ volumes:
 
 services:
   penpot-frontend:
-    image: "penpotapp/frontend:${PENPOT_VERSION:-2.19.1}"
+    image: "penpotapp/frontend:${PENPOT_VERSION:-2.20.2}"
     restart: always
     ports:
-      - "${PENPOT_HOST_PORT:-9001}:8080"
+      - "127.0.0.1:${PENPOT_HOST_PORT:-9001}:8080"
     volumes:
       - penpot_assets:/opt/data/assets
     depends_on:
@@ -48,7 +49,7 @@ services:
       PENPOT_ADMIN_CONSOLE_URI: http://penpot-admin-console:3000
 
   penpot-backend:
-    image: "penpotapp/backend:${PENPOT_VERSION:-2.19.1}"
+    image: "penpotapp/backend:${PENPOT_VERSION:-2.20.2}"
     restart: always
     volumes:
       - penpot_assets:/opt/data/assets
@@ -68,7 +69,7 @@ services:
       PENPOT_TELEMETRY_ENABLED: "false"
 
   penpot-admin-console:
-    image: "penpotapp/admin-console:${PENPOT_VERSION:-2.19.1}"
+    image: "penpotapp/admin-console:${PENPOT_VERSION:-2.20.2}"
     restart: always
     depends_on:
       penpot-postgres:
@@ -80,13 +81,13 @@ services:
       PENPOT_INTERNAL_URI: http://penpot-frontend:8080
 
   penpot-mcp:
-    image: "penpotapp/mcp:${PENPOT_VERSION:-2.19.1}"
+    image: "penpotapp/mcp:${PENPOT_VERSION:-2.20.2}"
     restart: always
     networks:
       - penpot
 
   penpot-exporter:
-    image: "penpotapp/exporter:${PENPOT_VERSION:-2.19.1}"
+    image: "penpotapp/exporter:${PENPOT_VERSION:-2.20.2}"
     restart: always
     depends_on:
       penpot-valkey:
