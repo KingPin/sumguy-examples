@@ -8,7 +8,7 @@ Article: https://sumguy.com/radicale-vs-baikal-caldav/
 
 | Path | Purpose |
 | --- | --- |
-| `radicale/compose.yaml` | Radicale 3.8.1 via `tomsquest/docker-radicale`, bound to localhost:5232 |
+| `radicale/compose.yaml` | Radicale 3.9.4 via `tomsquest/docker-radicale`, bound to localhost:5232 |
 | `radicale/config/config` | htpasswd (bcrypt) auth, `from_file` rights, storage in `/data/collections` |
 | `radicale/config/rights` | Per-user collections plus a shared `/household/` collection for `alice` and `bob` |
 | `baikal/compose.yaml` | Baikal via `ckulka/baikal:nginx`, bound to localhost:8080 |
@@ -21,7 +21,9 @@ Article: https://sumguy.com/radicale-vs-baikal-caldav/
 - Caddy (or any reverse proxy that can issue real HTTPS certificates)
 - `htpasswd` from `apache2-utils`/`httpd-tools`, or Docker (to run it from the `httpd` image)
 
-Tested with: Radicale 3.8.1 (`tomsquest/docker-radicale:3.8.1.1`). The Radicale rights file was exercised with curl: both users could create and write in `/household/`, and an anonymous request got 401. The Baikal compose file passes `docker compose config`. The `ckulka/baikal` repo builds Baikal 0.10.1 at the time of writing, even though upstream Baikal is at 0.12.1. The image README calls the `nginx` tag worth checking out for its smaller size.
+Tested with: Radicale 3.9.4 (`tomsquest/docker-radicale:3.9.4.0`). The rights file was exercised with curl: both users could create and write in `/household/`, and an anonymous request got 401. The Baikal compose file passes `docker compose config`.
+
+**Baikal warning:** as of January 2027 `ckulka/baikal` ships Baikal 0.10.1 on end-of-life PHP 8.1. Baikal 0.12.1 and 0.13.1 fixed admin-panel security holes that this image still has. Keep it on your LAN or VPN, never on the public internet.
 
 ## Run Radicale
 

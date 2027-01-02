@@ -1,6 +1,6 @@
 services:
   radicale:
-    image: tomsquest/docker-radicale:3.8.1.1
+    image: tomsquest/docker-radicale:3.9.4.0
     container_name: radicale
     ports:
       - 127.0.0.1:5232:5232
