@@ -3,6 +3,8 @@
 # Anthropic's reference devcontainer (.devcontainer/init-firewall.sh in
 # github.com/anthropics/claude-code). Run as root, or in a container with
 # --cap-add=NET_ADMIN --cap-add=NET_RAW. Needs iptables, ipset, dig.
+# Then run the agent as an unprivileged user with no sudo: root with NET_ADMIN
+# can flush these rules.
 set -euo pipefail
 
 ALLOWED_DOMAINS="${ALLOWED_DOMAINS:-registry.npmjs.org api.anthropic.com github.com}"

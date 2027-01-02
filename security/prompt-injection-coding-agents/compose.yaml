@@ -25,4 +25,7 @@ services:
 networks:
   internal:
     internal: true
+    driver_opts:
+      # no host IP on this bridge, so the agent can't reach services on the host
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
   external:

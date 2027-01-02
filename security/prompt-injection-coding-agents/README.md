@@ -18,7 +18,8 @@ squid.conf              # the proxy's domain allowlist
 ## Prerequisites
 
 - Claude Code (for `.claude/settings.json`)
-- Docker + Docker Compose v2
+- A recent Docker Engine + Docker Compose v2 (`compose.yaml` uses the isolated
+  gateway mode so the agent can't reach the host)
 - For `init-firewall.sh`: root or `--cap-add=NET_ADMIN --cap-add=NET_RAW`, plus
   `iptables`, `ipset`, and `dig` (`dnsutils` / `bind-tools`)
 - Tested with: Docker Compose v2, `ubuntu/squid` (latest), `curlimages/curl` (latest)
@@ -29,6 +30,7 @@ squid.conf              # the proxy's domain allowlist
    Code enforces the rules on the next session.
 2. Replace `coding-agent:latest` in `compose.yaml` with your own agent image.
    Mount only the workspace. Do not pass cloud credentials or DB strings.
+   The image needs a long-running command, or `exec` below has nothing to enter.
 3. Edit the `allowed_sites` line in `squid.conf` for what your task needs.
 4. Start it:
 
@@ -43,8 +45,9 @@ squid.conf              # the proxy's domain allowlist
    docker compose exec agent curl -s -o /dev/null -w '%{http_code}\n' https://example.com/          # refused
    ```
 
-For a single container instead of Compose, run `init-firewall.sh` at container
-start. Override the allowlist with `ALLOWED_DOMAINS="registry.npmjs.org github.com"`.
+For a single container instead of Compose, run `init-firewall.sh` as root at
+container start, then drop to an unprivileged user with no `sudo` before the
+agent runs. Override the allowlist with `ALLOWED_DOMAINS="registry.npmjs.org github.com"`.
 The script resolves domains to IPs once, so re-run it if a CDN rotates addresses.
 Two holes remain: outbound DNS (a slow exfil channel) and IPv6, which this
 IPv4-only script leaves alone.
