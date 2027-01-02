@@ -20,7 +20,9 @@ def list_projects(conn, tenant_id):
         return [r[0] for r in conn.execute("SELECT name FROM projects ORDER BY name")]
 
 
-with psycopg.connect(DSN) as conn:
+# autocommit=True so each transaction() block is a real BEGIN/COMMIT, not a
+# savepoint inside an implicit transaction.
+with psycopg.connect(DSN, autocommit=True) as conn:
     print("acme:  ", list_projects(conn, ACME))
     print("globex:", list_projects(conn, GLOBEX))
     with conn.transaction():
