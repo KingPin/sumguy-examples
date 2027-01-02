@@ -48,7 +48,7 @@ autofs:
 1. `sudo apt install autofs nfs-common cifs-utils` (Debian/Ubuntu) or `sudo dnf install autofs nfs-utils cifs-utils` (Fedora).
 2. Edit `nas.lan` and the export paths, then copy `nas.autofs` to `/etc/auto.master.d/` and the maps to `/etc/`.
 3. For SMB: copy `nas.cred.example` to `/etc/nas.cred`, fill it in, `chmod 600` it.
-4. `sudo systemctl enable --now autofs`, then `ls /mnt/nas/media`.
+4. `sudo systemctl enable --now autofs`, then `sudo systemctl reload autofs` (Debian and Ubuntu start the service at install, so the reload is what loads your maps), then `ls /mnt/nas/media`.
 
 systemd:
 
