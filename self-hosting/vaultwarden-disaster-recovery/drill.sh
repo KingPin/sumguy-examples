@@ -5,13 +5,15 @@ set -euo pipefail
 
 ARCHIVE="${1:?usage: $0 archive.tar.gz [port]}"
 PORT="${2:-8099}"
-IMAGE="${IMAGE:-vaultwarden/server:1.37.4}"
+IMAGE="${IMAGE:-vaultwarden/server:1.38.0}"
 DRILL="$(mktemp -d)"
 NAME="vw-drill-$$"
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf "$DRILL"; }
 trap cleanup EXIT
 
 tar -xzf "$ARCHIVE" -C "$DRILL"
+# Drop admin-page settings (SMTP, push) so the throwaway instance cannot mail your users.
+rm -f "$DRILL/config.json"
 echo "integrity_check: $(sqlite3 "$DRILL/db.sqlite3" 'PRAGMA integrity_check;')"
 echo "users in backup: $(sqlite3 "$DRILL/db.sqlite3" 'SELECT count(*) FROM users;')"
 

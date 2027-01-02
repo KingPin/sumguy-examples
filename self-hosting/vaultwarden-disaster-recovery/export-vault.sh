@@ -4,18 +4,21 @@
 #   BW_CLIENTID, BW_CLIENTSECRET  personal API key (Account settings > Security > Keys)
 #   BW_PASSWORD                   master password (or set PASSFILE to a 0600 file, first line = password)
 #   EXPORT_PASSWORD               password that protects the export file
-# Optional: BW_SERVER (default https://vault.example.com), OUT_DIR (default /backups/exports)
+# Optional: BW_SERVER (default https://vault.example.com), OUT_DIR (default ~/vw-exports)
 set -euo pipefail
 
 BW_SERVER="${BW_SERVER:-https://vault.example.com}"
-OUT_DIR="${OUT_DIR:-/backups/exports}"
+OUT_DIR="${OUT_DIR:-$HOME/vw-exports}"
 OUT="$OUT_DIR/vault-$(date '+%Y%m%d').json"
 : "${EXPORT_PASSWORD:?set EXPORT_PASSWORD}"
 
 mkdir -p "$OUT_DIR"
 umask 077
 
-bw logout >/dev/null 2>&1 || true
+# A private, throwaway CLI profile, so your everyday bw login and its cached vault stay untouched.
+BITWARDENCLI_APPDATA_DIR="$(mktemp -d)"
+export BITWARDENCLI_APPDATA_DIR
+trap 'rm -rf "$BITWARDENCLI_APPDATA_DIR"' EXIT
 bw config server "$BW_SERVER" >/dev/null
 bw login --apikey >/dev/null
 
