@@ -1,6 +1,6 @@
 services:
   crowdsec:
-    image: crowdsecurity/crowdsec:v1.8.1
+    image: crowdsecurity/crowdsec:v1.8.3
     container_name: crowdsec-agent
     environment:
       DISABLE_LOCAL_API: "true"
@@ -10,7 +10,11 @@ services:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/sshd"
       TZ: "Etc/UTC"
     volumes:
+      # Required: the image exits at startup without a data volume
+      - crowdsec-db:/var/lib/crowdsec/data
       - crowdsec-config:/etc/crowdsec
+      # The image reads no logs until you give it an acquisition file
+      - ./acquis.yaml:/etc/crowdsec/acquis.d/host.yaml:ro
       - /var/log:/var/log:ro
       # If this box runs Traefik, mount its access log and add
       # "crowdsecurity/traefik" to COLLECTIONS above:
@@ -18,4 +22,5 @@ services:
     restart: unless-stopped
 
 volumes:
+  crowdsec-db:
   crowdsec-config:

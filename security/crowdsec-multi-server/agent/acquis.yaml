@@ -1,0 +1,6 @@
+# Debian/Ubuntu with rsyslog. journald-only boxes need rsyslog installed first.
+source: file
+filenames:
+  - /var/log/auth.log
+labels:
+  type: syslog

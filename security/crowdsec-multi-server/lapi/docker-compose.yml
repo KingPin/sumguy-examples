@@ -1,6 +1,6 @@
 services:
   crowdsec:
-    image: crowdsecurity/crowdsec:v1.8.1
+    image: crowdsecurity/crowdsec:v1.8.3
     container_name: crowdsec-lapi
     environment:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/sshd"
@@ -11,6 +11,8 @@ services:
     volumes:
       - crowdsec-db:/var/lib/crowdsec/data
       - crowdsec-config:/etc/crowdsec
+      # The image reads no logs until you give it an acquisition file
+      - ./acquis.yaml:/etc/crowdsec/acquis.d/host.yaml:ro
       - /var/log:/var/log:ro
     ports:
       # Bind only to the LAN/Tailscale address, never 0.0.0.0, never the internet.
