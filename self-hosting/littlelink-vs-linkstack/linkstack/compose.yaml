@@ -19,3 +19,4 @@ services:
 
 volumes:
   linkstack_data:
+    name: linkstack_data

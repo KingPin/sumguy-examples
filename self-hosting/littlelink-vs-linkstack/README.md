@@ -27,9 +27,9 @@ docker compose up -d
 curl -I http://localhost:8080/
 ```
 
-For a real domain, set `SITE_ADDRESS=links.example.com` and publish port 443 (uncomment the line in `compose.yaml`). Caddy then gets a certificate on its own.
+For a real domain, uncomment the 443 line in `compose.yaml` and run `SITE_ADDRESS=links.example.com HTTP_PORT=80 docker compose up -d`. Caddy then gets a certificate on its own.
 
-LinkStack (open `http://localhost:8190/` and finish the setup wizard):
+LinkStack (open `http://localhost:8190/` and finish the setup wizard right away: whoever reaches it first creates the admin account, so do not expose the port to the internet before that):
 
 ```bash
 cd linkstack
