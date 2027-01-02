@@ -4,11 +4,12 @@ services:
     container_name: ollama
     restart: unless-stopped
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"  # no auth: keep off public interfaces
     volumes:
       - ollama_data:/root/.ollama
     # Remove the 'deploy' block entirely if you have no NVIDIA GPU.
-    # AMD GPU users: use the ollama/ollama:rocm image tag instead.
+    # AMD GPU users: use the ollama/ollama:rocm image tag, and replace deploy with
+    # devices: ["/dev/kfd:/dev/kfd", "/dev/dri:/dev/dri"]
     deploy:
       resources:
         reservations:

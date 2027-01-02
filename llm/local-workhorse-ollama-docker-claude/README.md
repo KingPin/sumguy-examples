@@ -27,7 +27,7 @@ its example, [`cheap-workhorse-model-ai-coding`](../cheap-workhorse-model-ai-cod
 - Python 3.10+ and `pip install openai` (tested with `openai` 1.x)
 - For GPU: NVIDIA drivers + the NVIDIA Container Toolkit (or `ollama/ollama:rocm` for AMD)
 - A model — `gemma4:12b` is the recommended default (general-purpose, fits an 8 GB
-  card, Apache 2.0). With 24 GB of VRAM, `qwen3-coder:30b-a3b` is the code-specialist
+  card, Apache 2.0). With 24 GB of VRAM, `qwen3-coder:30b` is the code-specialist
   upgrade. Any OpenAI-compatible local model works; `delegate.py` was validated
   against a Gemma 4 12B under `llama-server` and handled mechanical tasks cleanly.
 
@@ -73,9 +73,9 @@ Copy `delegate.md` into `.claude/commands/` and edit the path inside it to run
 
 - **Turn off the model's reasoning/thinking mode.** A reasoning model burns a huge
   invisible chain-of-thought before typing a single line — pure latency tax for
-  grunt work. `delegate.py` passes `extra_body={"chat_template_kwargs":
-  {"enable_thinking": False}}`, which was an **18x speedup** in testing
-  (38s → 2.1s). The exact knob varies by model, so test it.
+  grunt work. `delegate.py` passes `chat_template_kwargs` with
+  `enable_thinking: false` (llama.cpp) and `reasoning_effort: "none"` (Ollama).
+  The first was an **18x speedup** in testing on llama.cpp (38s → 2.1s).
 - **Always review the output.** The local model is fast, free, and dumber than
   frontier Claude. The overseer reads the diff before accepting. A workhorse that
   silently breaks something is worse than no workhorse.

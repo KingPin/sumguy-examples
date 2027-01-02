@@ -1,18 +1,26 @@
 services:
   llama-server:
-    image: ghcr.io/ggml-org/llama.cpp:server
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
     container_name: llama-server
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"  # no auth: keep off public interfaces
     volumes:
       - ./models:/models
     # Drop your GGUF into ./models/ next to this file.
     # --n-gpu-layers 99 offloads everything to GPU (llama.cpp clamps to the model's
-    # real layer count). Use 0 for CPU-only; dial down if it won't fit in VRAM.
+    # real layer count). For CPU-only use the :server image, set 0, and delete the
+    # deploy block. Dial down if it won't fit in VRAM.
     command: >
       -m /models/gemma-4-12b-it-q4_k_m.gguf
       --host 0.0.0.0
       --port 8080
       --n-gpu-layers 99
       --ctx-size 8192
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
