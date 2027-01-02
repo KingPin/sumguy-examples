@@ -1,4 +1,5 @@
-# Fallback for hosts without systemd. Install with: crontab -e
+# Fallback for hosts without systemd. Install in root's crontab (sudo crontab -e),
+# because a normal user cannot write the log file in /var/log.
 #
 # Gotchas that bite people here:
 #   1. cron runs with a minimal PATH, so use the absolute /usr/bin/docker.

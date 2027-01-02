@@ -10,7 +10,7 @@ Type=oneshot
 # the space an agentic rebuild loop leaves behind.
 ExecStart=/usr/bin/docker image prune -af --filter until=168h --filter label!=keep
 
-# Stopped containers older than a day.
+# Stopped containers created more than a day ago.
 ExecStart=/usr/bin/docker container prune -f --filter until=24h --filter label!=keep
 
 # Networks nothing is attached to.

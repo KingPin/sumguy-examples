@@ -34,7 +34,7 @@ several years has it.
 Pruned:
 
 - Unused and untagged images created more than 7 days ago
-- Stopped containers older than a day
+- Stopped containers created more than a day ago (the age counts from creation, not from stop)
 - Networks with nothing attached
 
 Left alone on purpose:
