@@ -30,7 +30,7 @@ The GitHub Actions workflow was not run end to end; it is a template. Replace `y
 ## Run it
 
 ```bash
-cp .env.example .env   # optional; defaults match
+cp .env.example .env   # optional; only needed to override values
 npx -y @devcontainers/cli@0.89.0 up --workspace-folder .
 npx -y @devcontainers/cli@0.89.0 exec --workspace-folder . python -m pytest -q
 ```
