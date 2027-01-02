@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Incremental btrfs send over SSH. Run as root (or via sudo) on the source host.
 # Usage: btrfs-incremental-send.sh SOURCE_SUBVOL SNAP_DIR USER@HOST REMOTE_DIR
-# Example: btrfs-incremental-send.sh /mnt/data/files /mnt/data/.snapshots backup@backup-host /mnt/backup/files
+# Example: btrfs-incremental-send.sh /mnt/data/files /mnt/data/.snapshots btrbackup@backup-host /mnt/backup/files
 # Non-root remote user: set RSUDO=sudo and allow NOPASSWD sudo for btrfs on the target.
 # Deletes nothing. Snapshot pruning is up to you (or btrbk).
 # If a send dies midway, the target keeps a partial, writable subvolume. It is
