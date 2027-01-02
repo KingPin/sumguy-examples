@@ -18,7 +18,7 @@ Working files for the SigNoz self-hosted install walkthrough, using **Foundry** 
 - Linux or macOS. On Windows use WSL 2 with Docker Engine installed natively inside the distro (ClickHouse Keeper segfaults under Docker Desktop's Windows virtualization layer)
 - Ports free: 8080 (UI), 4317 and 4318 (OTLP)
 
-Tested against SigNoz v0.137.1 and foundryctl v0.2.17.
+`casting.yaml` pins SigNoz v0.158.0 and collector v0.166.1, the pair in SigNoz's Helm chart as of January 2027.
 
 ## How to run it
 
@@ -32,6 +32,8 @@ foundryctl --help
 If that comes back "command not found", add `~/.local/bin` to your `PATH`.
 
 **2. Deploy**
+
+SigNoz publishes 8080, 4317, and 4318 on every interface, Docker's published ports skip `ufw`, and whoever opens the UI first creates the admin account. Run it on a trusted network only.
 
 ```bash
 foundryctl cast -f casting.yaml
@@ -56,6 +58,7 @@ Give it 60 to 90 seconds on first boot while ClickHouse builds its schema and th
 **Run the Python/Flask demo app:**
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install flask opentelemetry-distro opentelemetry-exporter-otlp-proto-grpc
 opentelemetry-bootstrap -a install
 
@@ -79,8 +82,10 @@ curl http://localhost:5000/error || true
 npm install @opentelemetry/sdk-node \
   @opentelemetry/auto-instrumentations-node \
   @opentelemetry/exporter-trace-otlp-grpc \
-  @opentelemetry/exporter-metrics-otlp-grpc
+  @opentelemetry/exporter-metrics-otlp-grpc \
+  @opentelemetry/sdk-metrics
 
+# server.js is your own app
 node -r ./tracing.js server.js
 ```
 

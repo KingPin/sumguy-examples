@@ -12,10 +12,10 @@ spec:
   # rather than something that happens to you on a Tuesday.
   signoz:
     spec:
-      image: signoz/signoz:v0.137.1
+      image: signoz/signoz:v0.158.0
   ingester:
     spec:
-      image: signoz/signoz-otel-collector:v0.137.1
+      image: signoz/signoz-otel-collector:v0.166.1
   telemetrystore:
     spec:
       image: clickhouse/clickhouse-server:25.12.5
