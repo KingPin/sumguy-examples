@@ -8,7 +8,7 @@ Keycloak in production `start` mode with Postgres, meant to sit behind a reverse
 
 | File | What it is |
 |---|---|
-| `docker-compose.yml` | Keycloak 26.8.1 + Postgres 17. Listens on plain HTTP 8080 inside the Compose network, 2 GB memory limit. |
+| `docker-compose.yml` | Keycloak 26.8.4 + Postgres 17. Listens on plain HTTP 8080 inside the Compose network, 2 GB memory limit. |
 | `.env.example` | Database and bootstrap admin passwords. Copy to `.env`. |
 | `ldap-federation.sh` | Creates realm `home` and a read-only LDAP provider via `kcadm.sh`. |
 
@@ -18,7 +18,7 @@ Keycloak in production `start` mode with Postgres, meant to sit behind a reverse
 - A reverse proxy that can reach `keycloak:8080` (attach the service to the proxy's Docker network) and forwards `https://sso.example.com` to it and overwrites `X-Forwarded-*` headers
 - An LDAP server, if you run the federation script
 
-Tested 2026-10-20 on Linux, Docker 29.8.2, Keycloak 26.8.1.
+Tested 2026-10-20 on Linux, Docker 29.8.2, Keycloak 26.8.1. The image tag is now 26.8.4 (security patch release), not retested.
 
 ## Run it
 
