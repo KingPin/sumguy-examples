@@ -46,7 +46,7 @@ fail2ban covers the rest.
 
 Tested with:
 
-- Vaultwarden 1.37.4
+- Vaultwarden 1.37.4 (the compose file now pins 1.38.0 for its security fixes)
 - Authelia 4.39.20
 - Caddy 2.11
 - PostgreSQL 18, Redis 8.10
@@ -70,9 +70,10 @@ scoped to the parent domain, so the portal cannot live on a different one.
    docker run --rm authelia/authelia:4.39 \
      authelia crypto hash generate argon2 --password 'YourPasswordHere'
    ```
-5. Generate the Vaultwarden admin token and paste it into `compose.yaml`:
+5. Generate the Vaultwarden admin token and paste it into `compose.yaml`,
+   doubling every `$` in the hash (`$$argon2id$$v=19$$...`):
    ```bash
-   docker run --rm -it vaultwarden/server:1.37.4 /vaultwarden hash --preset owasp
+   docker run --rm -it vaultwarden/server:1.38.0 /vaultwarden hash --preset owasp
    ```
 6. Bring it up:
    ```bash
@@ -82,6 +83,10 @@ scoped to the parent domain, so the portal cannot live on a different one.
    Wait for `Startup complete`.
 7. Browse to `https://vault.yourdomain.com`, get redirected to the Authelia
    portal, log in, and enroll TOTP.
+8. Install fail2ban (`sudo apt install fail2ban`), set `logpath` in
+   `fail2ban/vaultwarden.local`, copy the two files to the paths named in their
+   first lines, then run `sudo systemctl restart fail2ban` and
+   `sudo fail2ban-client status vaultwarden`.
 
 ## Verifying the bypass list
 
@@ -109,6 +114,41 @@ record for `send.yourdomain.com`, and swap `vault.` for `send.` in a Send link
 before sharing it. Text Sends need only the site block. File Sends also need
 the other two lines, because the download URL is built from `DOMAIN` and the
 browser on `send.` must fetch it cross-origin. Tested on Vaultwarden 1.37.4.
+
+## Backup and restore
+
+Set `STACK_DIR` and `BACKUP_DIR` in `backup-vaultwarden.sh`, install
+`sqlite3` on the host, and run the script as root. To restore onto a host with
+the stack stopped and empty volumes (this overwrites what is there):
+
+```bash
+cd /path/to/your/stack
+B=/mnt/offsite/vaultwarden-backups/20270101-020000   # the backup you want
+
+# Your compose.yaml and Caddyfile go back before any `docker compose` command
+sudo cp "$B/compose.yaml" "$B/Caddyfile" .
+sudo chown "$USER": compose.yaml Caddyfile
+
+# Config and secrets go back first: Postgres takes its password from them
+mkdir -p authelia
+sudo cp -a "$B/authelia-config/." authelia/
+
+# Authelia database, into a freshly initialised Postgres
+docker compose up -d postgres
+until docker exec authelia_postgres pg_isready -h 127.0.0.1 -U authelia; do sleep 2; done
+sudo cat "$B/authelia.sql.gz" | gunzip \
+  | docker exec -i authelia_postgres psql -v ON_ERROR_STOP=1 -U authelia authelia
+
+# Vaultwarden data, with the container created but not running
+docker compose up --no-start vaultwarden
+DATA=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/data"}}{{.Source}}{{end}}{{end}}' vaultwarden)
+sudo rm -f "$DATA/db.sqlite3-wal" "$DATA/db.sqlite3-shm"
+for item in db.sqlite3 rsa_key.pem config.json attachments sends; do
+  if sudo test -e "$B/$item"; then sudo cp -a "$B/$item" "$DATA/"; fi
+done
+
+docker compose up -d
+```
 
 ## Notes
 
