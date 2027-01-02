@@ -47,7 +47,8 @@ python3 summarize.py  # median tables in Markdown
 Override CPU pinning for your machine:
 
 ```bash
-SERVER_CPUS=0,1 LOADGEN_CPUS=2-5 BACKEND_CPUS=6,7 ./bench.sh
+export SERVER_CPUS=0,1 LOADGEN_CPUS=2-5 BACKEND_CPUS=6,7
+./bench.sh
 ```
 
 Repeat the older-nginx proxy tests:
