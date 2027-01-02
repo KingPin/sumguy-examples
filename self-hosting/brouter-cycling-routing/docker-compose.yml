@@ -1,14 +1,14 @@
 services:
   brouter:
-    image: nrenner/brouter:1.7.5
+    image: ghcr.io/abrensch/brouter:v1.7.11
     container_name: brouter
     ports:
-      - "17777:17777"
+      - "17777:17777"   # no authentication: keep this on your LAN or VPN
     volumes:
-      - brouter-segments:/brouter/segments
-      - ./profiles:/brouter/profiles
+      - brouter-segments:/segments4
+      - ./profiles/commute.brf:/profiles2/commute.brf:ro
     environment:
-      - JAVA_OPTS=-Xmx512m -Xms256m
+      - JAVA_OPTS=-Xmx512m -Xms256m -DmaxRunningTime=300
     restart: unless-stopped
 
 volumes:
