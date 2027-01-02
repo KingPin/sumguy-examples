@@ -19,16 +19,16 @@ Tested with Lynis 3.1.7 (June 2026) in a `debian:13` container. The output excer
 
 A container is not a real host. A real host shows more findings (firewall state, boot loader, kernel modules, real SSH exposure) and a different index. The container scored 57 to 59 before any fixes.
 
-`lynis-trend.sh` was checked with `bash -n` and shellcheck, then run twice in the container. The systemd units were checked with `systemd-analyze verify` (the only complaint was the script not being installed at `/usr/local/bin` on the checking machine). The timer itself was not run.
+`lynis-trend.sh` was checked with `bash -n` and shellcheck, then run twice in the container. The systemd units were checked with `systemd-analyze verify` (the only complaint was the script not being installed at `/usr/local/bin` on the checking machine). The timer itself was not run, and neither was the `systemctl start` check.
 
 ## Run
 
 ```bash
 # Current release from the tarball
+# (the files must belong to root, or Lynis stops at a security prompt)
 curl -fsSLO https://downloads.cisofy.com/lynis/lynis-3.1.7.tar.gz
-tar xzf lynis-3.1.7.tar.gz
-cd lynis
-sudo ./lynis audit system --quick
+sudo tar xzf lynis-3.1.7.tar.gz -C /opt --no-same-owner
+(cd /opt/lynis && sudo ./lynis audit system --quick)
 
 # Install the profile (packaged Lynis), or copy it next to default.prf in a checkout
 sudo mkdir -p /etc/lynis && sudo cp custom.prf /etc/lynis/custom.prf
@@ -37,10 +37,14 @@ sudo mkdir -p /etc/lynis && sudo cp custom.prf /etc/lynis/custom.prf
 sudo LYNIS=/opt/lynis/lynis ./lynis-trend.sh
 
 # Weekly timer
+# Tarball in /opt/lynis: first uncomment Environment=LYNIS=/opt/lynis/lynis
+# in lynis-trend.service. Without it the run fails, because lynis is not on PATH.
 sudo install -m 755 lynis-trend.sh /usr/local/bin/
 sudo cp lynis-trend.service lynis-trend.timer /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now lynis-trend.timer
+# Run one audit now to prove the unit works
+sudo systemctl start lynis-trend.service && sudo tail -n 1 /var/lib/lynis-trend/history.csv
 ```
 
 The CSV lands in `/var/lib/lynis-trend/history.csv`. Override with `CSV=` and `REPORT=`.
