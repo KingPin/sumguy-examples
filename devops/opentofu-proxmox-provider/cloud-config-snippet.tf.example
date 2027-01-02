@@ -1,9 +1,17 @@
 # Optional: install and start qemu-guest-agent on first boot.
-# Needs: Snippets enabled on the datastore, plus an `ssh` block in the
-# provider config (the API cannot upload snippets).
+# Needs: Snippets enabled on the image datastore (Datacenter > Storage > Edit >
+# Content), plus this block inside provider "proxmox" (the API cannot upload
+# snippets), with a key the node accepts loaded in ssh-agent:
+#   ssh {
+#     agent    = true
+#     username = "root"
+#   }
 # WARNING: changing user_data_file_id replaces existing VMs and deletes their
 # disks. Enable this before the first apply, or only on VMs with no data, and
 # check `tofu plan` for "must be replaced".
+# Later edits to the snippet (SSH key, packages) also replace the VMs and delete
+# their disks. Once the VMs hold data, you can set
+# ignore_changes = [tags, initialization[0].user_data_file_id] on the VM.
 # To use it, rename to cloud-config-snippet.tf, then in main.tf:
 #   1. set agent { enabled = true }
 #   2. inside initialization, remove the user_account block
