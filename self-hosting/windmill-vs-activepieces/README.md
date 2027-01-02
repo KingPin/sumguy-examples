@@ -5,7 +5,7 @@ Two self-hosted workflow engines, side by side. Companion to https://sumguy.com/
 ## What is here
 
 - `windmill/`: Windmill compose file based on the official one (Postgres 18, server, 3 workers, native worker, LSP/extra, Caddy), `Caddyfile`, `.env.example`, and two example scripts (`scripts/disk_alert.ts`, `scripts/disk_alert.py`).
-- `activepieces/`: Activepieces compose file based on the official one (app, 5 workers, Postgres with pgvector, Redis; image bumped to 0.92.3, telemetry off), `.env.example`, and a custom piece action sketch (`custom-piece/disk-alert-action.ts`).
+- `activepieces/`: Activepieces compose file based on the official one (app, 5 workers, Postgres with pgvector, Redis; image bumped to 0.92.3, Redis moved to 7.4 for security fixes, telemetry off), `.env.example`, and a custom piece action sketch (`custom-piece/disk-alert-action.ts`).
 
 ## Prerequisites and tested versions
 
@@ -26,7 +26,7 @@ cd activepieces && cp .env.example .env
 docker compose up -d
 ```
 
-Change every default password before exposing either stack. Back up `AP_ENCRYPTION_KEY`: without it, stored connections cannot be decrypted.
+Change every default password before exposing either stack. Both publish their ports on all interfaces, and the first Activepieces visitor can sign up as the owner. Back up `AP_ENCRYPTION_KEY`: without it, stored connections cannot be decrypted.
 
 ## Trigger
 
@@ -37,5 +37,5 @@ curl -X POST "http://localhost/api/w/demo/jobs/run/p/u/admin/disk_alert" \
   -d '{"host":"nas01","used_percent":91}'
 
 # Activepieces catch-webhook flow (copy the URL from the trigger step)
-curl -X POST "http://localhost:8080/api/v1/webhooks/<FLOW_ID>" -d '{"host":"nas01"}'
+curl -X POST "http://localhost:8080/api/v1/webhooks/<FLOW_ID>" -H "Content-Type: application/json" -d '{"host":"nas01"}'
 ```

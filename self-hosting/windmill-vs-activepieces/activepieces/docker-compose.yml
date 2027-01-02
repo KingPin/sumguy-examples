@@ -43,7 +43,7 @@ services:
     networks:
       - activepieces
   redis:
-    image: 'redis:7.0.7'
+    image: 'redis:7.4-alpine'
     container_name: redis
     restart: unless-stopped
     volumes:
