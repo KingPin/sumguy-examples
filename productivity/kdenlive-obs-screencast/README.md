@@ -5,7 +5,7 @@ on [sumguy.com](https://sumguy.com/kdenlive-obs-studio-screencast-pipeline/).
 
 This is the open-source screencast pipeline: record with OBS using crash-safe
 settings and separate audio tracks, edit in Kdenlive, ship 1080p MP4 to the web.
-No subscriptions, no Adobe tax, no DaVinci MP4/AAC paywall on Linux.
+No subscriptions, no Adobe tax, no missing MP4/AAC support like DaVinci Resolve on Linux.
 
 ---
 
@@ -28,8 +28,9 @@ Custom Kdenlive render preset: H.264, CRF 21, AAC 192k, `+faststart`.
 **Installation:**
 
 ```bash
-# Option A: drop it in the profiles directory directly
-cp kdenlive-render-preset.xml ~/.config/kdenlive/kdenliverenderingprofiles/
+# Option A: drop it in the export directory directly
+mkdir -p ~/.local/share/kdenlive/export
+cp kdenlive-render-preset.xml ~/.local/share/kdenlive/export/
 
 # Option B: merge into existing customprofiles.xml
 # Copy the <profile ...> element into your existing file's <profiles> block
@@ -66,7 +67,7 @@ chmod +x remux-mkv-to-mp4.sh
 The script:
 - Checks for ffmpeg and exits cleanly if missing
 - Prints duration of the source file
-- Runs `ffmpeg -c copy -movflags +faststart` (no re-encode, fast)
+- Runs `ffmpeg -map 0 -c copy -movflags +faststart` (no re-encode, fast)
 - Confirms output size when done
 
 ---

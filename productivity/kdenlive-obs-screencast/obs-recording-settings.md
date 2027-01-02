@@ -7,14 +7,16 @@ Tested with OBS Studio 30.x on Linux.
 
 ## Output → Recording
 
+Set **Output Mode** to `Advanced` first.
+
 | Setting             | Value                              | Notes                                      |
 |---------------------|------------------------------------|--------------------------------------------|
 | Recording Format    | `MKV`                              | Crash-safe. Remux to MP4 with ffmpeg after. |
 | Encoder (NVIDIA)    | `h264_nvenc`                       | Use `hevc_nvenc` if you want smaller files. |
 | Encoder (AMD)       | `h264_vaapi`                       | Requires correct VAAPI setup on your distro. |
 | Encoder (CPU)       | `libx264` preset `medium`          | Fine for terminal/UI screencasts.           |
-| Rate Control        | `VBR`                              | With max bitrate cap (see below).           |
-| Max Bitrate (1080p60) | `15000 kbps`                     | Drop to 10000 for 1080p30 or static content. |
+| Rate Control        | `CQP` (hardware) or `CRF` (x264), 16-23 | OBS's baseline for recording.          |
+| Alternative         | `VBR`, max `15000 kbps` at 1080p60 | Predictable sizes; 10000 for 1080p30.       |
 | Keyframe Interval   | `2` seconds                        | Helps seek accuracy in Kdenlive.            |
 
 ---
@@ -38,7 +40,7 @@ Go to **Settings → Output → Recording → Audio Track** and enable:
 - **Track 2:** Desktop audio (system sounds, browser, etc.)
 
 Then in the **Audio Mixer**, right-click each source and choose
-**"Advanced Audio Properties"**. Assign:
+**"Advanced Audio Properties"**. Every source starts with all tracks ticked, so untick the extras. Assign:
 
 | Source         | Track Assignment |
 |----------------|-----------------|

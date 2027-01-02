@@ -4,7 +4,7 @@
 
   Installation:
     Copy this file (or its contents) into:
-    ~/.config/kdenlive/kdenliverenderingprofiles/
+    ~/.local/share/kdenlive/export/
 
     Then restart Kdenlive. The preset will appear under
     Project → Render → Custom presets.

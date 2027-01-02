@@ -93,12 +93,14 @@ echo ""
 #
 # Flags:
 #   -i "$INPUT"           Input file
-#   -c copy               Copy all streams without re-encoding
+#   -map 0                Keep every stream (all audio tracks)
+#   -c copy               Copy streams without re-encoding
 #   -movflags +faststart  Move MP4 index to start (web-friendly)
 #   -y                    Overwrite output without prompting (we already asked)
 #
 ffmpeg \
   -i "$INPUT" \
+  -map 0 \
   -c copy \
   -movflags +faststart \
   -y \
