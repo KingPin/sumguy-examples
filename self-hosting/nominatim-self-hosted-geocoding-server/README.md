@@ -14,9 +14,9 @@ Companion to the article: [Nominatim: Self-Hosted Geocoding](https://sumguy.com/
 ## Prerequisites
 
 - Docker and Docker Compose
-- Tested with: `mediagis/nominatim:4.5`
-- A box with at least 16 GB RAM, 1 TB NVMe (for North America scale)
-- 6–18 hours of patience for the initial import (depends on hardware and extract)
+- Image: `mediagis/nominatim:5.3` (the setup was tested on 4.5)
+- A box with at least 32 GB RAM and a 1 TB NVMe (for North America scale). On 16 GB, pick a smaller extract and add `POSTGRES_MAINTENANCE_WORK_MEM: 1GB` to the environment
+- 12 to 24 hours of patience for the initial import (depends on hardware and extract)
 
 ## How to run it
 
@@ -49,10 +49,10 @@ Companion to the article: [Nominatim: Self-Hosted Geocoding](https://sumguy.com/
 
 ```bash
 # Run a one-shot replication update
-docker exec nominatim sudo -u nominatim nominatim replication --once
+docker exec nominatim sudo -u nominatim nominatim replication --project-dir /nominatim --once
 
 # Or as a background daemon inside the container
-docker exec -d nominatim sudo -u nominatim nominatim replication
+docker exec -d nominatim sudo -u nominatim nominatim replication --project-dir /nominatim
 ```
 
 ## Notes
