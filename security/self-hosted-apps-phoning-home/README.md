@@ -25,13 +25,15 @@ docker-user-egress.sh       # log + drop outbound traffic from one subnet (iptab
 ## How to run it
 
 1. Audit: `cd audit && docker compose up -d`, open `http://<host>:3000`, finish
-   the wizard (keep the admin port at 3000), then read the query log by client.
+   the wizard right away (keep the admin port at 3000), then read the query log by client.
    Point your own app services at `dns: [172.20.0.2]` on the same network.
 2. Egress proxy: `cd egress-proxy && docker compose up -d`, then
    `docker compose exec app curl -sI https://acme-v02.api.letsencrypt.org/directory`
    (allowed) and `docker compose exec app curl -sI https://example.com` (403 from Squid).
 3. Firewall: `sudo SUBNET=172.20.0.0/24 RESOLVER=192.168.1.2 ./docker-user-egress.sh`,
-   then `journalctl -k | grep egress-drop`. Rules are IPv4 only and do not survive
+   then `journalctl -k | grep egress-drop`. The script also lets the audit resolver
+   (`172.20.0.2`) reach its upstreams; pass `RESOLVER_CONTAINER=` to turn that off.
+   Rules are IPv4 only and do not survive
    a reboot; repeat with `ip6tables` for IPv6 networks and persist with `iptables-save`.
 
 Edit the subnet, resolver IP, and allowlist to match your network.
