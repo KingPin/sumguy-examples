@@ -1,9 +1,10 @@
-# act_runner for Gitea Actions — minimal single-runner setup.
+# Gitea Runner (formerly act_runner) for Gitea Actions — minimal single-runner setup.
 # Register a runner token in Gitea: Site Administration -> Actions -> Runners
 # (or at repo/org level for scoped runners), then put it in RUNNER_TOKEN.
+# Needs Gitea 1.26.2+. The Docker socket mount is root access to the host.
 services:
   act_runner:
-    image: gitea/act_runner:latest
+    image: gitea/runner:6
     restart: unless-stopped
     environment:
       GITEA_INSTANCE_URL: https://git.example.com

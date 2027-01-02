@@ -3,13 +3,13 @@
 # with callback URL https://ci.example.com/authorize, then fill the env vars below.
 services:
   woodpecker-server:
-    image: woodpeckerci/woodpecker-server:latest
+    image: woodpeckerci/woodpecker-server:v3
     restart: unless-stopped
     ports:
       - "8000:8000"
-      - "9000:9000"  # gRPC port for agents
     environment:
       WOODPECKER_OPEN: "false"
+      WOODPECKER_ADMIN: your-gitea-username  # who can log in first
       WOODPECKER_HOST: https://ci.example.com
       WOODPECKER_GITEA: "true"
       WOODPECKER_GITEA_URL: https://git.example.com
@@ -22,7 +22,7 @@ services:
       - db
 
   woodpecker-agent:
-    image: woodpeckerci/woodpecker-agent:latest
+    image: woodpeckerci/woodpecker-agent:v3
     restart: unless-stopped
     environment:
       WOODPECKER_SERVER: woodpecker-server:9000

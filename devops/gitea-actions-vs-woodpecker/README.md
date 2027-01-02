@@ -9,7 +9,7 @@ Article: https://sumguy.com/gitea-actions-vs-woodpecker/
 
 ```
 gitea-actions/
-  docker-compose.yml          # act_runner (the Gitea Actions runner)
+  docker-compose.yml          # Gitea Runner (formerly act_runner)
   .gitea/workflows/ci.yml     # GitHub-Actions-syntax pipeline (Go build/test/lint)
 woodpecker/
   docker-compose.yml          # Woodpecker server + agent + Postgres
@@ -22,9 +22,9 @@ behaviour directly.
 
 ## Prerequisites
 
-- A running Gitea **1.21+** (or Forgejo) instance — Actions is server-side here
+- A running Gitea **1.26.2+** instance. Actions is server-side here. Forgejo uses its own `forgejo-runner` instead of this Compose file.
 - Docker + Docker Compose v2
-- Tested against: Gitea 1.26, act_runner 0.2.x, Woodpecker 3.x, Postgres 16
+- Images: `gitea/runner:6`, Woodpecker `v3`, Postgres 16
 
 ## Gitea Actions
 
@@ -51,7 +51,7 @@ behaviour directly.
 
 1. Create an OAuth2 app in Gitea: **Settings → Applications → OAuth2 Applications**,
    callback URL `https://ci.example.com/authorize`.
-2. Fill the env vars (or use a `.env` file):
+2. Set `WOODPECKER_ADMIN` in the Compose file to your Gitea username, then fill the env vars (or use a `.env` file):
    ```bash
    cd woodpecker
    GITEA_OAUTH_CLIENT_ID=... \
@@ -65,13 +65,13 @@ behaviour directly.
 
 Secrets in Woodpecker are set in its own UI and referenced with `from_secret`
 inside a step's `environment:` (the old `secrets:` list shorthand was removed in
-Woodpecker 2.0).
+Woodpecker 3.0).
 
 ## Which one?
 
 - **Gitea Actions** — minimal footprint, GitHub Actions syntax + marketplace, no
   extra server. Best when you're already on Gitea/Forgejo and want CI in ~20 min.
 - **Woodpecker** — independent server, multi-forge, per-step container isolation,
-  branch/event-scoped secrets. Best when CI is a proper first-class service.
+  event/plugin-scoped secrets (no branch scope). Best when CI is a proper first-class service.
 
 Full breakdown in the article linked above.

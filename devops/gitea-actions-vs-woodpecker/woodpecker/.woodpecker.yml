@@ -1,6 +1,6 @@
 steps:
   - name: build-and-test
-    image: golang:1.22-alpine
+    image: golang:1.27-alpine
     commands:
       - go mod download
       - go test ./...
