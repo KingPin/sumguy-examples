@@ -1,25 +1,23 @@
 services:
   garage:
-    image: dxflrs/garage:latest
+    image: dxflrs/garage:v2.6.0
     container_name: garage
     restart: unless-stopped
-    command: >
-      server
-      --single-node
-      --default-access-key=${GARAGE_DEFAULT_ACCESS_KEY}
-      --default-secret-key=${GARAGE_DEFAULT_SECRET_KEY}
-      --default-bucket=${GARAGE_DEFAULT_BUCKET}
+    command: /garage server --single-node --default-bucket
     environment:
       GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
       GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN}
       GARAGE_METRICS_TOKEN: ${GARAGE_METRICS_TOKEN}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_DEFAULT_ACCESS_KEY}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_DEFAULT_SECRET_KEY}
+      GARAGE_DEFAULT_BUCKET: ${GARAGE_DEFAULT_BUCKET}
     volumes:
       - ./garage.toml:/etc/garage.toml:ro
       - garage_meta:/var/lib/garage/meta
       - garage_data:/var/lib/garage/data
     ports:
-      - "3900:3900"  # S3 API
-      - "3903:3903"  # admin API
+      - "127.0.0.1:3900:3900"  # S3 API
+      - "127.0.0.1:3903:3903"  # admin API and web UI
     networks:
       - cloud
 
@@ -44,7 +42,7 @@ services:
       - cloud
 
   nextcloud:
-    image: nextcloud:30-apache
+    image: nextcloud:34-apache
     container_name: nextcloud
     restart: unless-stopped
     depends_on:
