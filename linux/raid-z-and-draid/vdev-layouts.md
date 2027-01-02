@@ -90,7 +90,7 @@ zpool create mypool \
 - **~2x random IOPS** — ZFS stripes across vdevs, so pool IOPS = sum of vdev IOPS
 - Shorter rebuild window: 6-drive vdev rebuilds faster than 12-drive vdev
 - Failure isolation: a drive failure in vdev1 doesn't touch vdev2's data
-- Same usable capacity as single 12-drive vdev
+- Trade-off: 8 data drives' worth of space instead of the 10 a single 12-drive vdev gives
 
 This is the ZFS equivalent of RAID 60 — two independent parity groups striped into a single pool.
 

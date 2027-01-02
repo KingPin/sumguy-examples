@@ -60,9 +60,11 @@ sudo bash expand-raidz.sh
 All scripts clean up after themselves (destroy the pool and remove loop devices) unless you interrupt them. If a script exits early, clean up manually:
 
 ```bash
-sudo zpool destroy testpool 2>/dev/null || true
-sudo losetup -D
-rm -f /tmp/zfs-test-*.img
+for p in raidz2-test draid-test expand-test; do sudo zpool destroy "$p" 2>/dev/null || true; done
+for img in /tmp/zfs-test-*/*.img; do
+  sudo losetup -j "$img" | cut -d: -f1 | xargs -r -n1 sudo losetup -d
+done
+sudo rm -rf /tmp/zfs-test-raidz2 /tmp/zfs-test-draid /tmp/zfs-test-expand
 ```
 
 ---

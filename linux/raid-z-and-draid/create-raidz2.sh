@@ -41,7 +41,7 @@ echo ""
 echo "==> Creating RAID-Z2 pool: $POOL_NAME"
 echo "    Layout: raidz2 across ${NUM_DRIVES} drives"
 echo "    Parity: 2 drives (survives any 2 simultaneous failures)"
-echo "    Usable: ~${NUM_DRIVES-2}/${NUM_DRIVES} capacity = ~67%"
+echo "    Usable: ~$((NUM_DRIVES-2))/${NUM_DRIVES} capacity = ~67%"
 echo ""
 
 zpool create -f "$POOL_NAME" raidz2 "${LOOP_DEVS[@]}"

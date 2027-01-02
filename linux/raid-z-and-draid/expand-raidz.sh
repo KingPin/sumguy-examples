@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # expand-raidz.sh — Demonstrate adding a drive to an existing RAID-Z vdev
 #
-# RAID-Z expansion was introduced in OpenZFS 2.3 (2024).
+# RAID-Z expansion was introduced in OpenZFS 2.3 (January 2025).
 # This script creates a 5-drive RAID-Z2 pool and expands it to 6 drives.
 #
 # Uses loop-backed image files only. Will NOT touch any real /dev/sd* devices.
@@ -104,12 +104,12 @@ echo "    Watching for up to 60 seconds on this test pool..."
 echo ""
 
 WAITED=0
-while zpool status "$POOL_NAME" | grep -qE "resilver|expanding|reflow"; do
+while zpool status "$POOL_NAME" | grep -q "expansion of .* in progress"; do
     if [[ $WAITED -ge 60 ]]; then
         echo "    (Still in progress — moving on for demo purposes)"
         break
     fi
-    STATUS=$(zpool status "$POOL_NAME" | grep -E "scan:|expanding" | head -1 | xargs)
+    STATUS=$(zpool status "$POOL_NAME" | grep -E "copied at|expansion of" | tail -1 | xargs)
     echo "    [${WAITED}s] $STATUS"
     sleep 5
     WAITED=$((WAITED + 5))
@@ -123,9 +123,9 @@ zpool list "$POOL_NAME"
 
 echo ""
 echo "==> Important caveat about RAID-Z expansion:"
-echo "    - Existing blocks written under the 5-drive geometry remain as-is"
-echo "    - New writes use the 6-drive geometry immediately"
-echo "    - Usable capacity increases incrementally as old blocks are rewritten"
+echo "    - Existing blocks keep the 5-drive data-to-parity ratio until rewritten"
+echo "    - New writes use the 6-drive ratio"
+echo "    - The new space appears when the expansion completes"
 echo "    - Run 'zpool status' to check reflow progress on real pools"
 echo ""
 echo "==> Cleaning up pool and loop devices."
@@ -142,5 +142,5 @@ echo "Key takeaways:"
 echo "  - RAID-Z expansion adds ONE drive at a time to an existing vdev"
 echo "  - Requires OpenZFS 2.3+ — check your version with 'zfs --version'"
 echo "  - Existing data keeps old parity ratio until rewritten (expected behavior)"
-echo "  - Capacity is not fully available immediately — reflow happens over time"
+echo "  - New capacity appears once the expansion (reflow) completes"
 echo "  - This is NOT the same as adding a new vdev — it grows the existing vdev geometry"
