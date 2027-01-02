@@ -8,6 +8,9 @@
 
 set -euo pipefail
 
+# Fixed mpstat layout (24h time, English) so the awk column numbers below hold
+export LC_ALL=C S_TIME_FORMAT=ISO
+
 # ---------------------------------------------------------------------------
 # Safety: refuse to run if somehow invoked with real disk arguments
 # ---------------------------------------------------------------------------
@@ -223,10 +226,18 @@ run_scrub() {
     }
     echo "  Scrub triggered. Capturing CPU for ${SCRUB_WAIT}s..."
 
+    # A scrub of small loop devices ends in seconds, so restart it until
+    # mpstat finishes. Otherwise the average is mostly idle time.
+    local sync_speed="unknown" speed
+    while kill -0 "$mpstat_pid" 2>/dev/null; do
+        if [[ $(cat "/sys/block/${md_name}/md/sync_action") == idle ]]; then
+            echo "check" > "/sys/block/${md_name}/md/sync_action" 2>/dev/null || true
+        fi
+        speed=$(cat "/sys/block/${md_name}/md/sync_speed" 2>/dev/null || true)
+        [[ "$speed" =~ ^[0-9]+$ ]] && sync_speed=$speed
+        sleep 0.5
+    done
     wait "$mpstat_pid" 2>/dev/null || true
-
-    local sync_speed
-    sync_speed=$(cat "/sys/block/${md_name}/md/sync_speed" 2>/dev/null || echo "unknown")
 
     local avg_usr avg_sys avg_idle
     avg_usr=$(awk '/^[0-9]/ && !/CPU/ {sum+=$3; count++} END {if(count>0) printf "%.1f", sum/count}' "$mpstat_log")

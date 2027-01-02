@@ -1,6 +1,7 @@
 # Flashing an LSI 9211-8i to IT Mode
 
-This is a procedure document, not a script. Read every section before you start.
+This is a procedure document, not a script. Read every section before you start. Flashing destroys access to any array the card holds,
+so back up that data first.
 Skipping steps or using the wrong firmware image for your card revision can result
 in a card that won't POST. Recovery is possible but annoying.
 
@@ -28,9 +29,15 @@ This procedure applies to:
 
 - LSI 9211-8i (most common, 8-port internal SAS)
 - LSI 9211-8e (external SAS variant)
-- LSI 9207-8i (PCIe 3.0 variant)
-- LSI 9300-8i (SAS3 / 12Gb/s — different firmware family, similar process)
-- OEM equivalents: Dell H200, Dell H310, IBM M1015, SuperMicro AOC-USAS2LP-H8iR
+- LSI 9207-8i (PCIe 3.0 variant, SAS2308: use the 9207 firmware package, not the 9211 files)
+- OEM equivalents: Dell H200, Dell H310, IBM M1015. These often need extra crossflash steps
+  that this page does not cover. Follow a guide written for your exact card.
+
+MegaRAID cards on the SAS2108 chip (9260-8i, 9261-8i) can't run IT firmware. Check the chip before
+you buy or erase anything.
+
+The LSI 9300-8i is not a target for this procedure. It already ships with IT firmware;
+update it with `sas3flash` if you need to.
 
 **Card revision matters.** The 9211-8i has multiple PCB revisions (A0, A1, B0). The correct
 firmware depends on your revision. Check the sticker on the card — it will say something like
@@ -47,17 +54,14 @@ matrix before downloading firmware.
 - No drives connected to the LSI card during the flash procedure
 
 **Files to download (get these before you start):**
+- A UEFI shell binary (`shellx64.efi`, from the TianoCore EDK II project)
 - `sas2flash.efi` — the UEFI flash utility for 9200-series cards
   - Source: Broadcom support portal → SAS 9211-8i → firmware download
   - Also mirrored widely on ServeTheHome forums (verify checksums)
 - IT mode firmware: `2118it.bin` (for 9211-8i)
-- SAS Address backup file from your specific card: `2118it.ROM` (SBR file)
-  - The SBR (Serial Boot ROM) encodes your card's SAS address. You must use the SBR
-    that matches your card's address. Mismatching this makes the card lose its identity.
-
-**For 9300-series (SAS3 / 12Gb/s):**
-- Use `sas3flash.efi` and the corresponding `Fusion-MPT SAS 3` IT firmware.
-  The process is the same but the tools are different. Do not mix 9200 and 9300 utilities.
+- Optional boot ROM: `mptsas2.rom` (only needed if you boot from drives on this card)
+- Your card's SAS address, from the sticker on the card (starts with `500605b` on LSI cards).
+  Write it down. Erasing the card can wipe it, and you restore it in Step 6.
 
 ---
 
@@ -85,10 +89,11 @@ will need if you lose it during the flash.
 
 1. Format the USB drive as FAT32.
 2. Create a directory structure: `EFI/BOOT/` on the USB.
-3. Rename `sas2flash.efi` to `BOOTX64.EFI` and place it in `EFI/BOOT/`.
-4. Copy your firmware files to the root of the USB drive:
+3. Rename `shellx64.efi` to `BOOTX64.EFI` and place it in `EFI/BOOT/`.
+4. Copy these files to the root of the USB drive:
+   - `sas2flash.efi`
    - `2118it.bin`
-   - `2118it.ROM` (SBR file matching your card's SAS address)
+   - `mptsas2.rom` (optional)
 
 The USB should look like:
 
@@ -96,9 +101,10 @@ The USB should look like:
 /
 ├── EFI/
 │   └── BOOT/
-│       └── BOOTX64.EFI   ← sas2flash renamed
+│       └── BOOTX64.EFI   ← UEFI shell, renamed
+├── sas2flash.efi
 ├── 2118it.bin
-└── 2118it.ROM
+└── mptsas2.rom
 ```
 
 ---
@@ -108,20 +114,22 @@ The USB should look like:
 1. Insert the USB, power on the machine.
 2. Enter the UEFI firmware settings (usually Delete, F2, or F10 at POST).
 3. Set the boot order to boot from the USB drive in UEFI mode (not legacy/CSM mode).
-4. The machine should boot directly into `sas2flash.efi`.
+4. The machine should boot into the UEFI shell. Secure Boot must be off.
 
-If you land in a generic UEFI shell instead of sas2flash directly:
+Switch to the USB drive (the number can differ):
 
 ```text
 Shell> fs0:
-fs0:\> EFI\BOOT\BOOTX64.EFI
+fs0:\> dir
 ```
+
+If `sas2flash.efi` fails with a shell library error, try the older UEFI Shell v1.
 
 ---
 
 ## Step 4: List Adapters
 
-Once `sas2flash` is running:
+From the shell prompt:
 
 ```text
 sas2flash.efi -listall
@@ -153,11 +161,13 @@ card's current firmware is gone.
 Immediately after erase completes:
 
 ```text
-sas2flash.efi -o -f 2118it.bin -b 2118it.ROM
+sas2flash.efi -o -f 2118it.bin -b mptsas2.rom
+sas2flash.efi -o -sasadd 500605bxxxxxxxxx
 ```
 
 - `-f` specifies the firmware image
-- `-b` specifies the SBR (Serial Boot ROM) that carries the SAS address
+- `-b` specifies the boot ROM. Leave it off if you don't boot from this card
+- `-sasadd` restores the SAS address from your card's sticker
 
 This takes 1–3 minutes. Wait for the success message. Do not interrupt.
 
@@ -174,7 +184,7 @@ sas2flash.efi -listall
 The card should reappear. The firmware version should show IT mode.
 
 ```text
-sas2flash.efi -adpinfo 0
+sas2flash.efi -list -c 0
 ```
 
 Check that the firmware type shows `IT` and the SAS address matches your original card address.
@@ -208,13 +218,12 @@ machine hangs at POST with the card installed):
 1. Remove the card from the machine.
 2. Find another machine — one where the UEFI can boot to the `sas2flash.efi` environment
    even without the card fully initializing (some UEFI implementations are more tolerant).
-3. Boot into the sas2flash UEFI environment with the card in a different PCIe slot.
+3. Boot into the UEFI shell with the card in a different PCIe slot.
 4. Attempt the `-listall` command — some partially-flashed cards still enumerate.
 5. If it lists: repeat Step 5 and Step 6 with the correct firmware files.
 6. If it doesn't list: you may need to use a JTAG programmer to recover. This is rare.
 
-The most common cause of POST failure is using the wrong SBR file (wrong SAS address) or
-the wrong firmware image for the card revision. Double-check part numbers against the
+The most common cause of failure is the wrong firmware image for the card. Double-check part numbers against the
 Broadcom support matrix before starting.
 
 ---
