@@ -11,24 +11,24 @@ Squeeze a fast OSM import out of a mid-range box (16 GB RAM, 8 cores, NVMe) usin
 
 ## Run it
 
-### 1. Apply Postgres import tuning
+### 1. Create the database, then apply import tuning
+
+With `fsync=off`, a crash or power cut can corrupt every database in the cluster. Use a Postgres instance that holds nothing else you care about. Replace `16` with your Postgres version.
 
 ```bash
-# Copy the tuned config (adjust path to your Postgres data dir)
-cp postgresql.conf /etc/postgresql/16/main/postgresql.conf
+sudo -u postgres createuser --pwprompt osm
+sudo -u postgres createdb --owner=osm osm
+sudo -u postgres psql -d osm -c "CREATE EXTENSION postgis;"
 
-# Reload most settings without restart
-psql -U postgres -c "SELECT pg_reload_conf();"
-# wal_level change requires a full restart:
-# systemctl restart postgresql
+# Add the overrides as a separate file; do not replace postgresql.conf
+sudo cp postgresql.conf /etc/postgresql/16/main/conf.d/osm-import.conf
+sudo systemctl restart postgresql
 ```
 
 ### 2. Download a regional extract
 
 ```bash
-mkdir -p /opt/osrm/data
-wget https://download.geofabrik.de/north-america/us/texas-latest.osm.pbf \
-     -O /opt/osrm/data/texas-latest.osm.pbf
+wget https://download.geofabrik.de/north-america/us/texas-latest.osm.pbf
 ```
 
 ### 3. Run the import (16 GB / 8-core box)
@@ -44,6 +44,7 @@ osm2pgsql \
   --host=localhost \
   --database=osm \
   --username=osm \
+  --password \
   texas-latest.osm.pbf
 ```
 
@@ -54,13 +55,12 @@ Adjust `--cache` and `--number-processes` to your hardware:
 ### 4. Revert Postgres settings after import
 
 ```bash
-psql -U postgres -c "ALTER SYSTEM RESET fsync;"
-psql -U postgres -c "ALTER SYSTEM RESET synchronous_commit;"
-psql -U postgres -c "ALTER SYSTEM RESET full_page_writes;"
-psql -U postgres -c "SELECT pg_reload_conf();"
+sudo rm /etc/postgresql/16/main/conf.d/osm-import.conf
+sudo systemctl restart postgresql
+sudo -u postgres psql -c "SHOW fsync;"
 
 # Run ANALYZE so the planner has fresh stats
-psql -U osm -d osm -c "ANALYZE;"
+psql -h localhost -U osm -d osm -c "ANALYZE;"
 ```
 
 ### 5. Monitor index creation
@@ -68,7 +68,7 @@ psql -U osm -d osm -c "ANALYZE;"
 Index builds are the long part (20–60 min per spatial index). Watch progress:
 
 ```bash
-watch -n5 "psql -U osm -d osm -c \
+sudo -u postgres watch -n5 "psql -d osm -c \
   \"SELECT phase, blocks_done, blocks_total, \
     round(blocks_done::numeric/nullif(blocks_total,0)*100, 1) AS pct \
     FROM pg_stat_progress_create_index;\""
