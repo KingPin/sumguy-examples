@@ -12,12 +12,14 @@ Write-up: https://sumguy.com/dify-vs-open-webui/
 
 - Docker with Compose v2
 - Open WebUI v0.12.3 (`ghcr.io/open-webui/open-webui:main`)
-- Dify 1.17.1, installed from the official repo (`git clone https://github.com/langgenius/dify.git`, then `cd dify/docker`, `cp .env.example .env`, `docker compose up -d`). Its `.env.example` sets no `COMPOSE_PROJECT_NAME`, so the project is named `docker` and the network is `docker_default`.
+- Dify 1.17.1, installed from the official repo (`git clone https://github.com/langgenius/dify.git`, then `cd dify/docker`, `cp .env.example .env`, then `sed -i "s/^DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=.*/DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN=$(openssl rand -hex 32)/" .env`, then `docker compose up -d`). The clone takes the main branch, which was on 1.21.1 as of 2027-01-01. Its `.env.example` sets no `COMPOSE_PROJECT_NAME`, so the project is named `docker` and the network is `docker_default`.
 - A published Dify chat app (Chatflow or Chatbot) and its API key
 
 The compose files were validated with `docker compose config`. `dify_pipe.py` was tested against a stub HTTP server that returns Dify's blocking response shape (`{"answer": ...}`), including a multimodal message. It was not run against a live Dify install.
 
 ## Run
+
+If you started Open WebUI with `docker run` before, remove that container first (`docker rm -f open-webui`). The compose file reuses the `open-webui` data volume. With Ollama on a Linux host, Ollama needs `OLLAMA_HOST=0.0.0.0` so the container can reach it. Firewall port 11434, since Ollama has no login.
 
 ```bash
 docker network ls | grep docker_default   # Dify must be up first
