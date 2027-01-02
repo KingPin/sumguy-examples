@@ -68,7 +68,7 @@ spec:
         email: flux-image-bot@users.noreply.github.com
         name: flux-image-bot
       messageTemplate: |
-        [skip ci] Update container images
+        Update container images
 
         {{ .Changed.Summary }}
     push:
