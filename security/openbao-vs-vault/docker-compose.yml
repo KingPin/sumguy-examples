@@ -1,7 +1,7 @@
 # Single-node OpenBao with Raft storage. Uses ./config/config.hcl.
 services:
   openbao:
-    image: openbao/openbao:2.7.3
+    image: openbao/openbao:2.7.4
     command: server
     restart: unless-stopped
     ports:

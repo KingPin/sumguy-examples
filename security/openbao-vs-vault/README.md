@@ -13,7 +13,7 @@ Compose files and a KV copy script for comparing OpenBao and HashiCorp Vault. Co
 Tested 2026-12-05 with:
 
 - Docker with the Compose plugin
-- `openbao/openbao:2.7.3` and `hashicorp/vault:2.2.2`
+- `openbao/openbao:2.7.3` and `hashicorp/vault:2.2.2`. The pins have since moved to 2.7.4 and 2.2.3, smoke-tested 2027-01-01 (dev-mode `kv put` on both, Raft `operator init` on OpenBao)
 - For `copy-kv.sh`: the `vault` and `bao` CLIs and `jq` on your `PATH`
 
 ## Run

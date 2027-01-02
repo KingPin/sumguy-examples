@@ -1,7 +1,7 @@
 # Dev mode for both servers: in-memory, wiped on restart. Kicking the tires only.
 services:
   openbao:
-    image: openbao/openbao:2.7.3
+    image: openbao/openbao:2.7.4
     ports:
       - "127.0.0.1:8200:8200"
     environment:
@@ -9,7 +9,7 @@ services:
       BAO_ADDR: "http://127.0.0.1:8200"
 
   vault:
-    image: hashicorp/vault:2.2.2
+    image: hashicorp/vault:2.2.3
     ports:
       - "127.0.0.1:8201:8200"
     environment:
