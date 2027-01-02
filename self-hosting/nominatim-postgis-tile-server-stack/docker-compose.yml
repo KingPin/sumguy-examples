@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgis/postgis:16-3.4
+    image: postgis/postgis:17-3.5
     container_name: postgres
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -8,7 +8,7 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     shm_size: 1gb
     restart: unless-stopped
     command:
@@ -23,24 +23,25 @@ services:
       - "max_wal_size=8GB"
 
   nominatim:
-    image: mediagis/nominatim:4.5
+    image: mediagis/nominatim:5.3
     container_name: nominatim
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
-      PBF_URL: https://download.geofabrik.de/north-america-latest.osm.pbf
+      PBF_PATH: /osm-data/north-america-latest.osm.pbf
       REPLICATION_URL: https://download.geofabrik.de/north-america-updates/
       NOMINATIM_PASSWORD: ${NOMINATIM_PASSWORD}
       IMPORT_STYLE: full
       THREADS: 4
     volumes:
+      - ./data:/osm-data:ro
       - nominatim-data:/var/lib/postgresql/16/main
       - nominatim-flatnode:/nominatim/flatnode
     shm_size: 1gb
     restart: unless-stopped
 
   martin:
-    image: ghcr.io/maplibre/martin:latest
+    image: ghcr.io/maplibre/martin:2.1.0
     container_name: martin
     environment:
       DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/maps
@@ -48,7 +49,7 @@ services:
       - ./martin-config.yaml:/config.yaml:ro
     command: ["--config", "/config.yaml"]
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - postgres
     restart: unless-stopped
