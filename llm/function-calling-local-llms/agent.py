@@ -96,11 +96,14 @@ def calculator(operation, a, b):
 # Tool execution dispatcher
 def execute_tool(tool_name, args):
     """Call the actual tool based on name and args."""
-    if tool_name == "get_weather":
-        return get_weather(**args)
-    elif tool_name == "calculator":
-        return calculator(**args)
-    return f"Unknown tool: {tool_name}"
+    tools_by_name = {"get_weather": get_weather, "calculator": calculator}
+    if tool_name not in tools_by_name:
+        return f"Unknown tool: {tool_name}"
+    try:
+        return tools_by_name[tool_name](**args)
+    except (TypeError, AttributeError) as e:
+        # Hallucinated or wrong-typed arguments: tell the model so it can retry
+        return f"Error: bad arguments for {tool_name}: {e}"
 
 
 # Main agent loop
@@ -148,7 +151,6 @@ def run_agent(user_query, max_iterations=5):
 
             tool_results.append(
                 {
-                    "tool_call_id": tool_call.get("id", tool_name),
                     "tool_name": tool_name,
                     "content": tool_result,
                 }
@@ -162,7 +164,7 @@ def run_agent(user_query, max_iterations=5):
                 {
                     "role": "tool",
                     "content": result["content"],
-                    "tool_call_id": result["tool_call_id"],
+                    "tool_name": result["tool_name"],
                 }
             )
 

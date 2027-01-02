@@ -39,11 +39,15 @@ and the agent will just chat back instead of calling a tool.
 ## How to run it
 
 ```bash
-# 1. Pull a tool-capable model and start the server
+# 1. Start the server (skip if Ollama already runs as a service),
+#    then pull a tool-capable model from another terminal
+ollama serve
 ollama pull gemma4:e4b
-ollama serve            # (skip if Ollama already runs as a service)
 
-# 2. Install the Python client
+# 2. Install the Python client in a virtual environment
+sudo apt install python3-venv  # Debian/Ubuntu
+python3 -m venv .venv
+. .venv/bin/activate
 pip install -r requirements.txt
 
 # 3. Run the agent
