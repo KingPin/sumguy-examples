@@ -14,6 +14,9 @@ Self-host OSRM (Open Source Routing Machine) for car, bicycle, or foot routing u
 ### 1. Download an extract
 
 ```bash
+sudo mkdir -p /opt/osrm
+sudo chown "$USER": /opt/osrm
+
 chmod +x scripts/download-extract.sh
 # Default: Texas
 ./scripts/download-extract.sh
@@ -29,7 +32,7 @@ chmod +x scripts/prepare.sh
 ./scripts/prepare.sh mld /opt/osrm/data/texas-latest.osm.pbf
 ```
 
-For CH (faster queries, no live traffic):
+For CH (faster queries, slower to apply speed updates):
 ```bash
 ./scripts/prepare.sh ch /opt/osrm/data/texas-latest.osm.pbf
 ```
@@ -60,7 +63,7 @@ curl "http://localhost:5000/table/v1/driving/-97.7431,30.2672;-96.7970,32.7767;-
 ## Notes
 
 - Change the profile from `car.lua` to `bicycle.lua` or `foot.lua` in `scripts/prepare.sh` for cycling or walking routes. You must re-run the full prepare pipeline when switching profiles.
-- `--max-table-size 10000` in the `docker-compose.yml` command increases the matrix endpoint limit (default 100 is tiny for real-world use).
+- Adding `--max-table-size 10000` to the `docker-compose.yml` command increases the matrix endpoint limit (default 100 is tiny for real-world use).
 - MLD is the algorithm to use if you plan to inject live traffic data (`osrm-customize` can be re-run with updated speeds without a full re-extract).
 - For CH, swap `--algorithm mld` to `--algorithm ch` in `docker-compose.yml`.
 

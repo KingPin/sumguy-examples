@@ -3,7 +3,7 @@
 # Usage: ./scripts/prepare.sh [mld|ch] [path/to/region-latest.osm.pbf]
 #
 # Defaults: MLD algorithm, Texas extract.
-# MLD supports live traffic updates; CH is faster at query time for static data.
+# MLD applies speed updates quickly; CH is faster at query time for static data.
 
 set -euo pipefail
 
