@@ -8,9 +8,10 @@ mkdir -p "$INBOX" "$DONE"
 
 process() {
   local path=$1
+  case ${path##*/} in .*|*.part|*.tmp) return 0 ;; esac   # temp files
   [ -f "$path" ] || return 0            # already handled, or a directory
   printf 'processing: %s (sha256 %s)\n' "$path" "$(sha256sum < "$path" | cut -c1-12)"
-  mv -n -- "$path" "$DONE"/
+  mv --backup=numbered -- "$path" "$DONE"/
 }
 
 # Start the monitor first so nothing is missed during the startup sweep.

@@ -6,7 +6,7 @@ Companion files for the post [inotifywait: Scripts That React to Files](https://
 
 | File | What it does |
 | --- | --- |
-| `watch-inbox.sh` | Watch-folder processor. Reacts to `close_write` and `moved_to`, handles spaces and newlines in names, sweeps files that were already waiting. |
+| `watch-inbox.sh` | Watch-folder processor. Reacts to `close_write` and `moved_to`, skips temp files, handles spaces and newlines in names, sweeps files that were already waiting. |
 | `debounce.sh` | Runs a command once after a burst of changes goes quiet. |
 | `rebuild.sh` | Stand-in for "the thing you want to rerun". |
 | `gotchas.sh` | Reproduces each gotcha from the post (half-written files, rename saves, exit codes, `%T`, `--exclude`, NUL output). |
