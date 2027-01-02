@@ -15,7 +15,10 @@ This is the working version of the code from
   pub/sub scripts (fire-and-forget) and JetStream scripts (an `ORDERS` stream
   plus a durable pull consumer named `receipts-worker`).
 
-Two gotchas are baked in on purpose:
+Three gotchas are baked in on purpose:
+
+- The RabbitMQ service sets `hostname: rabbitmq`. Data is stored under the node
+  name, so a random container hostname would start an empty broker on recreate.
 
 - The NATS stack uses `nats:2.15-alpine`. The plain `nats:2.15` image is
   scratch-based and has no `wget`, so the healthcheck would fail forever.
@@ -50,7 +53,8 @@ docker compose down -v
 ```
 
 The management UI is at http://localhost:15672 (login `appuser` / `change-me`).
-Change the password before this leaves your laptop.
+Both stacks bind to `127.0.0.1` only. Change the password before you open the
+RabbitMQ ports to your network, and add authentication before you open NATS.
 
 NATS:
 

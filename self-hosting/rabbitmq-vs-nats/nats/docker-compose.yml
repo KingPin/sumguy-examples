@@ -4,8 +4,8 @@ services:
     container_name: nats
     command: ["-js", "-m", "8222", "--store_dir", "/data"]
     ports:
-      - "4222:4222"   # client connections
-      - "8222:8222"   # HTTP monitoring
+      - "127.0.0.1:4222:4222"   # client connections
+      - "127.0.0.1:8222:8222"   # HTTP monitoring
     volumes:
       - nats_data:/data
     healthcheck:
