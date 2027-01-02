@@ -82,7 +82,7 @@ mdadm --create "$ARRAY" \
 
 echo ""
 echo "==> Initial RAID 5 state:"
-mdadm --detail "$ARRAY" | grep -E "RAID Level|State|Active Devices|Array Size"
+mdadm --detail "$ARRAY" | grep -E "Raid Level|State|Active Devices|Array Size"
 
 # ── Wait for any initial sync to settle ───────────────────────────────────────
 echo ""
@@ -102,7 +102,7 @@ sleep 2
 
 echo ""
 echo "==> Array with spare:"
-mdadm --detail "$ARRAY" | grep -E "RAID Level|State|Active Devices|Spare Devices"
+mdadm --detail "$ARRAY" | grep -E "Raid Level|State|Active Devices|Spare Devices"
 
 # ── Convert RAID 5 → RAID 6 ───────────────────────────────────────────────────
 echo ""
@@ -139,7 +139,7 @@ echo ""
 echo "==> Final array state:"
 mdadm --detail "$ARRAY"
 
-LEVEL=$(mdadm --detail "$ARRAY" | grep "RAID Level" | awk '{print $NF}')
+LEVEL=$(mdadm --detail "$ARRAY" | grep "Raid Level" | awk '{print $NF}')
 ACTIVE=$(mdadm --detail "$ARRAY" | grep "Active Devices" | awk '{print $NF}')
 
 echo ""

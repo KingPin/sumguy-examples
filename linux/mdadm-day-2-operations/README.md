@@ -65,8 +65,7 @@ sudo bash grow-raid5-to-raid6.sh
 ## Installing the Scrub Cron
 
 ```bash
-sudo cp scrub-cron.sh /etc/cron.monthly/mdadm-scrub
-sudo chmod +x /etc/cron.monthly/mdadm-scrub
+sudo install -m 755 scrub-cron.sh /etc/cron.monthly/mdadm-scrub
 ```
 
 Edit the `MAILTO` variable at the top of the script to set your email address.

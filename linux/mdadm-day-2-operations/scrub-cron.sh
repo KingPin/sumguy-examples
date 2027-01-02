@@ -27,7 +27,7 @@ send_alert() {
   local subject="$1"
   local body="$2"
   if command -v mail &>/dev/null; then
-    echo "$body" | mail -s "$subject" "$MAILTO"
+    printf '%b\n' "$body" | mail -s "$subject" "$MAILTO"
     log "Alert sent to $MAILTO: $subject"
   else
     log "ALERT (no mail command): $subject — $body"
@@ -71,8 +71,18 @@ for md in "${MD_DEVICES[@]}"; do
   RAID_LEVEL=$(cat "${SYS_PATH}/level" 2>/dev/null || echo "unknown")
   log "$md ($RAID_LEVEL): Triggering check..."
 
-  # Trigger the check
-  echo check > "${SYS_PATH}/sync_action"
+  # RAID 0 and linear arrays have no parity or mirror to check
+  if [[ ! -e "${SYS_PATH}/sync_action" ]]; then
+    log "$md ($RAID_LEVEL): nothing to scrub, skipping."
+    continue
+  fi
+
+  # Trigger the check (fails if the array is busy resyncing or rebuilding)
+  if ! echo check > "${SYS_PATH}/sync_action"; then
+    log "ERROR: $md would not start a check."
+    FAILED_ARRAYS+=("$md (could not start)")
+    continue
+  fi
 
   # Wait for it to complete
   MAX_POLLS=$(( MAX_WAIT_HOURS * 3600 / CHECK_INTERVAL ))
@@ -104,7 +114,7 @@ for md in "${MD_DEVICES[@]}"; do
     log "WARN: $md has $MISMATCH mismatches. Investigation recommended."
     send_alert \
       "[RAID] Scrub mismatch on $md — $(hostname)" \
-      "Array: $md ($RAID_LEVEL)\nHost: $(hostname)\nDate: $(date)\nMismatch count: $MISMATCH\n\nCheck mdadm --detail /dev/$md and review dmesg for errors.\nNote: mdadm corrects mismatches in RAID 5/6 automatically but non-zero counts warrant investigation."
+      "Array: $md ($RAID_LEVEL)\nHost: $(hostname)\nDate: $(date)\nMismatch count: $MISMATCH\n\nCheck mdadm --detail /dev/$md and review dmesg for errors.\nNote: a check only counts mismatches. Investigate before running 'repair'."
   fi
 done
 

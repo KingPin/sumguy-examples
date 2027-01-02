@@ -117,7 +117,8 @@ echo ""
 echo "==> Watching rebuild (Ctrl+C to abort watch — cleanup will still run)..."
 echo ""
 
-# Poll until rebuild done
+# Give md a moment to start recovery, then poll until it finishes
+sleep 2
 while grep -q "recovery\|reshape" /proc/mdstat 2>/dev/null; do
   clear
   echo "--- $(date) ---"
@@ -134,4 +135,8 @@ mdadm --detail "$ARRAY"
 echo ""
 echo "==> Mismatch count: $(cat /sys/block/md9/md/mismatch_cnt 2>/dev/null || echo 'N/A')"
 echo ""
+if mdadm --detail "$ARRAY" | grep -q "degraded"; then
+  echo "FAILED: array is still degraded." >&2
+  exit 1
+fi
 echo "SUCCESS: Drive replacement demonstrated on loop devices."

@@ -20,7 +20,7 @@ WantedBy=multi-user.target
 # Add the following lines to /etc/mdadm/mdadm.conf:
 #
 # MAILADDR your-email@example.com
-# PROGRAM /usr/share/mdadm/mdadm-cmdline-runner
+# PROGRAM /path/to/your-handler   # optional, your own script
 #
 # Events that trigger alerts:
 #   Fail, FailSpare, DegradedArray, SparesMissing
