@@ -35,6 +35,9 @@ services:
       LISTEN_ADDR: 0.0.0.0
       PORT: 20211          # web UI
       GRAPHQL_PORT: 20212  # REST + GraphQL + MCP
+      # MCP tools to refuse. Setting this replaces the built-in default
+      # (dbquery_read,dbquery_write), so keep those two in the list.
+      MCP_DISABLED_TOOLS: "dbquery_read,dbquery_write,dbquery_update,dbquery_delete,graphql_query,get_setting,update_device,update_device_column,delete_device,delete_devices,delete_device_events,delete_empty_mac_devices,delete_unknown_devices,delete_events,delete_all_events,delete_online_history,delete_session,delete_notification,delete_all_notifications,reset_device_props,copy_device,import_devices,export_devices_all,clean_log,run_plugin,add_to_execution_queue,sync_data_pull,sync_data_push"
       ALWAYS_FRESH_INSTALL: "false"
       NETALERTX_DEBUG: 0
     mem_limit: 2048m
