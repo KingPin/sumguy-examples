@@ -22,6 +22,8 @@ services:
       - ./secrets:/run/secrets:ro
       # What to back up. Read-only: Backrest only needs write access for restores.
       - ./sample-data:/userdata:ro
+      # A writable target for restores from the UI.
+      - ./restore:/restore
       # Where the local restic repository lives. Point this at another disk.
       - ./state/repos:/repos
     ports:

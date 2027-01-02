@@ -17,7 +17,7 @@ repository does not depend on Backrest.
 | `setup.sh` | Generates `secrets/repo-password`, `secrets/admin-bcrypt` (and the matching `secrets/admin-password`), plus a few sample files. Never overwrites an existing secret. |
 | `test.sh` | Starts the stack, waits for `/readyz`, triggers the plan over the API, lists snapshots and runs a restore drill with `restic` directly. |
 
-`secrets/`, `state/` and `sample-data/` are created locally and are gitignored.
+`secrets/`, `state/`, `sample-data/` and `restore/` are created locally and are gitignored. Restore from the UI into `/restore`.
 
 ## Prerequisites and tested versions
 
@@ -75,4 +75,5 @@ the external config once `state/config/config.json` was created in this mode.
 docker compose down
 docker run --rm -v "$PWD:/kit" alpine rm -rf /kit/state   # files are root-owned
 rm -rf secrets sample-data
+docker run --rm -v "$PWD:/kit" alpine rm -rf /kit/restore
 ```

@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-mkdir -p secrets sample-data state
+mkdir -p secrets sample-data restore state
 umask 077
 
 if [[ ! -f secrets/repo-password ]]; then
