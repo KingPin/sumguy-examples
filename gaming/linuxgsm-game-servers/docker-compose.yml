@@ -7,7 +7,4 @@ services:
     # Swap for explicit "ports:" mappings if you need the container isolated from the host network.
     network_mode: host
     volumes:
-      - vhserver-data:/data
-
-volumes:
-  vhserver-data:
+      - ./vhserver:/data

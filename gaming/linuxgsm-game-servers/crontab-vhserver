@@ -3,3 +3,5 @@
 */5 * * * * /home/vhserver/vhserver monitor > /dev/null 2>&1
 */30 * * * * /home/vhserver/vhserver update > /dev/null 2>&1
 0 0 * * 0 /home/vhserver/vhserver update-lgsm > /dev/null 2>&1
+# Weekly backup (stops the server while it runs). Copy the archives off this machine.
+0 4 * * 1 /home/vhserver/vhserver backup > /dev/null 2>&1
