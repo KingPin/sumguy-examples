@@ -8,7 +8,7 @@ Companion to: https://sumguy.com/postgres-autovacuum-tuning/
 
 | File | What it does |
 |------|--------------|
-| `compose.yaml` | `postgres:18.6`, loads `autovacuum.conf`, listens on `127.0.0.1:55432` |
+| `compose.yaml` | `postgres:18.7`, loads `autovacuum.conf`, listens on `127.0.0.1:55432` |
 | `autovacuum.conf` | Minimal config file: the tuned globals, commented |
 | `sql/01_dead_tuples.sql` | Dead tuples next to the computed autovacuum trigger point, per table |
 | `sql/02_running_vacuums.sql` | Running vacuums via `pg_stat_progress_vacuum` |
@@ -20,7 +20,7 @@ Companion to: https://sumguy.com/postgres-autovacuum-tuning/
 ## Prerequisites and tested versions
 
 - Docker Engine 29.9.2 with the Compose plugin
-- `postgres:18.6`
+- `postgres:18.6` for the tested run. The compose file now pins `18.7` for its security fixes.
 - `bash`. `psql` runs inside the container, so you do not need it on the host.
 
 ## Run it
