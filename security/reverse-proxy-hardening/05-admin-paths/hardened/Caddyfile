@@ -52,6 +52,9 @@ app.example.test {
 
 	# --- Part 5: the identity header comes from the auth server or not at all ---
 	request_header -Remote-User
+	request_header -Remote-Groups
+	request_header -Remote-Name
+	request_header -Remote-Email
 
 	# --- Part 5: the admin panel, LAN only, behind forward auth ---
 	# /admin* covers /admin itself; /admin/* does not. Caddy's path matcher is case-insensitive.
@@ -64,7 +67,7 @@ app.example.test {
 			respond @outsider "Forbidden." 403
 			forward_auth auth:9091 {
 				uri /verify
-				copy_headers Remote-User
+				copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
 			}
 			reverse_proxy backend:8080
 		}

@@ -39,6 +39,9 @@ What the trap configs do:
 `session=alice-ok`, 401 without it, and 200 with no user for paths under `/admin/health` (a bypass rule).
 It exists to test how the proxies copy headers. It is not an auth server.
 
+The hardened configs also strip and copy `Remote-Groups`, `Remote-Name`, and `Remote-Email`. Those lines
+were added after the committed 2026-11-07 runs. The stub sends only `Remote-User`, so no run covers them.
+
 `../audit.sh` then runs against the three proxies to confirm Parts 1 to 4 did not regress. In the
 committed hardened run its output matches Part 4's hardened run line for line.
 

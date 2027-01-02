@@ -44,13 +44,16 @@ http:
       headers:
         customRequestHeaders:
           Remote-User: ""
+          Remote-Groups: ""
+          Remote-Name: ""
+          Remote-Email: ""
     admin-lan:
       ipAllowList:
         sourceRange: ["172.31.50.101/32"]
     authelia:
       forwardAuth:
         address: http://auth:9091/verify
-        authResponseHeaders: ["Remote-User"]
+        authResponseHeaders: ["Remote-User", "Remote-Groups", "Remote-Name", "Remote-Email"]
 
 tls:
   options:
