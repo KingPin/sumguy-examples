@@ -67,8 +67,13 @@ fi
 
 log "Running snapraid diff..."
 
-# Capture diff output; don't let set -e kill us on non-zero exit from diff
-DIFF_OUTPUT="$("${SNAPRAID_BIN}" diff 2>&1)" || true
+# Capture diff output. diff exits 2 when there are changes, so don't let set -e kill us
+DIFF_STATUS=0
+DIFF_OUTPUT="$("${SNAPRAID_BIN}" diff 2>&1)" || DIFF_STATUS=$?
+if [[ "${DIFF_STATUS}" -ne 0 && "${DIFF_STATUS}" -ne 2 ]]; then
+    echo "${DIFF_OUTPUT}"
+    abort "snapraid diff failed (exit ${DIFF_STATUS}). Skipping sync."
+fi
 
 log "Diff output:"
 echo "${DIFF_OUTPUT}" | logger -t snapraid-diff || true

@@ -43,7 +43,7 @@ sudo blkid /dev/sdb /dev/sdc /dev/sdd /dev/sde /dev/sdf
 Create mountpoints:
 
 ```bash
-sudo mkdir -p /mnt/data{1,2,3,4} /mnt/parity /mnt/storage
+sudo mkdir -p /mnt/data{1,2,3,4} /mnt/parity /mnt/storage /var/snapraid
 ```
 
 ### 2. Install the SnapRAID config
@@ -94,16 +94,16 @@ sudo snapraid status
 # Validate data integrity (5% sample)
 sudo snapraid scrub -p 5
 
-# Test recovery simulation (dry run)
-sudo snapraid fix --dry-run
+# See what changed since the last sync (read-only)
+sudo snapraid diff
 ```
 
 ---
 
 ## Recovering from a Drive Failure
 
-1. Replace the dead drive with a new one (same or larger size is fine)
-2. Mount it at the same mountpoint
+1. Disable the nightly cron job so nothing syncs while a drive is missing
+2. Replace the dead drive with an empty one (same or larger size is fine) and mount it at the same mountpoint
 3. Run fix:
 
 ```bash
@@ -113,8 +113,11 @@ sudo snapraid fix -d dX  # where dX is the label of the failed drive
 4. Verify:
 
 ```bash
-sudo snapraid check -d dX
+sudo snapraid -d dX -a check
+sudo snapraid sync
 ```
+
+Then re-enable the cron job.
 
 ---
 
