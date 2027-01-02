@@ -44,28 +44,30 @@ With Docker, from the `tiny-gpt` folder. The packages install into
 containers:
 
 ```bash
-G="docker run --rm --gpus all -v $PWD:/work -w /work/part-5-finetune \
-  -e PYTHONUSERBASE=/work/pyuser -e HF_HOME=/work/hf \
-  pytorch/pytorch:2.14.1-cuda13.2-cudnn9-runtime"
+g() {
+  docker run --rm --gpus all -v "$PWD":/work -w /work/part-5-finetune \
+    -e PYTHONUSERBASE=/work/pyuser -e HF_HOME=/work/hf \
+    pytorch/pytorch:2.14.1-cuda13.2-cudnn9-runtime "$@"
+}
 
-$G pip install -q --user --break-system-packages regex==2026.9.29 \
+g pip install -q --user --break-system-packages regex==2026.9.29 \
   transformers==5.18.0 peft==0.21.2 bitsandbytes==0.50.2 accelerate==1.15.0
 
-$G python common.py                                     # check the val chunks
-$G python eval_bpb.py tiny ../part-3-training/gpu1500.pt
-$G python eval_bpb.py gemma                             # base model, about 2 min
-$G python finetune.py --frac 0.1 --out adapters/frac10  # about 5 min
-$G python finetune.py --frac 1.0 --out adapters/frac100 # about 37 min
-$G python generate.py ../part-3-training/gpu1500.pt adapters/frac100
-$G python quant_check.py gpu                            # skip the slow bf16 row
+g python common.py                                     # check the val chunks
+g python eval_bpb.py tiny ../part-3-training/gpu1500.pt
+g python eval_bpb.py gemma                             # base model, about 2 min
+g python finetune.py --frac 0.1 --out adapters/frac10  # about 5 min
+g python finetune.py --frac 1.0 --out adapters/frac100 # about 37 min
+g python generate.py ../part-3-training/gpu1500.pt adapters/frac100
+g python quant_check.py gpu                            # skip the slow bf16 row
 ```
 
 The smaller tiny-GPT runs keep Part 3's 13.2 passes over the data:
 
 ```bash
-cd part-3-training
-python train.py --device cuda --steps 150 --eval-every 25 --frac 0.1 --out ../part-5-finetune/tiny_frac10
-python train.py --device cuda --steps 750 --eval-every 50 --frac 0.5 --out ../part-5-finetune/tiny_frac50
+g sh -c 'pip install -q --user --break-system-packages regex==2026.9.29 && cd ../part-3-training &&
+  python train.py --device cuda --steps 150 --eval-every 25 --frac 0.1 --out ../part-5-finetune/tiny_frac10 &&
+  python train.py --device cuda --steps 750 --eval-every 50 --frac 0.5 --out ../part-5-finetune/tiny_frac50'
 ```
 
 ## Expected output (abridged)
