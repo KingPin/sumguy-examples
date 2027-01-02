@@ -16,8 +16,9 @@ A single `lancachenet/monolithic` container caches Steam (and Epic, Battle.net, 
 ## Prerequisites
 
 - Linux host with Docker Engine and the Compose plugin. The images are published for amd64 only.
-- A private (RFC 1918) IP for the cache that nothing else uses on ports 80 and 443. A second IP on the host works.
+- A private (RFC 1918) IP for the cache that nothing else uses on ports 80 and 443. A second IP on the host works, as long as any other web server on the host binds only its own IP (a `0.0.0.0:80` listener still collides).
 - Disk space for the cache. Put `CACHE_ROOT` on the disk you want to fill.
+- `git` and `jq` for the `cache-domains` generator scripts.
 - `dig` and `curl` on the machine that runs `check-cache.sh`.
 
 Tested 2026-12-17 with `lancachenet/monolithic:latest` (Ubuntu 26.04, nginx 1.28.3) and `lancachenet/lancache-dns:latest`, Docker Engine 29.10.1.
@@ -51,7 +52,7 @@ Tested 2026-12-17 with `lancachenet/monolithic:latest` (Ubuntu 26.04, nginx 1.28
 
    Pi-hole v6 ignores `/etc/dnsmasq.d/` until you enable it:
    `pihole-FTL --config misc.etc_dnsmasq_d true` (or `FTLCONF_misc_etc_dnsmasq_d: "true"` in Docker).
-   Copy `lancache.conf` into `/etc/dnsmasq.d/` and restart FTL. In Docker, mount a host directory at `/etc/dnsmasq.d`, put the file there, and restart the container.
+   Copy `lancache.conf` into `/etc/dnsmasq.d/` and restart FTL. In Docker, mount a host directory at `/etc/dnsmasq.d`, put the file there, and recreate the container with `docker compose up -d` (`restart` doesn't apply compose file changes).
 
    AdGuard Home: copy the file to the `userfilters/` directory under its work dir, then add it under Filters, DNS blocklists, Add blocklist, Add a custom list.
 

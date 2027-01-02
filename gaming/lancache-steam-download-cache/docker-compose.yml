@@ -8,7 +8,8 @@ services:
     restart: unless-stopped
     ports:
       # Bind to the cache IP only, so a reverse proxy on the same host can keep
-      # its own :80/:443 on a different address.
+      # its own :80/:443 on a different address (it must bind that address only,
+      # not 0.0.0.0).
       - ${LANCACHE_IP}:80:80/tcp
       - ${LANCACHE_IP}:443:443/tcp
     volumes:
