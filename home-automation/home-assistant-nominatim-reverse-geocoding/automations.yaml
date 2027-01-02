@@ -16,5 +16,5 @@
       data:
         title: "Welcome home"
         message: >-
-          Car arrived from {{ state_attr('sensor.car_address', 'road') }}
-          at {{ now().strftime('%H:%M') }}.
+          Car got home at {{ now().strftime('%H:%M') }}. Last looked-up road:
+          {{ (state_attr('sensor.car_address', 'address') or {}).get('road', 'unknown') }}.

@@ -9,7 +9,15 @@ sensor:
     name: "Phone Location Address"
     resource_template: >-
       http://nominatim.lan:8080/reverse?lat={{ state_attr('device_tracker.my_phone', 'latitude') }}&lon={{ state_attr('device_tracker.my_phone', 'longitude') }}&format=json&zoom=18&addressdetails=1
-    value_template: "{{ value_json.display_name }}"
+    value_template: "{{ value_json.display_name[:255] }}"
+    json_attributes:
+      - address
+    scan_interval: 300
+  - platform: rest
+    name: "Car Address"
+    resource_template: >-
+      http://nominatim.lan:8080/reverse?lat={{ state_attr('device_tracker.car', 'latitude') }}&lon={{ state_attr('device_tracker.car', 'longitude') }}&format=json&zoom=18&addressdetails=1
+    value_template: "{{ value_json.display_name[:255] }}"
     json_attributes:
       - address
     scan_interval: 300
@@ -18,11 +26,13 @@ sensor:
 template:
   - sensor:
       - name: "Phone City"
-        state: "{{ state_attr('sensor.phone_location_address', 'address').city }}"
+        state: >-
+          {% set a = state_attr('sensor.phone_location_address', 'address') or {} %}
+          {{ a.get('city') or a.get('town') or a.get('village') }}
       - name: "Phone Street"
-        state: "{{ state_attr('sensor.phone_location_address', 'address').road }}"
+        state: "{{ (state_attr('sensor.phone_location_address', 'address') or {}).get('road') }}"
       - name: "Phone Country"
-        state: "{{ state_attr('sensor.phone_location_address', 'address').country }}"
+        state: "{{ (state_attr('sensor.phone_location_address', 'address') or {}).get('country') }}"
 
 # --- Approach 2: Trigger-based template sensor (more efficient than polling) ---
   - trigger:
@@ -36,11 +46,13 @@ template:
         response_variable: result
     sensor:
       - name: "Phone Address"
-        state: "{{ result['content']['display_name'] }}"
+        state: "{{ result['content']['display_name'][:255] }}"
         attributes:
-          city: "{{ result['content']['address'].city }}"
-          road: "{{ result['content']['address'].road }}"
-          postcode: "{{ result['content']['address'].postcode }}"
+          city: >-
+            {% set a = result['content']['address'] %}
+            {{ a.get('city') or a.get('town') or a.get('village') }}
+          road: "{{ result['content']['address'].get('road') }}"
+          postcode: "{{ result['content']['address'].get('postcode') }}"
 
 # --- The supporting REST command used by approach 2 ---
 rest_command:
