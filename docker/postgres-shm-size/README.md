@@ -12,7 +12,7 @@ ERROR:  could not resize shared memory segment "/PostgreSQL.NNNN" to 67244032 by
 
 ## What it does
 
-`run.sh` starts four copies of `postgres:18.6`, loads a 5M-row table, and runs the
+`run.sh` starts four copies of `postgres:18.7`, loads a 5M-row table, and runs the
 same parallel hash join (`work_mem = 64MB`, default 2 parallel workers) on each:
 
 | Service      | Setup                                           | Result                          |
@@ -32,7 +32,7 @@ Peak `/dev/shm` use for this query was about 317MB (measured with `df` polling).
 
 - Docker Engine with the Compose plugin (tested on Docker 29.9.2)
 - About 2GB free RAM
-- Tested image: `postgres:18.6`
+- Tested image: `postgres:18.6` (the default `/dev/shm` failure also reproduces on `postgres:18.7`)
 
 ## Run
 
