@@ -6,7 +6,7 @@ services:
     ports:
       - "443:443/tcp"   # DoH
       - "853:853/tcp"   # DoT
-      - "3000:3000/tcp" # admin UI — firewall this to a management VLAN only
+      - "127.0.0.1:3000:3000/tcp" # admin UI, loopback only
     volumes:
       - ./work:/opt/adguardhome/work
       - ./conf:/opt/adguardhome/conf
@@ -15,7 +15,7 @@ services:
     cap_drop:
       - ALL
     cap_add:
-      - NET_BIND_SERVICE   # the ONE capability it needs: bind 443/853
+      - NET_BIND_SERVICE   # the ONE capability it needs (set on the AdGuard binary)
     read_only: true
     tmpfs:
       - /tmp

@@ -12,6 +12,7 @@ Article: https://sumguy.com/assume-your-app-gets-popped/
 compose.yaml            # rootless AdGuard Home — cap_drop ALL, read_only, no-new-privileges
 aide.conf               # file-integrity tripwire config (Layer 2)
 reverse-tunnel.service  # autossh + systemd reverse tunnel — NO inbound SSH (Layer 3)
+sshd-bastion-tunnel.conf # bastion sshd drop-in that fences the tunnel account
 ```
 
 ## The three layers
@@ -28,7 +29,12 @@ reverse-tunnel.service  # autossh + systemd reverse tunnel — NO inbound SSH (L
 
 - Docker + Docker Compose v2, **running rootless** (see the article's links)
 - A dedicated, shell-less, sudo-less service user (e.g. `dns-svc`) to own the stack
+- `sudo apt install systemd-container`, which provides `machinectl` for the
+  `sudo machinectl shell dns-svc@ /bin/bash` shell used for the rootless setup
 - `aide` installed on the host
+- `sysctl net.ipv4.ip_unprivileged_port_start=443` (rootless Docker cannot publish
+  443/853 without it)
+- A TLS certificate for AdGuard's DoH and DoT
 - `autossh` + OpenSSH on the box, and a separate **bastion** host you control
 - Tested against: AdGuard Home (latest), AIDE 0.18.x, autossh 1.4g, OpenSSH 9.x
 
@@ -41,13 +47,15 @@ reverse-tunnel.service  # autossh + systemd reverse tunnel — NO inbound SSH (L
 docker compose up -d
 ```
 
-Firewall the `3000/tcp` admin UI to a management VLAN — do not expose it publicly.
+The admin UI is published on `127.0.0.1:3000` only. Reach it with
+`ssh -L 3000:localhost:3000`. Keep the web interface port at 3000 in the setup
+wizard.
 
 ### Layer 2 — the tripwire
 
 ```bash
 sudo cp aide.conf /etc/aide/aide.conf
-sudo aide --init
+sudo aide --config /etc/aide/aide.conf --init
 sudo mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db   # promote the baseline
 ```
 
@@ -55,10 +63,10 @@ Then schedule the check (cron or, better, a systemd timer) and pipe any non-empt
 diff to something that actually pages you:
 
 ```text
-0 */2 * * * /usr/sbin/aide --check | mail -s "AIDE report: $(hostname)" you@yourdomain.com
+0 */2 * * * out=$(/usr/sbin/aide --config /etc/aide/aide.conf --check 2>&1) || echo "$out" | mail -s "AIDE report: $(hostname)" you@yourdomain.com
 ```
 
-Re-run `aide --init` and promote the DB after every *intentional* change (package
+Re-run `aide --config /etc/aide/aide.conf --init` and promote the DB after every *intentional* change (package
 updates, config edits) so the baseline stays current.
 
 ### Layer 3 — the reverse tunnel (no inbound SSH)
@@ -66,31 +74,40 @@ updates, config edits) so the baseline stays current.
 On the **public box**:
 
 ```bash
-# generate a key that will ONLY be allowed to open this one forward
+# create the account and a key that may only open this one forward
+sudo useradd -r -m -s /usr/sbin/nologin tunnel-svc
+sudo -u tunnel-svc mkdir -m 700 /home/tunnel-svc/.ssh
 sudo -u tunnel-svc ssh-keygen -t ed25519 -f /home/tunnel-svc/.ssh/id_ed25519_bastion -N ""
 
+# after the bastion is set up (below): pin its host key and verify the fingerprint
+ssh-keyscan -p 443 bastion.example.net | sudo -u tunnel-svc tee /home/tunnel-svc/.ssh/known_hosts
 sudo cp reverse-tunnel.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now reverse-tunnel.service
 ```
 
-On the **bastion**, lock the key down in `tunnel-svc`'s `authorized_keys` so a
-stolen key can do nothing but open this tunnel. Note it's `permitlisten` (which
+On the **bastion**, create a `tunnel-svc` user, copy `sshd-bastion-tunnel.conf` to
+`/etc/ssh/sshd_config.d/90-tunnel.conf`, restart sshd, and lock the key down in
+`tunnel-svc`'s `authorized_keys`. Note it's `permitlisten` (which
 governs reverse `-R` forwards), **not** `permitopen` (which governs outbound `-L`
 forwards) — a common and dangerous mix-up:
 
 ```text
-restrict,permitlisten="127.0.0.1:22022" ssh-ed25519 AAAA... tunnel-svc@public-box
+restrict,port-forwarding,permitlisten="127.0.0.1:22022" ssh-ed25519 AAAA... tunnel-svc@public-box
 ```
 
-`restrict` disables everything (pty, agent/X11 forwarding, all port forwarding);
-`permitlisten` re-enables exactly one thing — binding that single loopback port.
+`restrict` disables everything, including port forwarding; `port-forwarding` turns
+forwarding back on and `permitlisten` limits reverse binds to that one port. The
+sshd drop-in blocks `-L` forwards and command execution.
 
 To get in, SSH into the bastion (hardened separately), then hop the loopback port:
 
 ```bash
 ssh -p 22022 admin@localhost
 ```
+
+Once the tunnel login works, set `ListenAddress 127.0.0.1` for sshd on the public
+box. Keep the provider console handy.
 
 ## Notes
 

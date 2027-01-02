@@ -14,7 +14,7 @@ ExecStart=/usr/bin/autossh -M 0 -N \
   -o "ExitOnForwardFailure=yes" \
   -o "StrictHostKeyChecking=yes" \
   -i /home/tunnel-svc/.ssh/id_ed25519_bastion \
-  -R 127.0.0.1:22022:localhost:22 \
+  -R 127.0.0.1:22022:127.0.0.1:22 \
   tunnel-svc@bastion.example.net -p 443
 Restart=always
 RestartSec=10
