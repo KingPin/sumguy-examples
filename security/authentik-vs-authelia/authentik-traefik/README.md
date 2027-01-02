@@ -55,6 +55,8 @@ In Authentik:
    - Client ID / Secret: from Authentik
    - OpenID Connect Auto Discovery URL: `https://authentik.home.internal/application/o/gitea/.well-known/openid-configuration`
 
+Gitea fetches the discovery URL itself, so it has to resolve the name and trust the certificate. It won't trust Traefik's self-signed one. Use a real domain with a trusted certificate, and change the router rule and the URL to match.
+
 Users hitting Gitea now see "Sign in with Authentik."
 
 ## Wiring up forward auth for non-OIDC apps
