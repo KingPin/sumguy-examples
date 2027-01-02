@@ -38,7 +38,7 @@ ansible/        # playbooks + roles + inventory
 - Show me the plan before making sweeping multi-file changes.
 - When debugging a service, read the actual logs (`docker logs`, `journalctl`,
   `systemctl status`) before proposing a fix — don't guess from the symptom.
-- Validate Compose changes with `docker compose config` before telling me they're done.
+- Validate Compose changes with `docker compose config -q` (plain `config` prints secrets) before telling me they're done.
 - Do **not** run anything destructive (volume deletes, `rm -rf`, `down -v`) without
   asking first, even if it looks obviously correct. See `.claude/settings.json` —
   the deny list backs this up, but you should respect the intent regardless.

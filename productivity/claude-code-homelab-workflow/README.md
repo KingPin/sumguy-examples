@@ -22,9 +22,11 @@ anything destructive). Trim it to match your actual stack.
 ### `.claude/settings.json`
 
 - **`permissions.allow`** — read-only / inspection commands that run without a prompt
-  (`docker compose config`, `docker ps`, `docker logs`, `journalctl`, `systemctl status`,
-  `git status/diff/log`, plus `ls`/`cat`/`grep`/`rg`). These are safe, so you stop
-  rubber-stamping them.
+  (`docker compose config -q`, `docker ps`, `docker logs`, `journalctl`, `systemctl status`,
+  `git status/diff/log`, plus `ls`/`cat`/`grep`/`rg`). They inspect rather than change,
+  so you stop rubber-stamping them. Logs can still contain secrets.
+- **`permissions.defaultMode`**: `default` (Manual mode), so recent versions do not start
+  in auto mode.
 - **`permissions.deny`** — hard blocks on the stuff you never want an agent to run on
   a box with real data: `rm -rf`, `docker compose down -v`, `docker volume rm`, `dd`,
   `mkfs`, and reads of `.env` / `secrets/`.
