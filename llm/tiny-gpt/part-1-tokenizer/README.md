@@ -15,7 +15,7 @@ embedding layer does with the token ids.
 
 ## Prerequisites
 
-- Python 3.10 or newer (tested on 3.13 and 3.14)
+- Python 3.12 or newer, required by the pinned numpy (tested on 3.13 and 3.14)
 - Setup from the [series README](../README.md): venv, requirements, `get_data.py`
 - No GPU. Everything here runs on CPU.
 - Tested 2026-10-03 with torch 2.14.1 (CPU build), tiktoken 0.14.0, regex 2026.9.29
