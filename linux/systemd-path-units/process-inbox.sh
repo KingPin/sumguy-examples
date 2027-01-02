@@ -18,5 +18,6 @@ while IFS= read -r -d '' f; do
     # Real work goes here. If it fails, the file stays and the service
     # retriggers until the start limit fails the path unit (loud, not silent
     # data loss). To keep the watcher alive, mv failures to a failed/ dir instead.
-    mv -- "$f" "$done_dir/"
+    # Numbered backups keep an earlier file with the same name.
+    mv --backup=numbered -- "$f" "$done_dir/"
 done

@@ -39,7 +39,7 @@ A trap stops and deletes every `sgtest-inbox.*` unit and the temp dir on exit.
 ## Installing for real
 
 1. `mkdir -p ~/.config/systemd/user ~/.local/bin`
-2. `cp inbox.path inbox.service ~/.config/systemd/user/` and `cp process-inbox.sh ~/.local/bin/`
+2. `cp inbox.path inbox.service ~/.config/systemd/user/` and `install -m 755 process-inbox.sh ~/.local/bin/`
 3. `systemctl --user daemon-reload && systemctl --user enable --now inbox.path`
 4. Drop files into `~/inbox`. Output goes to `~/processed`. Logs: `journalctl --user -t process-inbox` (the identifier set in `inbox.service`).
 
