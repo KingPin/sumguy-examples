@@ -45,7 +45,7 @@ up() {
     echo "warning: no default route, skipping masquerade" >&2
   fi
   # 8080 -> red:80 for outside traffic (prerouting) and for the host itself (output)
-  nft add rule ip $TABLE prerouting tcp dport 8080 dnat to $RED_IP:80
+  nft add rule ip $TABLE prerouting iifname != "br0" tcp dport 8080 dnat to $RED_IP:80
   nft add rule ip $TABLE output ip daddr $BR_IP tcp dport 8080 dnat to $RED_IP:80
   # Policy is accept here. These rules only matter as a template for a default-drop table.
   nft add rule ip $TABLE forward ct state established,related accept
@@ -57,6 +57,7 @@ up() {
 down() {
   nft delete table ip $TABLE 2>/dev/null || true
   for ns in red blue; do
+    ip netns pids "$ns" 2>/dev/null | xargs -r kill || true
     ip netns del "$ns" 2>/dev/null || true   # also destroys veth-$ns
     rm -f "/etc/netns/$ns/resolv.conf"
     rmdir "/etc/netns/$ns" 2>/dev/null || true
@@ -65,9 +66,10 @@ down() {
 }
 
 test_lab() {
-  ip netns exec red python3 -m http.server 80 >/dev/null 2>&1 &
+  www=$(mktemp -d)   # serve an empty directory, not the current one
+  ip netns exec red python3 -m http.server 80 --directory "$www" >/dev/null 2>&1 &
   server=$!
-  trap 'kill $server 2>/dev/null || true' EXIT
+  trap 'kill $server 2>/dev/null || true; rmdir "$www"' EXIT
   sleep 1
   echo "blue -> red directly:"
   ip netns exec blue curl -s -m 3 -o /dev/null -w "  %{http_code}\n" "http://$RED_IP/"

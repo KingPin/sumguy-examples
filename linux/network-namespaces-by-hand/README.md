@@ -33,6 +33,8 @@ sudo ./netns-lab.sh down   # safe to run twice
 
 ## Warnings
 
+- The port forward opens 8080 to everything that can reach the host. Run this on a lab box.
+- On a Docker host, forwarded traffic needs the `DOCKER-USER` rules shown in Step 6 of the post. The script does not add them.
 - `up` sets `net.ipv4.ip_forward=1`. `down` does not turn it back off, because other things on your host may need it.
 - If another nftables table or your firewall has a default-drop forward policy, forwarded traffic is still dropped. Accept rules in a separate table do not override another table's drop.
 - Namespaces are not persistent. A reboot removes everything. Run `up` again.
