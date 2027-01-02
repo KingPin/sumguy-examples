@@ -2,4 +2,5 @@
 Name=eth0
 
 [Network]
+VLAN=eth0.10
 VLAN=eth0.20

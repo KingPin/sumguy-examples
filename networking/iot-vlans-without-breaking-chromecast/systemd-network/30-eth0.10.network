@@ -1,0 +1,5 @@
+[Match]
+Name=eth0.10
+
+[Network]
+Address=10.0.10.1/24
