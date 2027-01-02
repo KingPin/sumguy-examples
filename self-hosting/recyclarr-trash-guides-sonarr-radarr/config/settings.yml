@@ -1,0 +1,6 @@
+# The schedule for the long-running server. Times follow TZ in docker-compose.yml.
+server:
+  schedule:
+    cron: 0 4 * * *
+  logging:
+    format: text
