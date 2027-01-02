@@ -34,7 +34,8 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
       OLLAMA_NUM_CTX: "16384"
       OLLAMA_THINK: "off"
-      # Scope: only documents that carry the trigger tag, and never the ones paperless-gpt owns.
+      # Scope: the scheduled scan takes only the trigger tag (the webhook ignores TAGS).
+      # EXCLUDE_TAGS keeps both paths off documents tagged for paperless-gpt.
       PROCESS_PREDEFINED_DOCUMENTS: "yes"
       TAGS: ai-process
       REMOVE_TRIGGER_TAGS: "yes"
@@ -81,12 +82,12 @@ services:
       # Scope: never create tags, keep correspondents and types you already set.
       CREATE_NEW_TAGS: "false"
       PRESERVE_EXISTING_METADATA: "true"
-      # LLM OCR (separate opt-in tag, first 5 pages):
+      # LLM OCR (separate opt-in tag). Overwrites the stored text, so read all pages:
       OCR_PROVIDER: llm
       VISION_LLM_PROVIDER: ollama
       VISION_LLM_MODEL: minicpm-v
       AUTO_OCR_TAG: paperless-gpt-ocr-auto
-      OCR_LIMIT_PAGES: "5"
+      OCR_LIMIT_PAGES: "0"
     volumes:
       - ./prompts:/app/prompts
       - ./config:/app/config

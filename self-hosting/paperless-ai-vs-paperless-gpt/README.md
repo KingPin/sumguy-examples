@@ -44,7 +44,7 @@ Versions pinned in `compose.yaml`: `clusterzx/paperless-ai:4.9.3`, `icereed/pape
 
 | Tool | Trigger tag | Never touches |
 | --- | --- | --- |
-| Paperless-AI | `ai-process` (`TAGS`, removed after processing) | documents tagged `paperless-gpt`, `paperless-gpt-auto` or `paperless-gpt-ocr-auto` (`EXCLUDE_TAGS`) |
+| Paperless-AI | `ai-process` (`TAGS`, removed after processing; scheduled scan only) | documents tagged `paperless-gpt`, `paperless-gpt-auto` or `paperless-gpt-ocr-auto` (`EXCLUDE_TAGS`) |
 | paperless-gpt | `paperless-gpt` (manual review), `paperless-gpt-auto` (automatic), `paperless-gpt-ocr-auto` (OCR) | documents without its tags |
 
 Paperless-AI is also set to pick only existing tags, correspondents and document types. paperless-gpt does not create new tags (`CREATE_NEW_TAGS=false`) and keeps correspondents and types already set (`PRESERVE_EXISTING_METADATA=true`).
@@ -53,6 +53,7 @@ Both tools use a context size of 16,384 so Ollama does not reload the model when
 
 ## Notes
 
+- The Paperless-AI webhook ignores `TAGS`. It processes every document sent to it unless the document has an `EXCLUDE_TAGS` tag. If you add a Paperless-ngx webhook workflow, filter its trigger on the `ai-process` tag.
 - Both web UIs are bound to `127.0.0.1`. paperless-gpt has no built-in authentication. Put an authenticating reverse proxy or a VPN in front before exposing either one.
 - The optional Paperless-AI OCR block in `compose.yaml` is commented out. Uncomment it to read scans with a vision model through Ollama.
 - Take a backup first: `docker compose exec -T webserver document_exporter ../export` (run in your Paperless-ngx stack).
