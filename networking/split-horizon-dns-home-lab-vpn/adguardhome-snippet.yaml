@@ -4,7 +4,10 @@ filtering:
   rewrites:
     - domain: jellyfin.home.example.com
       answer: 192.168.10.20
+      enabled: true
     - domain: nextcloud.home.example.com
       answer: 192.168.10.20
+      enabled: true
     - domain: '*.apps.home.example.com'
       answer: 192.168.10.20
+      enabled: true
