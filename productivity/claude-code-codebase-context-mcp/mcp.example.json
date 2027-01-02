@@ -5,17 +5,17 @@
     "code-review-graph": {
       "_note": "pip/pipx install, then `code-review-graph install` auto-writes this for every detected agent. Shown here so you can see what it configures. Local-first, no keys.",
       "command": "code-review-graph",
-      "args": ["mcp"]
+      "args": ["serve"]
     },
 
     "token-savior": {
-      "_note": "MCP structural-nav + memory server. Representative npx form — check the repo for the current package name. No cloud keys required.",
-      "command": "npx",
-      "args": ["-y", "token-savior"]
+      "_note": "MCP structural-nav + memory server. The PyPI package is token-savior-recall. No cloud keys required.",
+      "command": "uvx",
+      "args": ["--from", "token-savior-recall[mcp]", "token-savior"]
     },
 
     "claude-context": {
-      "_note": "Zilliz semantic vector search. REQUIRES a cloud vector DB + an OpenAI embedding key. This is the local-first dealbreaker called out in the article — your code's embeddings leave the box.",
+      "_note": "Zilliz semantic vector search. Needs a Milvus vector DB and an embedding provider. This cloud form (OpenAI + Zilliz Cloud) sends your code off-box; see the article for the Ollama + local Milvus form.",
       "command": "npx",
       "args": ["-y", "@zilliz/claude-context-mcp@latest"],
       "env": {

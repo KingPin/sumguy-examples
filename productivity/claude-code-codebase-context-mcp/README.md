@@ -19,17 +19,17 @@ typically wire in by hand (or via their installers).
 
 - **code-review-graph** — local-first, no keys. Its `install` command auto-detects your agents
   and writes the MCP config for you; the entry here just shows what it configures.
-- **token-savior** — local, no cloud keys. The npx form is representative; confirm the current
-  package name upstream.
-- **claude-context** — **requires a Zilliz Cloud vector DB + an OpenAI embedding API key.**
-  The `env` block has placeholders you must fill. This is the one that ships your code's
-  embeddings off-box and bills you per index — the local-first dealbreaker from the article.
+- **token-savior** — local, no cloud keys. The PyPI package is `token-savior-recall`.
+- **claude-context** — needs a Milvus vector DB and an embedding provider. The example uses
+  Zilliz Cloud + OpenAI, which sends your code off-box and bills you for embeddings. It also
+  supports a local Milvus with Ollama; see the article for that `env` block.
 
 ## Prerequisites
 
 - An MCP-capable agent (Claude Code, Cursor, etc.). Tested notes as of 2026-07.
-- `code-review-graph`: Python 3, `pip install code-review-graph` (or `pipx`).
-- `claude-context`: a [Zilliz Cloud](https://cloud.zilliz.com) account (free tier) + an OpenAI API key.
+- `code-review-graph`: Python 3.11+, `pip install code-review-graph` (or `pipx`).
+- `token-savior`: `uv` (for `uvx`) and Python 3.11+.
+- `claude-context` (cloud form): a [Zilliz Cloud](https://cloud.zilliz.com) account (free tier) + an OpenAI API key.
 
 ## How to run
 
