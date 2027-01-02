@@ -7,7 +7,8 @@ AutoUpdate=registry
 Network=apps.network
 PublishPort=3001:3001
 Volume=kuma-data.volume:/app/data
-Memory=512m
+# Memory= needs Podman 5.5+, PodmanArgs works on older releases too
+PodmanArgs=--memory=512m
 PidsLimit=512
 
 [Service]
