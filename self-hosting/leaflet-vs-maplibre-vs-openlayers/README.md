@@ -9,7 +9,7 @@ Three HTML files, same map, three different libraries. Open them side by side to
 
 ## Run it
 
-Open any file directly in a browser, or serve the directory:
+Serve the directory over HTTP. Don't double-click the files: OpenStreetMap's tile servers require a `Referer` header, which a `file://` page doesn't send.
 
 ```bash
 python3 -m http.server 3000
@@ -24,8 +24,8 @@ python3 -m http.server 3000
 | File | Library | Renderer | Bundle (gzip) | Best for |
 |---|---|---|---|---|
 | `leaflet.html` | Leaflet 1.9.4 | Canvas/SVG (raster) | ~40 KB | Content sites, quick embeds |
-| `maplibre.html` | MapLibre GL 4.7.0 | WebGL (vector) | ~200 KB | Apps, smooth panning, custom styles |
-| `openlayers.html` | OpenLayers 10.3.0 | Canvas (raster+vector) | ~350 KB | GIS tools, WMS/WFS, projections |
+| `maplibre.html` | MapLibre GL 5.24.0 | WebGL (vector) | ~275 KB | Apps, smooth panning, custom styles |
+| `openlayers.html` | OpenLayers 10.9.0 | Canvas (raster+vector) | ~245 KB | GIS tools, WMS/WFS, projections |
 
 All three render the same location (London, 51.505°N 0.09°W, zoom 13) with a single marker.
 
