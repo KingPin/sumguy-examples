@@ -58,6 +58,7 @@ Give it 60 to 90 seconds on first boot while ClickHouse builds its schema and th
 **Run the Python/Flask demo app:**
 
 ```bash
+sudo apt install python3-venv
 python3 -m venv .venv && source .venv/bin/activate
 pip install flask opentelemetry-distro opentelemetry-exporter-otlp-proto-grpc
 opentelemetry-bootstrap -a install
