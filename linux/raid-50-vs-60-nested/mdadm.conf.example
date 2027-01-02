@@ -21,28 +21,25 @@
 MAILADDR root
 
 # ── Sub-array A — RAID 5 (drives 0-5) ──────────────────────────────────────
-ARRAY /dev/md0 \
-  level=raid5 \
-  num-devices=6 \
-  UUID=aaaaaaaa:bbbbbbbb:cccccccc:dddddddd \
-  name=homeserver:0 \
-  devices=/dev/sdb,/dev/sdc,/dev/sdd,/dev/sde,/dev/sdf,/dev/sdg
+ARRAY /dev/md0
+  level=raid5
+  num-devices=6
+  UUID=aaaaaaaa:bbbbbbbb:cccccccc:dddddddd
+  name=homeserver:0
 
 # ── Sub-array B — RAID 5 (drives 6-11) ─────────────────────────────────────
-ARRAY /dev/md1 \
-  level=raid5 \
-  num-devices=6 \
-  UUID=eeeeeeee:ffffffff:00000000:11111111 \
-  name=homeserver:1 \
-  devices=/dev/sdh,/dev/sdi,/dev/sdj,/dev/sdk,/dev/sdl,/dev/sdm
+ARRAY /dev/md1
+  level=raid5
+  num-devices=6
+  UUID=eeeeeeee:ffffffff:00000000:11111111
+  name=homeserver:1
 
 # ── Top-level stripe — RAID 0 across md0 and md1 ───────────────────────────
-ARRAY /dev/md10 \
-  level=raid0 \
-  num-devices=2 \
-  UUID=22222222:33333333:44444444:55555555 \
-  name=homeserver:10 \
-  devices=/dev/md0,/dev/md1
+ARRAY /dev/md10
+  level=raid0
+  num-devices=2
+  UUID=22222222:33333333:44444444:55555555
+  name=homeserver:10
 
 # ── Notes ───────────────────────────────────────────────────────────────────
 #

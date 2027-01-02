@@ -55,17 +55,17 @@ Each script tears itself down at the end and prompts before doing so. You can al
 
 ## Cleaning Up Manually
 
-If a script fails mid-way and leaves loop devices or arrays around:
+If a script fails mid-way and leaves loop devices or arrays around, check `cat /proc/mdstat` first. The test arrays use `md0`, `md1`, `md10` (RAID 50) and `md2`, `md3`, `md20` (RAID 60). If your machine already has a real array with one of those names, don't stop it. `losetup -D` detaches every unused loop device, not only the test ones.
 
 ```bash
 # Stop arrays
-sudo mdadm --stop /dev/md10 /dev/md1 /dev/md0
+sudo mdadm --stop /dev/md10 /dev/md1 /dev/md0   # RAID 60: /dev/md20 /dev/md3 /dev/md2
 
 # Remove loop devices
 sudo losetup -D
 
 # Remove sparse files
-rm -f /tmp/raid-test-*.img
+sudo rm -f /tmp/raid50-test-*.img /tmp/raid60-test-*.img
 ```
 
 ## Tested On
