@@ -92,6 +92,7 @@ def main():
     for kind, items in jobs.items():
         root = os.path.join(a.out, kind)
         shutil.rmtree(root, ignore_errors=True)  # links are rebuilt on every run
+        os.makedirs(root, exist_ok=True)  # a user may have no albums or named people
         manifest, used = {}, set()
         for name, id_, flt in items:
             folder = safe(name)

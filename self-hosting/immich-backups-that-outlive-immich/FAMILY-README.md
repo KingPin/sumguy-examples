@@ -7,14 +7,14 @@ looking after it. The photos are still safe. This page tells you how to reach th
 
 - Server folder: `/srv/immich/library` (replace with the real path)
 - Offsite copy: a restic repository at `s3:s3.example.com/family-photos`
-- Repository password: stored in the password manager, entry "Family photos backup"
+- Repository password and storage access keys: stored in the password manager, entry "Family photos backup"
 - Person who set this up: NAME, PHONE
 
 ## The easy way: open the folders
 
 1. Open the `library` folder in any file browser.
 2. Open a user folder, then a year, then a day. Each photo is a normal JPG, HEIC, or video file.
-3. Open `export/albums` to browse by album. Open `export/people` to browse by person.
+3. Open `export`, then a person's name. Open `albums` to browse by album or `people` to browse by face.
 
 You do not need Immich for any of this.
 
@@ -26,11 +26,14 @@ You do not need Immich for any of this.
    ```
    export RESTIC_REPOSITORY="s3:s3.example.com/family-photos"
    export RESTIC_PASSWORD="the-password-from-the-password-manager"
+   export AWS_ACCESS_KEY_ID="the-access-key-from-the-password-manager"
+   export AWS_SECRET_ACCESS_KEY="the-secret-key-from-the-password-manager"
    restic restore latest --target ./family-photos
    ```
 
-3. Open the `family-photos` folder, then go down through the original server path
-   (for example `srv/immich`). Inside it you find `library` and `export`, laid out as above.
+3. Open the `family-photos` folder. Inside it you find `library` and `export`, laid
+   out as above. The album folders are links. If Windows refuses to create them, the
+   photos in `library` still restore, and `albums.json` lists what was in each album.
 
 ## If you want a photo app again
 
