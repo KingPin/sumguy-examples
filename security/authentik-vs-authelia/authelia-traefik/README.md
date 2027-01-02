@@ -23,8 +23,8 @@ openssl rand -hex 32 > config/secrets/STORAGE_ENCRYPTION_KEY
 chmod 600 config/secrets/*
 
 # 3. Generate a real password hash and paste it into config/users.yml
-docker run --rm authelia/authelia:latest \
-  authelia crypto hash generate argon2 --password 'your-actual-password'
+docker run --rm -it authelia/authelia:4.39 \
+  authelia crypto hash generate argon2
 
 # 4. Add hosts entries (or real DNS) for the test domains
 echo "127.0.0.1 auth.home.internal grafana.home.internal" | sudo tee -a /etc/hosts
@@ -35,7 +35,7 @@ docker compose up -d
 
 ## Try it
 
-Open `https://grafana.home.internal/`. Traefik bounces you to `auth.home.internal/login`. Log in as `kingpin` / your password. Register TOTP. Get bounced back to Grafana, logged in.
+Open `https://grafana.home.internal/`. Traefik serves a self-signed certificate, so accept the browser warning. Traefik bounces you to `auth.home.internal/login`. Log in as `kingpin` / your password. `vault.home.internal` rules need TOTP; enrollment asks for a one-time code that Authelia writes to `config/notification.txt`. Get bounced back to Grafana, logged in.
 
 ## What to read next
 
@@ -45,7 +45,7 @@ Open `https://grafana.home.internal/`. Traefik bounces you to `auth.home.interna
 
 ## Tested versions
 
-- Authelia 4.38+
-- Traefik 3.2
+- Authelia 4.39
+- Traefik 3.8
 - Grafana 11.x
-- Docker 27.3 / Compose v2.30
+- Config checked 2027-01-01 with `authelia config validate`

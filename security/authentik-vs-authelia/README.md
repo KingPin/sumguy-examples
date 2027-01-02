@@ -9,7 +9,7 @@ Two complete, runnable stacks behind Traefik. Pick the one that matches your nee
 | Path | What it is |
 |---|---|
 | `authelia-traefik/` | Authelia + Traefik + Grafana. Forward-auth flow with TOTP / WebAuthn 2FA. ~100 MB RAM for the whole auth stack. |
-| `authentik-traefik/` | Authentik + Postgres + Redis + worker behind Traefik. Full OIDC identity provider. ~700 MB RAM idle. |
+| `authentik-traefik/` | Authentik + Postgres + worker behind the Traefik from the Authelia stack. Full OIDC identity provider. ~700 MB RAM idle. |
 
 ## Which should I run?
 
@@ -24,4 +24,4 @@ Both work side-by-side during a migration. See the [article](https://sumguy.com/
 - A domain you control with DNS pointing at the host (or `/etc/hosts` overrides for `*.home.internal`)
 - An external Docker network named `proxy` if you want Traefik to reach other stacks: `docker network create proxy`
 
-Tested on Linux, Docker 27.3, Compose v2.30.
+Versions are listed in each folder's README.

@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.2
+    image: traefik:v3.8
     container_name: traefik
     restart: unless-stopped
     command:
@@ -8,6 +8,7 @@ services:
       - --providers.docker.exposedbydefault=false
       - --entrypoints.web.address=:80
       - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls=true
     ports:
       - "80:80"
       - "443:443"
@@ -17,14 +18,14 @@ services:
       - proxy
 
   authelia:
-    image: authelia/authelia:latest
+    image: authelia/authelia:4.39
     container_name: authelia
     restart: unless-stopped
     volumes:
       - ./config:/config
     environment:
       TZ: ${TZ:-UTC}
-      AUTHELIA_JWT_SECRET_FILE: /config/secrets/JWT_SECRET
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE: /config/secrets/JWT_SECRET
       AUTHELIA_SESSION_SECRET_FILE: /config/secrets/SESSION_SECRET
       AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE: /config/secrets/STORAGE_ENCRYPTION_KEY
     labels:
@@ -32,8 +33,7 @@ services:
       - "traefik.http.routers.authelia.rule=Host(`auth.home.internal`)"
       - "traefik.http.routers.authelia.entrypoints=websecure"
       - "traefik.http.services.authelia.loadbalancer.server.port=9091"
-      - "traefik.http.middlewares.authelia.forwardauth.address=http://authelia:9091/api/verify?rd=https://auth.home.internal"
-      - "traefik.http.middlewares.authelia.forwardauth.trustForwardHeader=true"
+      - "traefik.http.middlewares.authelia.forwardauth.address=http://authelia:9091/api/authz/forward-auth"
       - "traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-User,Remote-Groups,Remote-Name,Remote-Email"
     networks:
       - proxy
