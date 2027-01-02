@@ -1,6 +1,6 @@
 services:
   privatebin:
-    image: privatebin/nginx-fpm-alpine:2.1.0
+    image: privatebin/nginx-fpm-alpine:2.1.1
     container_name: privatebin
     restart: unless-stopped
     read_only: true

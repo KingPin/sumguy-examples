@@ -13,11 +13,11 @@ hemmelig/     docker-compose.yml + .env.example
 
 ## Prerequisites and tested versions
 
-Tested 2 November 2026 with Docker Compose v2.
+Tested 2 November 2026 with Docker Compose v2. PrivateBin 2.1.1 (a security release) rechecked 2 January 2027: page load and a read-once paste through the API.
 
 | Stack | Image | Notes |
 |---|---|---|
-| PrivateBin | `privatebin/nginx-fpm-alpine:2.1.0` | Listens on 8080 inside the container |
+| PrivateBin | `privatebin/nginx-fpm-alpine:2.1.1` | Listens on 8080 inside the container |
 | Hemmelig | `hemmeligapp/hemmelig:v7.6.1` | Final release. The upstream repository is archived. Listens on 3000 |
 
 Both stacks bind to `127.0.0.1`. Put a TLS-terminating reverse proxy in front of them. The browser Web Crypto API needs HTTPS.
@@ -39,6 +39,9 @@ cd hemmelig
 cp .env.example .env
 # set BETTER_AUTH_SECRET (openssl rand -base64 32) and PUBLIC_URL in .env
 docker compose up -d
+# first run: keep PUBLIC_URL=http://localhost:3000 and create the admin account
+# (remote server: ssh -L 3000:127.0.0.1:3000 user@server)
+# then set your HTTPS address, run up -d again, and only then enable the proxy
 curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3000/   # 200
 ```
 
