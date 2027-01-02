@@ -1,10 +1,10 @@
 services:
   tileserver:
-    image: maptiler/tileserver-gl:latest
+    image: maptiler/tileserver-gl:v5.8.0
     container_name: tileserver
     ports:
       - "8080:8080"
     volumes:
       - ./tiles:/data
-    command: --config /data/config.json
+    command: --file /data/region.mbtiles
     restart: unless-stopped

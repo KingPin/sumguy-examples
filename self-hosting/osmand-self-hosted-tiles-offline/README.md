@@ -1,77 +1,47 @@
 # osmand-self-hosted-tiles-offline
 
-Serve raster map tiles from your LAN using Tileserver-GL + MBTiles, then point OsmAnd at your server as a custom tile source. Tiles stay on your network; OsmAnd caches them locally for offline use.
+Serve raster map tiles from your LAN with Tileserver-GL, then add the server to OsmAnd as an online map source. OsmAnd caches the tiles for offline use.
 
 ## Prerequisites
 
-- Docker 27.x + Compose v2
-- A `.mbtiles` or `.pmtiles` file for your region (see below for sources)
-- OsmAnd on Android or iOS (free or Plus tier — custom tile sources work on both)
+- Docker with Compose v2
+- `wget` and `curl`
+- OsmAnd on Android or iOS
 - Your phone and server on the same LAN (or VPN)
 
 ## Run it
 
-### 1. Get tiles
+### 1. Build vector tiles
 
-**Option A — download prebuilt MBTiles from OpenMapTiles:**
+Run this in the folder that holds `docker-compose.yml`. Swap the Monaco URL for your region.
+
 ```bash
-# Register free at openmaptiles.org, then download your region
-# Example (after login):
-wget "https://your-download-url.mbtiles" -O tiles/your-region.mbtiles
+wget -O tiles/region.osm.pbf https://download.geofabrik.de/europe/monaco-latest.osm.pbf
+docker run --rm -v "$PWD/tiles:/data" ghcr.io/systemed/tilemaker:master \
+  /data/region.osm.pbf --output /data/region.mbtiles
 ```
 
-**Option B — build with tilemaker from a Geofabrik PBF:**
-```bash
-# Install tilemaker, then:
-tilemaker --input your-region.osm.pbf \
-          --output tiles/your-region.mbtiles \
-          --config config-openmaptiles.json \
-          --process process-openmaptiles.lua
-```
+The default config has no coastline data, so open sea isn't drawn as water.
 
-**Option C — Protomaps PMTiles (no tile server needed for web):**
-```bash
-wget https://build.protomaps.com/20240101.pmtiles -O tiles/planet.pmtiles
-# Update config.json to reference the .pmtiles file
-```
-
-### 2. Configure
-
-Edit `tiles/config.json` — change `"mbtiles": "your-region.mbtiles"` to match your actual filename.
-
-Edit `sumguy-tiles.xml` — change the IP address in `url_template` to your server's LAN IP:
-```xml
-<url_template>http://YOUR_LAN_IP:8080/data/osm-bright/{0}/{1}/{2}.png</url_template>
-```
-
-### 3. Start Tileserver-GL
+### 2. Start Tileserver-GL
 
 ```bash
 docker compose up -d
-docker compose logs -f tileserver
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/styles/basic-preview/0/0/0.png   # expect 200
 ```
 
-Verify the server is working:
-```bash
-# Should return a tile image (or 204 for empty tiles)
-curl -o /dev/null -w "%{http_code}\n" \
-  "http://localhost:8080/data/osm-bright/10/512/341.png"
-```
+Do not add a `config.json` to `tiles/`. Without one, Tileserver-GL creates the `basic-preview` style that renders PNG tiles.
 
-### 4. Import the tile source into OsmAnd
+### 3. Add the source in OsmAnd
 
-1. Transfer `sumguy-tiles.xml` to your phone (ADB, file manager, cloud storage)
-2. In OsmAnd: **Map → Configure Map → Map Source → + (add) → Import from file**
-3. Select `sumguy-tiles.xml`
-4. The source appears as "SumGuy Tile Server" in the map source list
-5. Select it, pan around your region — tiles download and cache locally
+1. Android only: Menu → Plugins → Online maps → ⋮ → Enable
+2. Android: Menu → Configure map → Map source → Add manually. iOS: Menu → Configure map → Overlay / Underlay → Add online source
+3. URL: `http://YOUR_LAN_IP:8080/styles/basic-preview/{0}/{1}/{2}.png`
+4. Zoom 1 to 18, expire time blank, Pseudo-Mercator
 
 ## Notes
 
-- OsmAnd's URL template uses `{0}` = zoom, `{1}` = X, `{2}` = Y — NOT `{z}/{x}/{y}`. Get this wrong and tiles won't render or will render in the wrong position.
-- `time_to_live: 3600` = tiles expire after 1 hour. Set to `86400` (24h) for static data. Set to `0` for pure offline caching (no re-fetching after first load).
-- The `osm-bright` name in `url_template` must match the key in `config.json` under `"data"`.
-- Tileserver-GL also serves vector tiles at `/data/osm-bright/{z}/{x}/{y}.pbf` — useful for MapLibre GL web apps on the same server.
-- For public-facing setups, put Tileserver-GL behind Caddy or Nginx with rate limiting. The container has no auth.
+- `/data/...` URLs serve vector `.pbf` tiles, which OsmAnd cannot draw as a raster source.
+- The server has no authentication. Do not forward port 8080 to the internet.
 
 [Read the article](https://sumguy.com/osmand-self-hosted-tiles-offline/)
