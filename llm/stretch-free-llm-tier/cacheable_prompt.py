@@ -36,6 +36,8 @@ def review_diff(diff_text):
     return client.messages.create(
         model=MODEL,
         max_tokens=512,
+        # Sonnet 5 thinks by default. Off, so content[0] is the text reply.
+        thinking={"type": "disabled"},
         system=[
             {
                 "type": "text",

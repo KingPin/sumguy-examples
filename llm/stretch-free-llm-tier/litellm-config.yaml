@@ -12,12 +12,12 @@ model_list:
   # them, skipping whichever one is currently cooling down after a 429.
   - model_name: free-workhorse
     litellm_params:
-      model: openrouter/qwen/qwen3-coder
+      model: openrouter/google/gemma-4-31b-it:free
       api_key: os.environ/OPENROUTER_API_KEY_1
 
   - model_name: free-workhorse
     litellm_params:
-      model: gemini/gemma-4-27b-it
+      model: gemini/gemma-4-31b-it
       api_key: os.environ/GEMINI_API_KEY
 
   - model_name: paid-overseer

@@ -58,6 +58,8 @@ def _classify_batch(items):
         # Capped: the answer has a known shape, so the model cannot ramble into
         # your remaining quota even if a confused generation tries to.
         max_tokens=64 * len(items) + 128,
+        # Sonnet 5 thinks by default. Off, so content[0] is the text reply.
+        thinking={"type": "disabled"},
         messages=[{"role": "user", "content": prompt}],
     )
 

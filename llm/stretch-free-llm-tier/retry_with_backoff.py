@@ -46,6 +46,7 @@ def main():
     resp = call_with_backoff(
         model="claude-sonnet-5",
         max_tokens=128,
+        thinking={"type": "disabled"},  # on by default; content[0] would not be text
         messages=[{"role": "user", "content": prompt}],
     )
     print(resp.content[0].text)

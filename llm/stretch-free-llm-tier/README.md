@@ -79,9 +79,9 @@ escalates to `paid-overseer` when the whole free pool is unavailable.
 
 ## The gotcha that wastes an afternoon
 
-**A cached block below the provider's minimum is silently ignored.** Anthropic
-will not cache a prefix shorter than 1,024 tokens on Sonnet and Opus, or 2,048
-on Haiku. You get no error, no warning, and no cache: the call just costs full
+**A cached block below the provider's minimum is silently ignored.** The
+minimum depends on the model: 1,024 tokens on Claude Sonnet 5, 4,096 on Claude
+Haiku 4.5. You get no error, no warning, and no cache: the call just costs full
 price and you are left wondering whether you wrote the breakpoint wrong.
 
 `STYLE_GUIDE.md` here is roughly 1,400 tokens for exactly that reason. An
