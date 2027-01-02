@@ -1,12 +1,12 @@
 services:
   surrealdb:
-    image: surrealdb/surrealdb:v3.2.4
+    image: surrealdb/surrealdb:v4.1.6
     user: root
-    command: start --user root --pass changeme rocksdb:/data/sumguy.db
+    command: start --user root --pass changeme surrealkv:///data/sumguy.db
     environment:
       SURREAL_BIND: 0.0.0.0:8000
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data:/data
 
@@ -16,6 +16,6 @@ services:
       POSTGRES_PASSWORD: changeme
       POSTGRES_DB: sumguy
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./pgdata:/var/lib/postgresql

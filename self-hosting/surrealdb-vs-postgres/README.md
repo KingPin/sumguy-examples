@@ -24,9 +24,9 @@ Companion to the article:
 
 - Docker and Docker Compose v2 (`docker compose`). Tested with Docker 29.8.1 / Compose 5.5.1.
 
-Image versions pinned in `docker-compose.yml`, tested on 2026-09-26:
+Image versions pinned in `docker-compose.yml`. `surreal.surql` was tested on SurrealDB 4.1.6 on 2027-01-02, and the Postgres script on 2026-09-26:
 
-- `surrealdb/surrealdb:v3.2.4`
+- `surrealdb/surrealdb:v4.1.6`
 - `postgres:18-alpine` (PostgreSQL 18.4)
 
 ## How to run
@@ -72,7 +72,8 @@ Image versions pinned in `docker-compose.yml`, tested on 2026-09-26:
 
 ## Notes
 
-- Both passwords are `changeme`. Replace them before exposing either port beyond your machine.
+- Both passwords are `changeme`, and both ports are bound to `127.0.0.1`. Change the passwords before you open either port to the network.
+- SurrealDB 4.0 removed the RocksDB engine, so the compose file uses `surrealkv://`. 4.x also refuses to start on a datastore written by 3.x unless you set `SURREAL_EXPERIMENTAL_UPGRADE_FROM_3X=true` under `environment:` for the first start. Run `surreal export` on 3.x first, and leave disk space for a second copy of the data. The upgrade is one-way.
 - `user: root` on the SurrealDB service is deliberate. The image runs as a non-root user,
   and without it SurrealDB cannot write to the root-owned `./data` bind mount and exits on
   first boot with a permission error.
