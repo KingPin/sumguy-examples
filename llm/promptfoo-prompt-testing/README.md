@@ -9,7 +9,7 @@ Article: https://sumguy.com/promptfoo-prompt-testing/
 - `promptfooconfig.yaml`: provider, grader override, five tests
 - `prompts/classify.txt`: the good prompt (JSON only)
 - `prompts/classify-chatty.txt`: a deliberately bad variant that answers in prose, used to see the suite fail
-- `github-workflow-example.yml`: GitHub Actions example (copy to `.github/workflows/`)
+- `github-workflow-example.yml`: GitHub Actions example (copy to `.github/workflows/`). Private repos only: it runs pull request code on a self-hosted runner.
 
 ## Prerequisites and tested versions
 

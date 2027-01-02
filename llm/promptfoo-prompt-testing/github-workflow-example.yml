@@ -1,5 +1,8 @@
 # Copy to .github/workflows/promptfoo.yml in your own repo.
 # Not run end to end: the config, flags and exit code were run locally, the YAML below was not run on GitHub.
+# WARNING: private repos only. This runs pull request code on your self-hosted runner.
+# On a public repo, a fork PR can run code inside your LAN. Use an isolated VM,
+# and register the runner with the custom label "llm".
 name: prompt-tests
 
 on:

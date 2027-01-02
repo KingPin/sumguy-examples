@@ -14,7 +14,7 @@ providers:
 
 defaultTest:
   options:
-    # grader for llm-rubric; without this promptfoo asks an OpenAI model
+    # grader for llm-rubric; without this promptfoo uses a hosted grader (OpenAI first)
     provider:
       id: openai:chat:my-model
       config:
