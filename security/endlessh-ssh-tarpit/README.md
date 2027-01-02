@@ -19,11 +19,11 @@ Companion files for [Endlessh: Is an SSH Tarpit Worth It?](https://sumguy.com/en
 
 The compose file publishes host port 22. If your real sshd still listens there, the container fails to start, or worse, you lock yourself out later.
 
-1. Open the firewall for the new sshd port.
+1. Open the firewall for the new sshd port (`ufw` or `firewall-cmd`).
 2. Set `Port 2200` (or any free port) in `/etc/ssh/sshd_config`.
-3. On Ubuntu 24.04 and newer, run `sudo systemctl daemon-reload && sudo systemctl restart ssh.socket`. Elsewhere, restart `ssh` (Debian/Ubuntu) or `sshd` (RHEL-family).
-4. Keep your current session open and log in from a second terminal on the new port.
-5. On RHEL-family systems, also run `sudo semanage port -a -t ssh_port_t -p tcp 2200`.
+3. On RHEL-family systems, run `sudo semanage port -a -t ssh_port_t -p tcp 2200` before the restart.
+4. On Ubuntu 24.04 and newer, run `sudo systemctl daemon-reload && sudo systemctl restart ssh.socket`. Elsewhere, restart `ssh` (Debian/Ubuntu) or `sshd` (RHEL-family).
+5. Keep your current session open and log in from a second terminal on the new port.
 
 ## Run
 
