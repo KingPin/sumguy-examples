@@ -6,7 +6,7 @@ services:
       MEILI_MASTER_KEY: "change-me-master-key"
       MEILI_ENV: "development"
     ports:
-      - "7700:7700"
+      - "127.0.0.1:7700:7700"
     volumes:
       - meili_data:/meili_data
 
@@ -15,7 +15,7 @@ services:
     restart: unless-stopped
     command: '--data-dir /data --api-key=change-me-typesense-key --enable-cors'
     ports:
-      - "8108:8108"
+      - "127.0.0.1:8108:8108"
     volumes:
       - typesense_data:/data
 
