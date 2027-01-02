@@ -25,23 +25,22 @@ Each folder contains:
 - Docker + Docker Compose v2
 - For NVIDIA: NVIDIA Container Toolkit installed and `nvidia-smi` working
   from a `--gpus all` container
-- For Intel/AMD: `getent group video render` to find your real GIDs; drop
-  them into `.env` (they vary by distro)
+- For Intel/AMD: `/dev/dri` present on the host (`/dev/kfd` too for ROCm)
+- Immich v4 (the compose files follow the v4 release layout). For an existing
+  older install, read the upstream migration guide first.
+- For ROCm: at least 35 GiB of free disk for the machine learning image
 
 ## Running
 
 ```bash
 cp .env.example .env
-# edit .env — set passwords, library path, group IDs
+# edit .env: set DB_PASSWORD (letters and digits only) and UPLOAD_LOCATION
 docker compose up -d
 ```
 
-Then go to **Administration → System Settings** in the Immich UI and:
-
-1. Set **Video Transcoding → Hardware Acceleration** to match your path
-   (QSV / NVENC / VAAPI).
-2. Set **Machine Learning → Execution Provider** to match
-   (OpenVINO / CUDA / ROCm).
+Then go to **Administration → System Settings → Video Transcoding** and set
+**Hardware Acceleration** to match your path (Quick Sync / NVENC / VAAPI).
+Machine learning needs no setting: the image tag picks the backend.
 
 ## Verifying it works
 
@@ -50,8 +49,8 @@ Then go to **Administration → System Settings** in the Immich UI and:
 - AMD: `radeontop` or `rocm-smi`
 
 If the GPU shows 0% utilization during a transcode or smart-search job,
-the container fell back to CPU — usually a wrong group ID or a mismatch
-between the ML image tag and the execution provider.
+check `docker compose logs`. Usual causes are a missing device or an ML image
+tag that does not match your GPU.
 
 ## License
 
