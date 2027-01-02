@@ -23,6 +23,15 @@ Tested against: Jellyfin server 12.2 (jellyfin-ffmpeg 8.1.x). Compose syntax val
 
 ## Run
 
+Create the data folders first, owned by the user the containers run as:
+
+```bash
+sudo mkdir -p /opt/jellyfin/config /opt/jellyfin/cache
+sudo chown 1000:1000 /opt/jellyfin/config /opt/jellyfin/cache
+```
+
+NVIDIA hosts also need the runtime registered once: `sudo nvidia-ctk runtime configure --runtime=docker && sudo systemctl restart docker`.
+
 Intel:
 
 ```bash

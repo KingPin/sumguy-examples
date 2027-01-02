@@ -49,15 +49,20 @@ if [ -z "$log" ]; then
   exit "$rc"
 fi
 echo "$log"
+# A log from an earlier session would report the old setup as healthy.
+if ! docker exec "$C" sh -c "find '$log' -mmin -10 | grep -q ."; then
+  bad "newest transcode log is older than 10 minutes; start a transcode and rerun"
+fi
 # Jellyfin passes the video encoder as "-codec:v:0 <name>". Match that token, not
 # bare encoder names: the ffmpeg banner's configuration line lists libx264 too.
-loghead=$(docker exec "$C" sh -c "head -c 20000 '$log'")
-enc=$(printf '%s\n' "$loghead" | grep -oE -- '-codec:v:0 [a-z0-9_]+' | sort -u | tr '\n' ' ')
+# The media info JSON comes first and can be huge, so select the command line itself.
+cmdline=$(docker exec "$C" sh -c "grep -m1 -e '-codec:v:0 ' '$log'")
+enc=$(printf '%s\n' "$cmdline" | grep -oE -- '-codec:v:0 [a-z0-9_]+' | sort -u | tr '\n' ' ')
 echo "video encoder in ffmpeg command line: ${enc:-none found}"
 case "$enc" in
   *_qsv*|*_nvenc*|*_vaapi*) ok "hardware encoder in use" ;;
   *) bad "software encoder or none: the GPU is not encoding" ;;
 esac
-dec=$(printf '%s\n' "$loghead" | grep -oE -- '-hwaccel [a-z]+' | sort -u | tr '\n' ' ')
+dec=$(printf '%s\n' "$cmdline" | grep -oE -- '-hwaccel [a-z]+' | sort -u | tr '\n' ' ')
 echo "decode hwaccel flags: ${dec:-none (the CPU decodes)}"
 exit "$rc"
