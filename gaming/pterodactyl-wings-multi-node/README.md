@@ -7,7 +7,7 @@ Full writeup: [sumguy.com/pterodactyl-wings-multi-node/](https://sumguy.com/pter
 ## Files
 
 - `config.example.yml`: an annotated `/etc/pterodactyl/config.yml` for node 2. The uuid and token are fake placeholders. It marks which keys the Panel writes and which stay local, and shows `api.ssl`, `trusted_proxies`, the SFTP block, and a `docker.network` override that moves the Wings bridge off `172.18.0.0/16`.
-- `node-firewall.sh`: `ufw` rules for the daemon port (8080/tcp), SFTP (2022/tcp), and a game port range (tcp and udp). Ports are variables at the top.
+- `node-firewall.sh`: `ufw` rules for SSH, port 80 (certbot standalone), the daemon port (8080/tcp), SFTP (2022/tcp), and a game port range (tcp and udp). Ports are variables at the top.
 - `certbot-node.sh`: issues a Let's Encrypt certificate for the node FQDN with certbot, standalone or manual DNS, and installs a certbot deploy hook that restarts Wings after each renewal.
 - `wings.service`: the systemd unit exactly as the official Wings install docs give it.
 

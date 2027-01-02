@@ -12,6 +12,7 @@ GAME_RANGE="${GAME_RANGE:-25565:25665}"  # must match the allocations you create
 # so it cannot be limited to the Panel IP. Other nodes also connect here
 # during server transfers.
 ufw allow "${SSH_PORT}/tcp"
+ufw allow 80/tcp   # certbot --standalone issue and renewal; drop it for DNS challenges
 ufw allow "${DAEMON_PORT}/tcp"
 ufw allow "${SFTP_PORT}/tcp"
 ufw allow "${GAME_RANGE}/tcp"
