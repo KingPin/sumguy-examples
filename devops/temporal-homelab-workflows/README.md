@@ -14,7 +14,7 @@ Tested with:
 - uv 0.11
 - Python 3.10 or newer (SDK requirement)
 - `temporalio` 1.33.0 (pinned in `pyproject.toml`)
-- Temporal server 1.32.0, admin-tools 1.32.0, UI 2.54.1 (pinned in `docker-compose.yml`)
+- Temporal server 1.32.4, admin-tools 1.32.4, UI 2.54.1 (pinned in `docker-compose.yml`)
 
 ## Run it
 

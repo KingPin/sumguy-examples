@@ -16,7 +16,7 @@ services:
 
   # One-shot: create both databases and apply the schemas, then exit.
   schema-setup:
-    image: temporalio/admin-tools:1.32.0
+    image: temporalio/admin-tools:1.32.4
     depends_on:
       postgres:
         condition: service_healthy
@@ -35,7 +35,7 @@ services:
     restart: "no"
 
   temporal:
-    image: temporalio/server:1.32.0
+    image: temporalio/server:1.32.4
     depends_on:
       schema-setup:
         condition: service_completed_successfully
@@ -61,7 +61,7 @@ services:
 
   # One-shot: the server image does not create the "default" namespace itself.
   create-namespace:
-    image: temporalio/admin-tools:1.32.0
+    image: temporalio/admin-tools:1.32.4
     depends_on:
       temporal:
         condition: service_healthy
