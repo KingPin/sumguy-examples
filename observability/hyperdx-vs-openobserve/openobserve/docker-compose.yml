@@ -1,23 +1,22 @@
-version: "3.8"
-
 services:
   openobserve:
-    image: public.ecr.aws/zinclabs/openobserve:latest
+    image: public.ecr.aws/zinclabs/openobserve:v1.3.0
     container_name: openobserve
     ports:
-      - "5080:5080"   # UI + API
-      - "5081:5081"   # gRPC (OTLP)
+      - "127.0.0.1:5080:5080"   # UI + API + OTLP HTTP
+      - "127.0.0.1:5081:5081"   # OTLP gRPC
     environment:
       - ZO_ROOT_USER_EMAIL=admin@example.com
-      - ZO_ROOT_USER_PASSWORD=changeme123
-      # Local disk storage (default for eval)
+      # Change this. It needs upper, lower, digit, and symbol, or startup fails
+      - ZO_ROOT_USER_PASSWORD=Change-me-123!
       - ZO_DATA_DIR=/data
-      # --- Uncomment for S3/MinIO object storage ---
-      # - ZO_S3_BUCKET_NAME=my-o2-bucket
-      # - ZO_S3_REGION_NAME=us-east-1
-      # - ZO_S3_ACCESS_KEY=minioadmin
-      # - ZO_S3_SECRET_KEY=minioadmin
+      # --- Uncomment all six for MinIO object storage ---
+      # - ZO_LOCAL_MODE_STORAGE=s3
+      # - ZO_S3_PROVIDER=minio
       # - ZO_S3_SERVER_URL=http://minio:9000
+      # - ZO_S3_BUCKET_NAME=my-o2-bucket
+      # - ZO_S3_ACCESS_KEY=your-access-key
+      # - ZO_S3_SECRET_KEY=your-secret-key
     volumes:
       - openobserve_data:/data
     restart: unless-stopped

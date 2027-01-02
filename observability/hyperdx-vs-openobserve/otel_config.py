@@ -1,21 +1,22 @@
+import uvicorn
+from fastapi import FastAPI
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
-from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 
-# Point at HyperDX
-# OTEL_EXPORTER_OTLP_ENDPOINT = "http://localhost:4318"
-
-# Point at OpenObserve
-# OTEL_EXPORTER_OTLP_ENDPOINT = "http://localhost:5080/api/default/"
-# OTEL_EXPORTER_OTLP_HEADERS = "Authorization=Basic <base64(email:password)>"
-
+# The exporter reads OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_EXPORTER_OTLP_HEADERS
 provider = TracerProvider()
-exporter = OTLPSpanExporter(
-    endpoint="http://localhost:4318/v1/traces",  # swap per platform
-)
-provider.add_span_processor(BatchSpanProcessor(exporter))
+provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
 trace.set_tracer_provider(provider)
 
-FastAPIInstrumentor.instrument()
+app = FastAPI()
+FastAPIInstrumentor.instrument_app(app)
+
+@app.get("/")
+def index():
+    return {"status": "ok"}
+
+if __name__ == "__main__":
+    uvicorn.run(app, port=8000)

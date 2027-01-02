@@ -1,51 +1,58 @@
 # HyperDX vs OpenObserve: Side-by-Side Compose Examples
 
-Two ClickHouse-era observability platforms for comparison: HyperDX (all-in-one, ClickHouse-backed, session replay included) and OpenObserve (single-binary, object-storage-friendly, extremely low RAM footprint). Both accept OTLP data.
+Two self-hosted observability platforms side by side: HyperDX (ClickStack, ClickHouse-backed) and OpenObserve (single binary, object-storage friendly). Both accept OTLP and both offer session replay.
 
 ## What it does
 
-The `hyperdx/` folder runs HyperDX all-in-one — ClickHouse, API, and UI bundled in a single container. The `openobserve/` folder runs OpenObserve in local-disk mode with object storage config commented out for easy switching. `otel_config.py` at the root is a Python FastAPI instrumentation example showing how to point the OTLP exporter at either backend.
+The `hyperdx/` folder runs the ClickStack (HyperDX) all-in-one image. The `openobserve/` folder runs OpenObserve in local-disk mode with MinIO settings commented out. `otel_config.py` is a small FastAPI app that sends traces to whichever backend your environment variables point at.
 
 ## Prerequisites
 
-- Docker 27.x and Docker Compose v2
-- HyperDX: 2 GB RAM minimum (ClickHouse runs inside the container; expect 1–2 GB in real use)
-- OpenObserve: 256 MB RAM is sufficient in local mode — this thing is genuinely light
+- Docker and Docker Compose v2
+- HyperDX: ClickStack recommends at least 4 GB RAM and 2 cores for testing
+- Python 3 with venv
 
 ## How to run it
+
+The ports bind to localhost. Docker's published ports skip `ufw`, and the first visitor to HyperDX can register, so widen them only on a network you trust.
 
 **HyperDX:**
 
 ```bash
 cd hyperdx/
 docker compose up -d
-# UI at http://localhost:8080 — register on first visit
-# OTLP HTTP: http://localhost:4318
-# OTLP gRPC: localhost:4317
+# UI at http://localhost:8080, register on first visit
 ```
 
-**OpenObserve:**
+OTLP needs the ingestion API key from Team Settings, API Keys.
+
+**OpenObserve:** change `ZO_ROOT_USER_PASSWORD` first. It needs upper case, lower case, a digit, and a symbol.
 
 ```bash
 cd openobserve/
 docker compose up -d
-# UI at http://localhost:5080 — login with ZO_ROOT_USER_EMAIL / ZO_ROOT_USER_PASSWORD
-# OTLP HTTP: http://localhost:5080/api/default/
-# OTLP gRPC: localhost:5081
+# UI at http://localhost:5080
 ```
 
-**Run the OTLP instrumentation example:**
+**Send traces:**
 
 ```bash
-pip install opentelemetry-sdk \
+python3 -m venv .venv && source .venv/bin/activate
+pip install fastapi uvicorn opentelemetry-sdk \
   opentelemetry-exporter-otlp-proto-http \
   opentelemetry-instrumentation-fastapi
 
-# Edit otel_config.py to uncomment the endpoint for your chosen platform
-python otel_config.py
-```
+# HyperDX
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+export OTEL_EXPORTER_OTLP_HEADERS="authorization=YOUR_INGESTION_API_KEY"
 
-Note: OpenObserve's OTLP HTTP endpoint requires Basic auth headers. Set `OTEL_EXPORTER_OTLP_HEADERS` with a base64-encoded `email:password` value, or use the commented lines in `otel_config.py`.
+# or OpenObserve
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:5080/api/default
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic%20$(printf '%s' 'admin@example.com:Change-me-123!' | base64)"
+
+python otel_config.py
+curl http://localhost:8000/
+```
 
 ## Article
 
