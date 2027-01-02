@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Resolve an area name via Nominatim, then query Overpass within that area.
 # Usage: NOMINATIM_HOST=http://localhost:8080 OVERPASS_HOST=http://localhost:12345 \
-#         AREA="Cook County Illinois" AMENITY=library ./scripts/query-by-area.sh
+#         AREA="Westchester County New York" AMENITY=library ./scripts/query-by-area.sh
 
 set -euo pipefail
 
 NOMINATIM_HOST="${NOMINATIM_HOST:-http://localhost:8080}"
 OVERPASS_HOST="${OVERPASS_HOST:-http://localhost:12345}"
-AREA="${AREA:-Cook County Illinois}"
+AREA="${AREA:-Westchester County New York}"
 AMENITY="${AMENITY:-library}"
 
 echo "==> Resolving area: $AREA"

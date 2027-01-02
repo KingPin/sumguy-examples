@@ -15,6 +15,6 @@ out body;'
 echo ""
 echo "==> CSV output (name, lat, lon)"
 curl -s -X POST "${OVERPASS_HOST}/api/interpreter" \
-  --data-urlencode 'data=[out:csv(name, lat, lon; true; ",")][timeout:25];
+  --data-urlencode 'data=[out:csv(name, ::lat, ::lon; true; ",")][timeout:25];
 node["amenity"="cafe"](40.6,-74.05,40.75,-73.9);
 out;'

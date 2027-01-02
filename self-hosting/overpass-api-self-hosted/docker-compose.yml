@@ -10,6 +10,9 @@ services:
       OVERPASS_PLANET_URL: "https://download.geofabrik.de/north-america/us/new-york-latest.osm.pbf"
       OVERPASS_DIFF_URL: "https://download.geofabrik.de/north-america/us/new-york-updates/"
       OVERPASS_RULES_LOAD: "10"
+      OVERPASS_PLANET_PREPROCESS: 'mv /db/planet.osm.bz2 /db/planet.osm.pbf && osmium cat -o /db/planet.osm.bz2 /db/planet.osm.pbf && rm /db/planet.osm.pbf'
+      OVERPASS_STOP_AFTER_INIT: "false"
+      OVERPASS_UPDATE_SLEEP: "3600"
       OVERPASS_SPACE: "4000000000"
       OVERPASS_MAX_TIMEOUT: "1000"
     volumes:
