@@ -4,7 +4,7 @@ Two complete observability stacks for home lab evaluation: the Grafana LGTM stac
 
 ## What it does
 
-The `lgtm/` folder has a minimal Grafana LGTM Compose file requiring five containers and six config files before a single trace is sent. The `signoz/` folder has the SigNoz equivalent — four containers and one collector config. `instrumentation.py` at the root is a shared example showing how OTLP wiring works with either backend.
+The `lgtm/` folder has a minimal Grafana LGTM Compose file requiring five containers and several config files before a single trace is sent. The `signoz/` folder has a Foundry casting file, which generates and starts the SigNoz stack. `instrumentation.py` at the root is a shared example showing how OTLP wiring works with either backend.
 
 ## Prerequisites
 
@@ -17,12 +17,15 @@ The `lgtm/` folder has a minimal Grafana LGTM Compose file requiring five contai
 **SigNoz stack:**
 
 ```bash
+curl -fsSL https://signoz.io/foundry.sh | bash   # installs foundryctl
 cd signoz/
-docker compose up -d
-# UI at http://localhost:3301
+foundryctl cast -f casting.yaml
+# UI at http://localhost:8080
 # OTLP gRPC: localhost:4317
 # OTLP HTTP: localhost:4318
 ```
+
+The ports are published on all interfaces. Create your account right away and firewall the host if it is reachable from outside.
 
 **LGTM stack** (after adding the required config files):
 
@@ -34,7 +37,11 @@ docker compose up -d
 
 **Run the instrumentation example** (against SigNoz):
 
+From the example's root folder (Ubuntu 24.04 and Debian 13 refuse a system-wide `pip install`, so this uses a virtual environment):
+
 ```bash
+sudo apt install -y python3-venv
+python3 -m venv .venv && . .venv/bin/activate
 pip install opentelemetry-sdk opentelemetry-exporter-otlp
 python instrumentation.py
 ```
