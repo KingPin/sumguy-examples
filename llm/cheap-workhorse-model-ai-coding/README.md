@@ -17,7 +17,7 @@ and article <https://sumguy.com/local-workhorse-ollama-docker-claude/>.
 
 | File | Goes in | What it is |
 |------|---------|------------|
-| `workhorse.md` | `.claude/agents/` | A subagent definition pinned to a cheap model (`claude-haiku-4-5`). The overseer dispatches atomic tasks to it; it runs in its own context window. |
+| `workhorse.md` | `.claude/agents/` | A subagent definition pinned to a cheap model (`haiku`). The overseer dispatches atomic tasks to it; it runs in its own context window. |
 | `delegate.md` | `.claude/commands/` | A `/delegate` slash command for the shell-out variant — the overseer calls an external cheap-model CLI and then reviews the result. |
 
 ## How to use it

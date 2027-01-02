@@ -11,6 +11,8 @@ Steps:
    (Swap in whatever CLI / endpoint your workhorse uses — GitHub's `copilot`,
    a local Ollama/llama.cpp endpoint, etc. See the companion guide for the
    local-model version.)
+   `--yolo` grants every permission with no prompts, so only use it in a sandbox
+   or a repo you can restore.
 3. Read ALL affected files after the command completes.
 4. Report back — do NOT skip the file review step.
 
