@@ -8,7 +8,7 @@ Article: https://sumguy.com/needrestart-vs-needs-restarting/
 
 | File | Purpose |
 | --- | --- |
-| `check-restarts.sh` | report-only check for both families. Exit 0 nothing pending, 1 services need a restart, 2 reboot needed |
+| `check-restarts.sh` | report-only check for both families. Exit 0 nothing pending, 1 services need a restart, 2 reboot needed, 3 could not check |
 | `needrestart/50-autorestart.conf` | `/etc/needrestart/conf.d/` drop-in: restart flagged services automatically |
 | `needrestart/60-never-restart.conf` | drop-in: services needrestart must never restart on its own (`override_rc`) |
 | `Dockerfile.debian` | Debian trixie with systemd, needrestart, openssh-server, cron |
