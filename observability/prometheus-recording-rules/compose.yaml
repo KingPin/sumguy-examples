@@ -1,6 +1,6 @@
 services:
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.17.0
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.retention.time=2d"
@@ -17,7 +17,7 @@ services:
       - "9100:9100"
 
   grafana:
-    image: grafana/grafana:13.3.0
+    image: grafana/grafana:13.3.4
     ports:
       - "3000:3000"
     volumes:
